@@ -1,6 +1,8 @@
 import { useState } from "react";
 import axios from "axios";
 
+import ErrorAlert from "../../components/ErrorAlert";
+
 // using bootstrap for style
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
@@ -11,6 +13,8 @@ import Col from "react-bootstrap/Col";
 function Register({ successJob }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [showError, setShowError] = useState(false); // use for ErrorAlert
 
   const register = async () => {
     try {
@@ -23,8 +27,12 @@ function Register({ successJob }) {
       );
       const token = response.data.token;
       successJob(token); // save token in locastorage, update token spicy variable, navigate to dashboard
+      setErrorMessage("");
+      setShowError(false);
     } catch (err) {
       console.log(err);
+      setErrorMessage(`${err}`);
+      setShowError(true);
     }
   };
 
@@ -40,6 +48,9 @@ function Register({ successJob }) {
         {/* Responsiveness: at md and bigger screen, the col take 6/12, at lg and bigger screen, the col take 4/12, 12 is default number of col in bootstrap, max-auto for centering */}
         <Col md={6} lg={4} className="mx-auto">
           <h1 className="text-center mb-4">Register</h1>
+
+          {/* Show ErrorAlert while errorMessage has some value */}
+          <ErrorAlert errorMessage={errorMessage} showError={showError} setShowError={setShowError}/>
 
           <Form>
             {/* Form.Group used to combined thing make form layout clear, controlId is a unique identify used for Form.Control */}
