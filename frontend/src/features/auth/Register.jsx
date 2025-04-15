@@ -52,7 +52,12 @@ function Register({ successJob }) {
           {/* Show ErrorAlert while errorMessage has some value */}
           <ErrorAlert errorMessage={errorMessage} showError={showError} setShowError={setShowError}/>
 
-          <Form>
+          <Form
+            onSubmit={(e) => {
+              e.preventDefault(); // disable refresh page
+              register();
+            }}
+          >
             {/* Form.Group used to combined thing make form layout clear, controlId is a unique identify used for Form.Control */}
             <Form.Group controlId="formBasicEmail" className="mb-3">
               <Form.Label>Email address</Form.Label>
@@ -77,7 +82,7 @@ function Register({ successJob }) {
 
             <Button
               variant="primary"
-              type="button"
+              type="submit"
               onClick={register}
               className="w-100"
             >

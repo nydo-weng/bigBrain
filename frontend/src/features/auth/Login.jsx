@@ -50,9 +50,18 @@ function Login({ successJob }) {
           <h1 className="text-center mb-4">Login</h1>
 
           {/* Show ErrorAlert while errorMessage has some value */}
-          <ErrorAlert errorMessage={errorMessage} showError={showError} setShowError={setShowError}/>
+          <ErrorAlert
+            errorMessage={errorMessage}
+            showError={showError}
+            setShowError={setShowError}
+          />
 
-          <Form>
+          <Form
+            onSubmit={(e) => {
+              e.preventDefault(); // disable refresh page
+              login();
+            }}
+          >
             {/* Form.Group used to combined thing make form layout clear, controlId is a unique identify used for Form.Control */}
             <Form.Group controlId="formBasicEmail" className="mb-3">
               <Form.Label>Email address</Form.Label>
@@ -77,7 +86,7 @@ function Login({ successJob }) {
 
             <Button
               variant="primary"
-              type="button"
+              type="submit"
               onClick={login}
               className="w-100"
             >
