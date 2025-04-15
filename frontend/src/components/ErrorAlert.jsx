@@ -1,0 +1,50 @@
+import Alert from "react-bootstrap/Alert";
+import { useEffect, useRef } from "react";
+
+function ErrorAlert({ errorMessage, showError, setShowError }) {
+  const alertRef = useRef(null);
+
+  useEffect(() => {
+    // if the click is outside alert, set showError back to false, hide alert
+    const handleClcikOutside = (e) => {
+      if (alertRef.current && !alertRef.current.contains(e.target)) {
+        setShowError(false);
+      }
+    };
+
+    // if alert is showing, add listener for mousedown
+    if (showError) {
+      document.addEventListener("mousedown", handleClcikOutside);
+    }
+
+    // clean function
+    return () => {
+      document.removeEventListener("mousedown", handleClcikOutside);
+    };
+  }, [showError]);
+
+  if (errorMessage && showError) {
+    return (
+      <Alert
+        ref={alertRef} // use for click outside detect
+        variant="danger"
+        onClose={() => setShowError(false)}
+        dismissible
+        style={{
+          position: "fixed",
+          top: "15vh",
+          left: "50%",
+          transform: "translateX(-50%)",
+          zIndex: 9999,
+        }}
+      >
+        <Alert.Heading>Error!</Alert.Heading>
+        <p>{errorMessage}</p>
+      </Alert>
+    );
+  }
+
+  return null;
+}
+
+export default ErrorAlert;
