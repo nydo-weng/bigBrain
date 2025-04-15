@@ -28,7 +28,34 @@ function Dashboard() {
   };
 
   const createGame = async () => {
+    const gameName = window.prompt("Enter the name of your new game:");
+    if (!gameName) return;
 
+    try {
+      const newGame = {
+        owner: "1@1.com",  
+        active: null,
+        oldSessions: [],
+        id: Date.now(),      
+        questions: [],
+        name: gameName,        
+        thumbnail: "",    
+      };
+
+      const updated = [...games, newGame];
+
+      await axios.put(
+        "http://localhost:5005/admin/games",
+        { games: updated },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        }
+      );
+
+      setGames(updated);
+    } catch (err) {
+      console.error("Failed to create the game:", err);
+    }
   };
 
   // Calculate the total time
