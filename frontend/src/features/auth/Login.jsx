@@ -22,7 +22,7 @@ function Login({ successJob }) {
         }
       );
       const token = response.data.token;
-      successJob(token);
+      successJob(token); // save token in locastorage, update token spicy variable, navigate to dashboard
     } catch (err) {
       console.log(err);
     }
@@ -32,14 +32,13 @@ function Login({ successJob }) {
     <Container
       className="d-flex justify-content-center align-items-start"
       style={{
-        minHeight: "calc(100vh - 56px)", // navbar height is * + 40 + 8 = 56 px, minuse it to avoid scroll
+        minHeight: "calc(100vh - 56px)", // navbar height is 8 + 40 + 8 = 56 px, minuse it to avoid scroll
         paddingTop: "10vh", // "Login" text has gap with navbar
       }}
     >
       <Row className="w-100">
         {/* Responsiveness: at md and bigger screen, the col take 6/12, at lg and bigger screen, the col take 4/12, 12 is default number of col in bootstrap, max-auto for centering */}
         <Col md={6} lg={4} className="mx-auto">
-
           <h1 className="text-center mb-4">Login</h1>
 
           <Form>
@@ -59,7 +58,7 @@ function Login({ successJob }) {
               <Form.Label>Password</Form.Label>
               <Form.Control
                 type="password"
-                placeholder="Password"
+                placeholder="Enter password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
@@ -79,5 +78,4 @@ function Login({ successJob }) {
     </Container>
   );
 }
-
-export default Login
+export default Login;
