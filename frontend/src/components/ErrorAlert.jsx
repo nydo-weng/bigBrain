@@ -1,7 +1,7 @@
 import Alert from "react-bootstrap/Alert";
 import { useEffect, useRef } from "react";
 
-function ErrorAlert({ errorMessage, showError, setShowError }) {
+function ErrorAlert({ errorMessage, showError, setShowError, errorHeader="Error:" }) {
   const alertRef = useRef(null);
 
   useEffect(() => {
@@ -38,7 +38,7 @@ function ErrorAlert({ errorMessage, showError, setShowError }) {
           zIndex: 9999,
         }}
       >
-        <Alert.Heading>Error!</Alert.Heading>
+        <Alert.Heading>{errorHeader}</Alert.Heading>
         <p>{errorMessage}</p>
       </Alert>
     );

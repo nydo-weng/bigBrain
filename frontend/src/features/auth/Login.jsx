@@ -1,7 +1,7 @@
 import { useState } from "react";
-import axios from "axios";
 
 import ErrorAlert from "../../components/ErrorAlert";
+import errorHandler from "../../utils/errorHandler";
 
 // using bootstrap for style
 import Button from "react-bootstrap/Button";
@@ -10,30 +10,37 @@ import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 
-function Login({ successJob }) {
+const handleLogin = async (
+  e,
+  login,
+  setErrorMessage,
+  setShowError,
+  email,
+  password
+) => {
+  e.preventDefault();
+  try {
+    await login(email, password);
+    setErrorMessage("");
+    setShowError(false);
+  } catch (err) {
+    errorHandler(err, "Failed to login");
+    const errorMsg = err.response
+      ? err.response.data.error
+      : "Unexpected error occurred.";
+    setErrorMessage(errorMsg);
+    setShowError(true);
+  }
+};
+
+function Login({ login }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false); // use for ErrorAlert
 
-  const login = async () => {
-    try {
-      const response = await axios.post(
-        "http://localhost:5005/admin/auth/login",
-        {
-          email: email,
-          password: password,
-        }
-      );
-      const token = response.data.token;
-      successJob(token); // save token in locastorage, update token spicy variable, navigate to dashboard
-      setErrorMessage("");
-      setShowError(false);
-    } catch (err) {
-      console.log(err);
-      setErrorMessage(`${err}`);
-      setShowError(true);
-    }
+  const onSubmit = (e) => {
+    handleLogin(e, login, setErrorMessage, setShowError, email, password);
   };
 
   return (
@@ -56,12 +63,7 @@ function Login({ successJob }) {
             setShowError={setShowError}
           />
 
-          <Form
-            onSubmit={(e) => {
-              e.preventDefault(); // disable refresh page
-              login();
-            }}
-          >
+          <Form onSubmit={onSubmit}>
             {/* Form.Group used to combined thing make form layout clear, controlId is a unique identify used for Form.Control */}
             <Form.Group controlId="formBasicEmail" className="mb-3">
               <Form.Label>Email address</Form.Label>
@@ -84,11 +86,7 @@ function Login({ successJob }) {
               />
             </Form.Group>
 
-            <Button
-              variant="primary"
-              type="submit"
-              className="w-100"
-            >
+            <Button variant="primary" type="submit" className="w-100">
               Login
             </Button>
           </Form>

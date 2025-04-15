@@ -1,10 +1,16 @@
 import { Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
+import errorHandler from "../utils/errorHandler";
 
 function LogoutButton({ logout }) {
   const navigate = useNavigate();
-  const handleLogout = () => {
-    logout(); // using function provided by parent component, so that parent knows there is a logout
+  const handleLogout = async () => {
+    try {
+      await logout(); // using function provided by parent component, so that parent knows there is a logout
+    } catch (err) {
+      errorHandler(err, "Failed to logout.");
+    }
+
     navigate("/login");
   };
 
