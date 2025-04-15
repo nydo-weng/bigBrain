@@ -1,82 +1,64 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 
 import GameCard from "./GameCard";
+import { fetchGames, updateGames } from "../../apis/GameAPI";
 
 import Button from "react-bootstrap/Button";
 
 function Dashboard() {
-  // token will not change, don't need using useState
-  const token = localStorage.getItem("token");
   const [games, setGames] = useState([]);
 
   // call this while pageload
   useEffect(() => {
-    fetchGames();
+    loadGame();
   }, []);
 
-  const fetchGames = async () => {
+  const loadGame = async () => {
     try {
-      const response = await axios.get("http://localhost:5005/admin/games", {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (response.data && Array.isArray(response.data.games)) {
-        setGames(response.data.games);
-      } else {
-        setGames([]);
-      }
+      const fetchedGames = await fetchGames();
+      setGames(fetchedGames);
+      console.log(fetchedGames);
     } catch (err) {
-      console.error("Failed to fetch games:", err);
+      console.error("Failed to load games:", err);
     }
   };
 
-  const createGame = async () => {
+  const createGame = (gameName) => {
+    return {
+      owner: "a@a",
+      active: null,
+      oldSessions: [],
+      id: Date.now(),
+      questions: [],
+      name: gameName,
+      thumbnail: "",
+    };
+  };
+
+  const handleCreateGame = async () => {
     const gameName = window.prompt("Enter the name of your new game:");
     if (!gameName) return;
 
-    // needs user email, change it when using create game
-    // id use timestamp
     try {
-      const newGame = {
-        owner: "na@na",
-        active: null,
-        oldSessions: [],
-        id: Date.now(),
-        questions: [],
-        name: gameName,
-        thumbnail: "",
-      };
-
-      const updated = [newGame, ...games];
-
-      await axios.put(
-        "http://localhost:5005/admin/games",
-        { games: updated },
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        }
-      );
-
-      setGames(updated);
+      const createdGame = createGame(gameName);
+      const updatedGames = [createdGame, ...games];
+      await updateGames(updatedGames);
+      setGames(updatedGames);
     } catch (err) {
       console.error("Failed to create the game:", err);
     }
   };
 
-  const deleteGame = async (gameId) => {
+  const handleDeleteGame = async (gameId) => {
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this game?"
     );
     if (!confirmDelete) return;
-    try {
-      const updatedGames = games.filter((game) => game.id !== gameId);
 
-      await axios.put(
-        "http://localhost:5005/admin/games",
-        { games: updatedGames },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-      setGames(updatedGames);
+    try {
+      const deletedGames = games.filter((game) => game.id !== gameId);
+      await updateGames(deletedGames);
+      setGames(deletedGames);
     } catch (err) {
       console.error("Failed to delete the game:", err);
     }
@@ -85,9 +67,8 @@ function Dashboard() {
   return (
     <div className="container mt-4">
       <h1>Dashboard</h1>
-
       <div className="mb-3">
-        <Button onClick={createGame} variant="primary">
+        <Button onClick={handleCreateGame} variant="primary">
           Create new game
         </Button>
       </div>
@@ -95,7 +76,7 @@ function Dashboard() {
       <div className="row">
         {/* inside the map function is gamecard component, create card for each inside games */}
         {games.map((game) => (
-          <GameCard key={game.id} game={game} onDeleteGame={deleteGame} />
+          <GameCard key={game.id} game={game} onDeleteGame={handleDeleteGame} />
         ))}
       </div>
     </div>
