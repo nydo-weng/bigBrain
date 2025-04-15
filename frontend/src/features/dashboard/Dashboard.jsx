@@ -31,6 +31,8 @@ function Dashboard() {
     const gameName = window.prompt("Enter the name of your new game:");
     if (!gameName) return;
 
+    // needs user email, change it when using create game
+    // id use timestamp
     try {
       const newGame = {
         owner: "1@1.com",  
@@ -91,6 +93,7 @@ function Dashboard() {
         {games.map((game) => (
           <div key={game.id} className="col-md-4 mb-4">
             <div className="card">
+              {/* If the game object doesn't have a thumbnail field, use /public/vite.svg */}
               <img
                 src={
                   game.thumbnail && game.thumbnail.trim() !== ""
