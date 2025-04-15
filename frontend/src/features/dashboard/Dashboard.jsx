@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import GameCard from "./GameCard";
 import { fetchGames, updateGames } from "../../apis/GameAPI";
+import errorHandler from "../../utils/errorHandler";
 
 import Button from "react-bootstrap/Button";
 
@@ -17,12 +18,14 @@ function Dashboard() {
     try {
       const fetchedGames = await fetchGames();
       setGames(fetchedGames);
-      console.log(fetchedGames);
+      console.log(fetchedGames[0]);
     } catch (err) {
-      console.error("Failed to load games:", err);
+      errorHandler(err, "Failed to load games");
     }
   };
 
+  // backend minimal require a owner to create game,
+  // same name is allowed in backend
   const createGame = (gameName) => {
     return {
       owner: "a@a",
@@ -45,7 +48,7 @@ function Dashboard() {
       await updateGames(updatedGames);
       setGames(updatedGames);
     } catch (err) {
-      console.error("Failed to create the game:", err);
+      errorHandler(err, "Failed to create the game");
     }
   };
 
@@ -60,7 +63,7 @@ function Dashboard() {
       await updateGames(deletedGames);
       setGames(deletedGames);
     } catch (err) {
-      console.error("Failed to delete the game:", err);
+      errorHandler(err, "Failed to delete the game");
     }
   };
 
