@@ -50,7 +50,11 @@ function Register({ successJob }) {
           <h1 className="text-center mb-4">Register</h1>
 
           {/* Show ErrorAlert while errorMessage has some value */}
-          <ErrorAlert errorMessage={errorMessage} showError={showError} setShowError={setShowError}/>
+          <ErrorAlert
+            errorMessage={errorMessage}
+            showError={showError}
+            setShowError={setShowError}
+          />
 
           <Form
             onSubmit={(e) => {
