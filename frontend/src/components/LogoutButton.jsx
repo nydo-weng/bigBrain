@@ -1,11 +1,10 @@
 import { Button } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 
-function LogoutButton({ onLogout = () => {} }) {
+function LogoutButton({ logout }) {
   const navigate = useNavigate();
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    onLogout(); // using function provided by parent component, so that parent knows there is a logout
+    logout(); // using function provided by parent component, so that parent knows there is a logout
     navigate("/login");
   };
 

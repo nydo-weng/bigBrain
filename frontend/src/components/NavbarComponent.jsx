@@ -33,7 +33,7 @@ function NavbarComponent({ token, logout }) {
                     Dashboard
                   </Nav.Link>
                 )}
-                <LogoutButton onLogout={logout} />
+                <LogoutButton logout={logout} />
               </>
             ) : (
               // while not login, if not at login page, show login link in navbar, vice versa for register
