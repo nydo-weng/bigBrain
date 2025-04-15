@@ -87,7 +87,6 @@ function Login({ successJob }) {
             <Button
               variant="primary"
               type="submit"
-              onClick={login}
               className="w-100"
             >
               Login

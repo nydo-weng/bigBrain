@@ -120,7 +120,6 @@ function Register({ successJob }) {
             <Button
               variant="primary"
               type="submit"
-              onClick={register}
               className="w-100"
             >
               Register
