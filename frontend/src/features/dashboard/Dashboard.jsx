@@ -58,6 +58,23 @@ function Dashboard() {
     }
   };
 
+  const deleteGame = async (gameId) => {
+    const confirmDelete = window.confirm("Are you sure you want to delete this game?");
+    if (!confirmDelete) return;
+    try {
+      const updatedGames = games.filter((game) => game.id !== gameId);
+
+      await axios.put(
+        "http://localhost:5005/admin/games",
+        { games: updatedGames },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      setGames(updatedGames);
+    } catch (err) {
+      console.error("Failed to delete the game:", err);
+    }
+  };
+
   // Calculate the total time
   const computeTotalDuration = (questions) =>
     (questions || []).reduce((sum, q) => sum + (q.duration || 0), 0);
@@ -99,6 +116,12 @@ function Dashboard() {
                   variant="secondary"
                 >
                   Edit Game
+                </Button>
+                <Button
+                  onClick={() => deleteGame(game.id)}
+                  variant="danger"
+                >
+                  Delete Game
                 </Button>
               </div>
             </div>
