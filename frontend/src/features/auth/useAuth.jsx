@@ -21,6 +21,20 @@ const useAuth = () => {
     navigate("/dashboard");
   };
 
+  const register = async (email, password, name) => {
+    const response = await axios.post(
+      "http://localhost:5005/admin/auth/register",
+      {
+        email: email,
+        password: password,
+        name: name 
+      }
+    );
+    localStorage.setItem("token", response.data.token);
+    setToken(response.data.token);
+    navigate("/dashboard");
+  };
+
   const logout = async () => {
     await axios.post(
       "http://localhost:5005/admin/auth/logout",
@@ -34,7 +48,7 @@ const useAuth = () => {
     navigate("/login");
   };
 
-  return { token, login, logout };
+  return { token, login, logout, register };
 };
 
 export default useAuth;

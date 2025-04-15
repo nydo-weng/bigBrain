@@ -1,4 +1,4 @@
-import { Route, Routes, useNavigate } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 
 import useAuth from "../features/auth/useAuth";
 import Register from "../features/auth/Register";
@@ -8,14 +8,7 @@ import NavbarComponent from "../components/NavbarComponent";
 
 function Pages() {
   // use custome hook to manage token
-  const { token, login, logout } = useAuth();
-  const navigate = useNavigate();
-
-  // save token after login/register(login anyway)
-  const successJob = (token) => {
-    localStorage.setItem("token", token);
-    navigate("/dashboard");
-  };
+  const { token, login, logout, register } = useAuth();
 
   return (
     <>
@@ -23,10 +16,7 @@ function Pages() {
       <NavbarComponent token={token} logout={logout} />
       <Routes>
         <Route path="/" element={<Login login={login} />} />
-        <Route
-          path="/register"
-          element={<Register successJob={successJob} />}
-        />
+        <Route path="/register" element={<Register register={register} />} />
         <Route path="/login" element={<Login login={login} />} />
         <Route path="/dashboard" element={<Dashboard />} />
       </Routes>

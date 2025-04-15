@@ -1,7 +1,7 @@
 import { useState } from "react";
-import axios from "axios";
 
 import ErrorAlert from "../../components/ErrorAlert";
+import errorHandler from "../../utils/errorHandler";
 
 // using bootstrap for style
 import Button from "react-bootstrap/Button";
@@ -10,7 +10,45 @@ import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 
-function Register({ successJob }) {
+const handleRegister = async (
+  e,
+  register,
+  setErrorMessage,
+  setShowError,
+  email,
+  password,
+  confirmPassword,
+  setPassword,
+  setConfirmPassword,
+  userName
+) => {
+  e.preventDefault();
+  // before send to server, verify the confirm password localy first
+  if (password !== confirmPassword) {
+    setErrorMessage(
+      "The two passwords don't match, please re-enter your password!"
+    );
+    setShowError(true);
+    setPassword("");
+    setConfirmPassword("");
+    return;
+  }
+
+  try {
+    await register(email, password, userName);
+    setErrorMessage("");
+    setShowError(false);
+  } catch (err) {
+    errorHandler(err, "Failed to register");
+    const errorMsg = err.response
+      ? err.response.data.error
+      : "Unexpected error occurred.";
+    setErrorMessage(errorMsg);
+    setShowError(true);
+  }
+};
+
+function Register({ register }) {
   const [userName, setUserName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -18,35 +56,19 @@ function Register({ successJob }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false); // use for ErrorAlert
 
-  const register = async () => {
-    // before send to server, verify the confirm password localy first
-    if (password !== confirmPassword) {
-      setErrorMessage(
-        "The two passwords don't match, please re-enter your password!"
-      );
-      setShowError(true);
-      setPassword("");
-      setConfirmPassword("");
-      return;
-    }
-
-    try {
-      const response = await axios.post(
-        "http://localhost:5005/admin/auth/register",
-        {
-          email: email,
-          password: password,
-        }
-      );
-      const token = response.data.token;
-      successJob(token); // save token in locastorage, update token spicy variable, navigate to dashboard
-      setErrorMessage("");
-      setShowError(false);
-    } catch (err) {
-      console.log(err);
-      setErrorMessage(`${err}`);
-      setShowError(true);
-    }
+  const onSubmit = (e) => {
+    handleRegister(
+      e,
+      register,
+      setErrorMessage,
+      setShowError,
+      email,
+      password,
+      confirmPassword,
+      setPassword,
+      setConfirmPassword,
+      userName
+    );
   };
 
   return (
@@ -69,12 +91,7 @@ function Register({ successJob }) {
             setShowError={setShowError}
           />
 
-          <Form
-            onSubmit={(e) => {
-              e.preventDefault(); // disable refresh page
-              register();
-            }}
-          >
+          <Form onSubmit={onSubmit}>
             {/* Form.Group used to combined thing make form layout clear, controlId is a unique identify used for Form.Control */}
             <Form.Group controlId="formBasicName" className="mb-3">
               <Form.Label>User name</Form.Label>
@@ -117,11 +134,7 @@ function Register({ successJob }) {
               />
             </Form.Group>
 
-            <Button
-              variant="primary"
-              type="submit"
-              className="w-100"
-            >
+            <Button variant="primary" type="submit" className="w-100">
               Register
             </Button>
           </Form>
