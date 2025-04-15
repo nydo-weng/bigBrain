@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import axios from "axios";
-import { Route, Routes, Link, useNavigate } from "react-router-dom";
+import { Route, Routes, useNavigate } from "react-router-dom";
 
 import Register from "../features/auth/Register";
 import Login from "../features/auth/Login";
@@ -8,13 +8,11 @@ import Dashboard from "../features/dashboard/Dashboard";
 import NavbarComponent from "../components/NavbarComponent";
 
 function Pages() {
-  const [token, setToken] = useState(null);
+  // get token from localStorage
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
   const navigate = useNavigate();
 
-  useEffect(() => {
-    setToken(localStorage.getItem("token"));
-  }, []);
-
+  // save token after login/register(login anyway)
   const successJob = (token) => {
     localStorage.setItem("token", token);
     setToken(token);
@@ -42,19 +40,8 @@ function Pages() {
 
   return (
     <>
-      {/* {token ? (
-        <>
-          <button onClick={logout}>Logout</button>
-        </>
-      ) : (
-        <>
-          <Link to="/register">Register</Link>
-          &nbsp;|&nbsp;
-          <Link to="/login">Login</Link>
-        </>
-      )}
-      <hr /> */}
-      <NavbarComponent /> {/* add navbar to all page */}
+      {/* add navbar to all page */}
+      <NavbarComponent token={token} logout={logout} />
       <Routes>
         <Route path="/" element={<Login />} />
         <Route

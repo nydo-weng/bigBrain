@@ -1,9 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+
+import LogoutButton from "./LogoutButton";
 
 // using bootstrap for style
 import { Navbar, Nav, Container } from "react-bootstrap";
 
-function NavbarComponent() {
+function NavbarComponent({ token, logout }) {
+  const location = useLocation(); // contain routing information e.g. /login, /register
+
   return (
     <Navbar bg="dark" variant="dark" expand="lg">
       {/* center, limited width container */}
@@ -17,16 +21,39 @@ function NavbarComponent() {
         {/* Responsiveness: used with Toggle for small screen */}
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ml-auto">
-            {/* using as, render Nav.Link as Link */}
-            <Nav.Link as={Link} to="/login">
-              Login
-            </Nav.Link>
-            <Nav.Link as={Link} to="/register">
-              Register
-            </Nav.Link>
-            <Nav.Link as={Link} to="/dashboard">
-              Dashboard
-            </Nav.Link>
+            {token ? (
+              // while already login, if at dashboard, only logout button on navbar
+              <>
+                {location.pathname !== "/dashboard" && (
+                  <Nav.Link
+                    as={Link}
+                    to="/dashboard"
+                    className="text-white px-3"
+                  >
+                    Dashboard
+                  </Nav.Link>
+                )}
+                <LogoutButton onLogout={logout} />
+              </>
+            ) : (
+              // while not login, if not at login page, show login link in navbar, vice versa for register
+              <>
+                {location.pathname !== "/login" && (
+                  <Nav.Link as={Link} to="/login" className="text-white px-3">
+                    Login
+                  </Nav.Link>
+                )}
+                {location.pathname !== "/register" && (
+                  <Nav.Link
+                    as={Link}
+                    to="/register"
+                    className="text-white px-3"
+                  >
+                    Register
+                  </Nav.Link>
+                )}
+              </>
+            )}
           </Nav>
         </Navbar.Collapse>
       </Container>
