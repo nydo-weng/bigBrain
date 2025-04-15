@@ -1,4 +1,85 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import Button from "react-bootstrap/Button";
+
 function Dashboard() {
-  return <>Dashboard</>;
+  const navigate = useNavigate();
+  const [token] = useState(localStorage.getItem("token"));
+  const [games, setGames] = useState([]);
+
+  useEffect(() => {
+    fetchGames();
+  }, []);
+
+  const fetchGames = async () => {
+    try {
+      const response = await axios.get("http://localhost:5005/admin/games", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (response.data && Array.isArray(response.data.games)) {
+        setGames(response.data.games);
+      } else {
+        setGames([]);
+      }
+    } catch (err) {
+      console.error("Failed to fetch games:", err);
+    }
+  };
+
+  const createGame = async () => {
+
+  };
+
+  // Calculate the total time
+  const computeTotalDuration = (questions) =>
+    (questions || []).reduce((sum, q) => sum + (q.duration || 0), 0);
+
+  return (
+    <div className="container mt-4">
+      <h1>Dashboard</h1>
+      <div className="mb-3">
+        <Button onClick={createGame} variant="primary">
+          Create new game
+        </Button>
+      </div>
+      <div className="row">
+        {games.map((game) => (
+          <div key={game.id} className="col-md-4 mb-4">
+            <div className="card">
+              <img
+                src={
+                  game.thumbnail && game.thumbnail.trim() !== ""
+                    ? game.thumbnail
+                    : "/vite.svg"
+                }
+                style={{ width: "50px", height: "50px", objectFit: "cover" }}
+                className="card-img-top"
+                alt={game.name ? game.name : `Game ${game.id}`}
+              />
+              <div className="card-body">
+                <h5 className="card-title">
+                  {game.name ? game.name : `Game ${game.id}`}
+                </h5>
+                <p className="card-text">
+                  Number of questions: {game.questions?.length || 0}
+                </p>
+                <p className="card-text">
+                  Total duration: {computeTotalDuration(game.questions)}s
+                </p>
+                <Button
+                  onClick={() => navigate(`/game/${game.id}`)}
+                  variant="secondary"
+                >
+                  Edit Game
+                </Button>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
-export default Dashboard;
+
+export default Dashboard
