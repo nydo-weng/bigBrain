@@ -5,6 +5,7 @@ import { Route, Routes, Link, useNavigate } from "react-router-dom";
 import Register from "../features/auth/Register";
 import Login from "../features/auth/Login";
 import Dashboard from "../features/dashboard/Dashboard";
+import NavbarComponent from "../components/NavbarComponent";
 
 function Pages() {
   const [token, setToken] = useState(null);
@@ -53,6 +54,7 @@ function Pages() {
         </>
       )}
       <hr />
+      <NavbarComponent /> {/* add navbar to all page */}
       <Routes>
         <Route path="/" element={<Login />} />
         <Route
