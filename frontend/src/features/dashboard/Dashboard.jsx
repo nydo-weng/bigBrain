@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import axios from "axios";
+
+import GameCard from "./GameCard";
+
 import Button from "react-bootstrap/Button";
 
 function Dashboard() {
-  const navigate = useNavigate();
-  const [token] = useState(localStorage.getItem("token"));
+  // token will not change, don't need using useState
+  const token = localStorage.getItem("token");
   const [games, setGames] = useState([]);
 
+  // call this while pageload
   useEffect(() => {
     fetchGames();
   }, []);
@@ -35,13 +38,13 @@ function Dashboard() {
     // id use timestamp
     try {
       const newGame = {
-        owner: "1@1.com",  
+        owner: "na@na",
         active: null,
         oldSessions: [],
-        id: Date.now(),      
+        id: Date.now(),
         questions: [],
-        name: gameName,        
-        thumbnail: "",    
+        name: gameName,
+        thumbnail: "",
       };
 
       const updated = [newGame, ...games];
@@ -61,7 +64,9 @@ function Dashboard() {
   };
 
   const deleteGame = async (gameId) => {
-    const confirmDelete = window.confirm("Are you sure you want to delete this game?");
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this game?"
+    );
     if (!confirmDelete) return;
     try {
       const updatedGames = games.filter((game) => game.id !== gameId);
@@ -77,62 +82,24 @@ function Dashboard() {
     }
   };
 
-  // Calculate the total time
-  const computeTotalDuration = (questions) =>
-    (questions || []).reduce((sum, q) => sum + (q.duration || 0), 0);
-
   return (
     <div className="container mt-4">
       <h1>Dashboard</h1>
+
       <div className="mb-3">
         <Button onClick={createGame} variant="primary">
           Create new game
         </Button>
       </div>
+
       <div className="row">
+        {/* inside the map function is gamecard component, create card for each inside games */}
         {games.map((game) => (
-          <div key={game.id} className="col-md-4 mb-4">
-            <div className="card">
-              {/* If the game object doesn't have a thumbnail field, use /public/vite.svg */}
-              <img
-                src={
-                  game.thumbnail && game.thumbnail.trim() !== ""
-                    ? game.thumbnail
-                    : "/vite.svg"
-                }
-                style={{ width: "50px", height: "50px", objectFit: "cover" }}
-                className="card-img-top"
-                alt={game.name ? game.name : `Game ${game.id}`}
-              />
-              <div className="card-body">
-                <h5 className="card-title">
-                  {game.name ? game.name : `Game ${game.id}`}
-                </h5>
-                <p className="card-text">
-                  Number of questions: {game.questions?.length || 0}
-                </p>
-                <p className="card-text">
-                  Total duration: {computeTotalDuration(game.questions)}s
-                </p>
-                <Button
-                  onClick={() => navigate(`/game/${game.id}`)}
-                  variant="secondary"
-                >
-                  Edit Game
-                </Button>
-                <Button
-                  onClick={() => deleteGame(game.id)}
-                  variant="danger"
-                >
-                  Delete Game
-                </Button>
-              </div>
-            </div>
-          </div>
+          <GameCard key={game.id} game={game} onDeleteGame={deleteGame} />
         ))}
       </div>
     </div>
   );
 }
 
-export default Dashboard
+export default Dashboard;
