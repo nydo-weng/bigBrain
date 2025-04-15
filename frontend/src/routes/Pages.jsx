@@ -42,7 +42,7 @@ function Pages() {
 
   return (
     <>
-      {token ? (
+      {/* {token ? (
         <>
           <button onClick={logout}>Logout</button>
         </>
@@ -53,7 +53,7 @@ function Pages() {
           <Link to="/login">Login</Link>
         </>
       )}
-      <hr />
+      <hr /> */}
       <NavbarComponent /> {/* add navbar to all page */}
       <Routes>
         <Route path="/" element={<Login />} />

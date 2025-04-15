@@ -1,17 +1,24 @@
 import { Link } from "react-router-dom";
-import { Navbar, Nav, Container } from "react-bootstrap";   {/* using bootstrap for style */}
+
+// using bootstrap for style
+import { Navbar, Nav, Container } from "react-bootstrap";
 
 function NavbarComponent() {
   return (
     <Navbar bg="dark" variant="dark" expand="lg">
-      <Container>   {/* center, limited width container */}
-        <Navbar.Brand as={Link} to="/"> {/* use to display website name, at top left of navbar */}
+      {/* center, limited width container */}
+      <Container>
+        {/* use to display website name, at top left of navbar */}
+        <Navbar.Brand as={Link} to="/">
           BigBrain 🧠
-        </Navbar.Brand>{" "}
-        <Navbar.Toggle aria-controls="basic-navbar-nav" />  {/* Responsiveness: while page width become less, a humburger icon instead of show links in collapse */}
-        <Navbar.Collapse id="basic-navbar-nav"> {/* Responsiveness: used with Toggle for small screen */}
+        </Navbar.Brand>
+        {/* Responsiveness: while page width become less, a humburger icon instead of show links in collapse */}
+        <Navbar.Toggle aria-controls="basic-navbar-nav" />
+        {/* Responsiveness: used with Toggle for small screen */}
+        <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ml-auto">
-            <Nav.Link as={Link} to="/login">  {/* using as, render Nav.Link as Link */}
+            {/* using as, render Nav.Link as Link */}
+            <Nav.Link as={Link} to="/login">
               Login
             </Nav.Link>
             <Nav.Link as={Link} to="/register">

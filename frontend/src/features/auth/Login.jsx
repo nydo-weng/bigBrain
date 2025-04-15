@@ -1,7 +1,12 @@
 import { useState } from "react";
 import axios from "axios";
 
+// using bootstrap for style
 import Button from "react-bootstrap/Button";
+import Form from "react-bootstrap/Form";
+import Container from "react-bootstrap/Container";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
 
 function Login({ successJob }) {
   const [email, setEmail] = useState("");
@@ -17,9 +22,6 @@ function Login({ successJob }) {
         }
       );
       const token = response.data.token;
-      {
-        /* save token in locastorage, update token spicy variable, navigate to dashboard */
-      }
       successJob(token);
     } catch (err) {
       console.log(err);
@@ -27,28 +29,55 @@ function Login({ successJob }) {
   };
 
   return (
-    <>
-      <h1>Login</h1>
-      Email:{" "}
-      <input
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        type="text"
-      />
-      <br />
-      Password:{" "}
-      <input
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        type="text"
-      />
-      <br />
-      {/* <button onClick={login}>Login</button> */}
-      <Button onClick={login} variant="primary">
-        Login
-      </Button>
-    </>
+    <Container
+      className="d-flex justify-content-center align-items-start"
+      style={{
+        minHeight: "calc(100vh - 56px)", // navbar height is * + 40 + 8 = 56 px, minuse it to avoid scroll
+        paddingTop: "10vh", // "Login" text has gap with navbar
+      }}
+    >
+      <Row className="w-100">
+        {/* Responsiveness: at md and bigger screen, the col take 6/12, at lg and bigger screen, the col take 4/12, 12 is default number of col in bootstrap, max-auto for centering */}
+        <Col md={6} lg={4} className="mx-auto">
+
+          <h1 className="text-center mb-4">Login</h1>
+
+          <Form>
+            {/* Form.Group used to combined thing make form layout clear, controlId is a unique identify used for Form.Control */}
+            <Form.Group controlId="formBasicEmail" className="mb-3">
+              <Form.Label>Email address</Form.Label>
+              {/* Form.Control used to create input, like <input> */}
+              <Form.Control
+                type="email"
+                placeholder="Enter email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </Form.Group>
+
+            <Form.Group controlId="formBasicPassword" className="mb-3">
+              <Form.Label>Password</Form.Label>
+              <Form.Control
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </Form.Group>
+
+            <Button
+              variant="primary"
+              type="button"
+              onClick={login}
+              className="w-100"
+            >
+              Login
+            </Button>
+          </Form>
+        </Col>
+      </Row>
+    </Container>
   );
 }
 
-export default Login;
+export default Login
