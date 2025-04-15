@@ -11,12 +11,25 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 
 function Register({ successJob }) {
+  const [userName, setUserName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false); // use for ErrorAlert
 
   const register = async () => {
+    // before send to server, verify the confirm password localy first
+    if (password !== confirmPassword) {
+      setErrorMessage(
+        "The two passwords don't match, please re-enter your password!"
+      );
+      setShowError(true);
+      setPassword("");
+      setConfirmPassword("");
+      return;
+    }
+
     try {
       const response = await axios.post(
         "http://localhost:5005/admin/auth/register",
@@ -63,9 +76,19 @@ function Register({ successJob }) {
             }}
           >
             {/* Form.Group used to combined thing make form layout clear, controlId is a unique identify used for Form.Control */}
+            <Form.Group controlId="formBasicName" className="mb-3">
+              <Form.Label>User name</Form.Label>
+              {/* Form.Control used to create input, like <input> */}
+              <Form.Control
+                type="text"
+                placeholder="Enter user name"
+                value={userName}
+                onChange={(e) => setUserName(e.target.value)}
+              />
+            </Form.Group>
+
             <Form.Group controlId="formBasicEmail" className="mb-3">
               <Form.Label>Email address</Form.Label>
-              {/* Form.Control used to create input, like <input> */}
               <Form.Control
                 type="email"
                 placeholder="Enter email"
@@ -81,6 +104,16 @@ function Register({ successJob }) {
                 placeholder="Enter password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+              />
+            </Form.Group>
+
+            <Form.Group controlId="formBasicConfirmPassword" className="mb-3">
+              <Form.Label>Confirm Password</Form.Label>
+              <Form.Control
+                type="password"
+                placeholder="Enter password again"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
               />
             </Form.Group>
 
