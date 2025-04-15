@@ -42,7 +42,7 @@ function Dashboard() {
         thumbnail: "",    
       };
 
-      const updated = [...games, newGame];
+      const updated = [newGame, ...games];
 
       await axios.put(
         "http://localhost:5005/admin/games",
