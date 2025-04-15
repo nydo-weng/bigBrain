@@ -2,9 +2,9 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { Route, Routes, Link, useNavigate } from "react-router-dom";
 
-import Register from "./Register";
-import Login from "./Login";
-import Dashboard from "./Dashboard";
+import Register from "../features/auth/Register";
+import Login from "../features/auth/Login";
+import Dashboard from "../features/dashboard/Dashboard";
 
 function Pages() {
   const [token, setToken] = useState(null);
