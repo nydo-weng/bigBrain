@@ -4,7 +4,7 @@ import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import { Card } from "react-bootstrap";
 import errorHandler from "../../utils/errorHandler";
-import { mutateGame } from "../../apis/GameAPI";
+import { mutateGame } from "../../apis/AdminAPI";
 
 function GameCard({
   game, // contain basic info for a game

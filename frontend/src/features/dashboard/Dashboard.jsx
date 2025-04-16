@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import GameCard from "./GameCard";
-import { fetchGames, updateGames } from "../../apis/GameAPI";
+import { fetchGames, updateGames } from "../../apis/AdminAPI";
 import errorHandler from "../../utils/errorHandler";
 import FormModal from "../../components/FormModal";
 
