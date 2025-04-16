@@ -12,6 +12,9 @@ function GameEdit() {
   const currentGame = games?.find((g) => g.id === game.id);
   console.log(currentGame);
 
+  const questions = currentGame.questions;
+  console.log(questions)
+
   return (
     <>
       <h1>editing |{currentGame.name}| </h1>

@@ -3,11 +3,17 @@ import { useEffect, useState } from "react";
 import GameCard from "./GameCard";
 import { fetchGames, updateGames } from "../../apis/GameAPI";
 import errorHandler from "../../utils/errorHandler";
+import FormModal from "../../components/FormModal";
 
 import Button from "react-bootstrap/Button";
+import Form from "react-bootstrap/Form";
 
 function Dashboard() {
   const [games, setGames] = useState([]);
+  const [showFormModal, setShowFormModal] = useState(false);
+
+  const [gameName, setGameName] = useState("");
+  const [moreInfo, setMoreInfo] = useState("");
 
   // call this while pageload
   useEffect(() => {
@@ -25,7 +31,7 @@ function Dashboard() {
 
   // backend minimal require a owner to create game, (owner is a email, checked backend)
   // same name is allowed in backend, hard coded now, change it later
-  const createGame = (gameName) => {
+  const createGame = () => {
     return {
       owner: localStorage.getItem("email"),
       active: null,
@@ -38,14 +44,14 @@ function Dashboard() {
   };
 
   const handleCreateGame = async () => {
-    const gameName = window.prompt("Enter the name of your new game:");
-    if (!gameName) return;
-
     try {
       const createdGame = createGame(gameName);
       const updatedGames = [createdGame, ...games];
       await updateGames(updatedGames);
       setGames(updatedGames);
+      setShowFormModal(false); // close modal after game created
+      setGameName("");  // clear form value
+      setMoreInfo("");
     } catch (err) {
       errorHandler(err, "Failed to create the game");
     }
@@ -70,15 +76,48 @@ function Dashboard() {
     <div className="container mt-4">
       <h1>Dashboard</h1>
       <div className="mb-3">
-        <Button onClick={handleCreateGame} variant="primary">
+        <Button onClick={() => setShowFormModal(true)} variant="primary">
           Create new game
         </Button>
       </div>
 
+      <FormModal
+        show={showFormModal}
+        onClose={() => setShowFormModal(false)}
+        title="Create new game:"
+        onSubmit={handleCreateGame}
+      >
+        <Form>
+          <Form.Group controlId="formBasicGameName" className="mb-3">
+            <Form.Label>Game name</Form.Label>
+            <Form.Control
+              type="text"
+              placeholder="Game name"
+              value={gameName}
+              onChange={(e) => setGameName(e.target.value)}
+            />
+          </Form.Group>
+          <Form.Group controlId="formBasicMoreInfo" className="mb-3">
+            <Form.Label>More info</Form.Label>
+            <Form.Control
+              type="text"
+              placeholder="More info"
+              value={moreInfo}
+              onChange={(e) => setMoreInfo(e.target.value)}
+            />
+          </Form.Group>
+        </Form>
+      </FormModal>
+
       <div className="row">
         {/* inside the map function is gamecard component, create card for each inside games */}
         {games.map((game) => (
-          <GameCard key={game.id} game={game} games={games} onDeleteGame={handleDeleteGame} />
+          <GameCard
+            key={game.id}
+            game={game}
+            games={games}
+            onDeleteGame={handleDeleteGame}
+          />
         ))}
       </div>
     </div>
