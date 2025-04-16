@@ -1,18 +1,46 @@
-// src/components/GameCard.jsx
 import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 
 import Button from "react-bootstrap/Button";
 import { Card } from "react-bootstrap";
+import errorHandler from "../../utils/errorHandler";
+import { mutateGame } from "../../apis/GameAPI";
 
 function GameCard({
   game, // contain basic info for a game
   onDeleteGame, // function called while delete button clciked
   games, // contain all games for current user
 }) {
+  const [gameActive, setGameActive] = useState(game.active === null ? false : true);
+  // useState to set sessionId for a gamecard, so that a game will always have one sessionId with or null
+  const [gameSession, setGameSession] = useState(game.active);
+
   const navigate = useNavigate();
 
   const computeTotalDuration = (questions) =>
     (questions || []).reduce((sum, q) => sum + (q.duration || 0), 0);
+
+  const handleStartEnd = async () => {
+    // navigate(`/game/join/${game.active}`, { state: { games, game } })
+    console.log(`open a seesion for ${game.id}`);
+    
+    try {
+      const mutateResponse = await mutateGame(game.id, gameActive ? "END" : "START");
+
+      if (!gameActive) {
+        console.log("Started:", mutateResponse.data.data.sessionId);
+      } else {
+        console.log("Ended:", mutateResponse.data.data.sessionId);
+      }
+
+      setGameActive(!gameActive)
+    } catch (err) {
+      errorHandler(err, `Failed to ${gameActive ? "end" : "start"} game session for ${game.id}`)
+    }
+
+    console.log(game.id);
+    console.log(`game session is ${game.active}`);
+  };
 
   return (
     <div className="col-md-4 mb-4">
@@ -38,6 +66,8 @@ function GameCard({
             {game.name}
           </Card.Title>
 
+          <p>game is {gameActive ? "active" : "not active"}</p>
+
           <Card.Text className="text-muted small mb-1">
             Questions: <strong>{game.questions?.length || 0}</strong>
           </Card.Text>
@@ -47,23 +77,38 @@ function GameCard({
           </Card.Text>
 
           {/* mt-auto will fill all rest space, so that push the button to the bottom */}
-          <div className="mt-auto d-flex justify-content-between gap-2">
-            <Button
-              variant="outline-primary"
-              className="w-100"
-              // pass games to GameEdit
-              onClick={() => navigate(`/game/${game.id}`, { state: { games, game }})}
-            >
-              Edit
-            </Button>
+          <div className="mt-auto d-flex flex-column gap-2">
+            {/* first row for edit, delete buttons */}
+            <div className="d-flex justify-content-between gap-2">
+              <Button
+                variant="outline-primary"
+                className="w-100"
+                // pass games to GameEdit
+                onClick={() =>
+                  navigate(`/game/${game.id}`, { state: { games, game } })
+                }
+              >
+                Edit
+              </Button>
 
-            <Button
-              variant="outline-danger"
-              className="w-100"
-              onClick={() => onDeleteGame(game.id)}
-            >
-              Delete
-            </Button>
+              <Button
+                variant="outline-danger"
+                className="w-100"
+                onClick={() => onDeleteGame(game.id)}
+              >
+                Delete
+              </Button>
+            </div>
+            {/* second row for start button */}
+            <div className="d-flex justify-content-between gap-2">
+              <Button
+                variant={gameActive ? "secondary" : "success"}
+                className="w-100"
+                onClick={handleStartEnd}
+              >
+                {gameActive ? "Stop" : "Start"}
+              </Button>
+            </div>
           </div>
         </Card.Body>
       </Card>
