@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import { CopyToClipboard } from 'react-copy-to-clipboard';
+import { CopyToClipboard } from "react-copy-to-clipboard";
 
 import errorHandler from "../../utils/errorHandler";
 import { mutateGame } from "../../apis/AdminAPI";
@@ -29,12 +29,12 @@ function GameCard({ game, onDeleteGame, games }) {
     try {
       const mutateResponse = await mutateGame(
         game.id,
-        gameActive ? "END" : "START",
+        gameActive ? "END" : "START"
       );
       setGameActive(!gameActive);
       setGameSession(mutateResponse.data.data.sessionId);
       !gameActive && setShowSessionIdModal(true);
-      console.log(mutateResponse)
+      console.log(mutateResponse);
     } catch (err) {
       errorHandler(
         err,
@@ -72,15 +72,14 @@ function GameCard({ game, onDeleteGame, games }) {
               text={`http://localhost:3000/session/${gameSession}/player`}
             >
               <Button variant="outline-primary" className="w-100">
-                Copy URL
+                Copy Link
               </Button>
             </CopyToClipboard>
           </Modal.Body>
-
         </Modal>
 
         {/* div for thumbnail display, ratio and ratio-16x9 make it calcualte height based on width and maintain 16x9 all the time */}
-        <div className="ratio ratio-16x9">
+        {/* <div className="ratio ratio-16x9">
           <Card.Img
             variant="top"
             src={
@@ -89,6 +88,36 @@ function GameCard({ game, onDeleteGame, games }) {
                 : "https://files.softicons.com/download/game-icons/brain-games-icons-by-quizanswers/ico/Quiz-Games.ico"
             }
             alt={game.name} // game should always have a name, so game.name should be enough
+            style={{ objectFit: "cover" }}
+          />
+        </div> */}
+
+        <div className="position-relative ratio ratio-16x9">
+          {gameActive && (
+            <div
+              className="position-absolute top-0 end-0"
+              style={{
+                backgroundColor: "rgba(20, 93, 160, 0.7)",
+                color: "white",
+                borderRadius: "0.25rem",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                zIndex: 1,
+              }}
+            >
+              Session living...
+            </div>
+          )}
+
+          <Card.Img
+            variant="top"
+            src={
+              game.thumbnail && game.thumbnail.trim() !== ""
+                ? game.thumbnail
+                : "https://files.softicons.com/download/game-icons/brain-games-icons-by-quizanswers/ico/Quiz-Games.ico"
+            }
+            alt={game.name}
             style={{ objectFit: "cover" }}
           />
         </div>
@@ -100,7 +129,10 @@ function GameCard({ game, onDeleteGame, games }) {
             {game.name}
           </Card.Title>
 
-          <p>game is {gameActive ? `active on session: ${gameSession} `: "not active"}</p>
+          <p>
+            game is{" "}
+            {gameActive ? `active on session: ${gameSession} ` : "not active"}
+          </p>
 
           <Card.Text className="text-muted small mb-1">
             Questions: <strong>{game.questions?.length || 0}</strong>
@@ -142,6 +174,16 @@ function GameCard({ game, onDeleteGame, games }) {
               >
                 {gameActive ? "Stop" : "Start"}
               </Button>
+
+              {gameActive && (
+                <Button
+                  variant="primary"
+                  className="w-100"
+                  onClick={() => navigate(`/session/${gameSession}`)}
+                >
+                  Host
+                </Button>
+              )}
             </div>
           </div>
         </Card.Body>
