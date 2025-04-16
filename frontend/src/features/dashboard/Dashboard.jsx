@@ -18,17 +18,16 @@ function Dashboard() {
     try {
       const fetchedGames = await fetchGames();
       setGames(fetchedGames);
-      console.log(fetchedGames[0]);
     } catch (err) {
       errorHandler(err, "Failed to load games");
     }
   };
 
-  // backend minimal require a owner to create game,
-  // same name is allowed in backend
+  // backend minimal require a owner to create game, (owner is a email, checked backend)
+  // same name is allowed in backend, hard coded now, change it later
   const createGame = (gameName) => {
     return {
-      owner: "a@a",
+      owner: localStorage.getItem("email"),
       active: null,
       oldSessions: [],
       id: Date.now(),

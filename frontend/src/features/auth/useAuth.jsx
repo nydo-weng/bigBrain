@@ -3,6 +3,24 @@ import { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+const afterLogin = (response, setToken, navigate, email) => {
+  localStorage.setItem("token", response.data.token);
+  localStorage.setItem("email", email);
+  setToken(response.data.token);
+  navigate("/dashboard");
+
+  console.log(localStorage);
+};
+
+const afterLogout = (setToken, navigate) => {
+  setToken(null);
+  localStorage.removeItem("token");
+  localStorage.removeItem("email");
+  navigate("/login");
+
+  console.log(localStorage);
+};
+
 const useAuth = () => {
   const [token, setToken] = useState(() => localStorage.getItem("token"));
   const navigate = useNavigate();
@@ -16,9 +34,7 @@ const useAuth = () => {
         password: password,
       }
     );
-    localStorage.setItem("token", response.data.token);
-    setToken(response.data.token);
-    navigate("/dashboard");
+    afterLogin(response, setToken, navigate, email);
   };
 
   const register = async (email, password, name) => {
@@ -27,12 +43,10 @@ const useAuth = () => {
       {
         email: email,
         password: password,
-        name: name 
+        name: name,
       }
     );
-    localStorage.setItem("token", response.data.token);
-    setToken(response.data.token);
-    navigate("/dashboard");
+    afterLogin(response, setToken, navigate, email);
   };
 
   const logout = async () => {
@@ -43,9 +57,7 @@ const useAuth = () => {
         headers: { Authorization: `Bearer ${token}` },
       }
     );
-    setToken(null);
-    localStorage.removeItem("token");
-    navigate("/login");
+    afterLogout(setToken, navigate);
   };
 
   return { token, login, logout, register };
