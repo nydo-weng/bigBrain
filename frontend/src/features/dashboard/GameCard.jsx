@@ -1,21 +1,24 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
+import { CopyToClipboard } from 'react-copy-to-clipboard';
 
-import Button from "react-bootstrap/Button";
-import { Card } from "react-bootstrap";
 import errorHandler from "../../utils/errorHandler";
 import { mutateGame } from "../../apis/AdminAPI";
 
-function GameCard({
-  game, // contain basic info for a game
-  onDeleteGame, // function called while delete button clciked
-  games, // contain all games for current user
-}) {
+import Button from "react-bootstrap/Button";
+import { Card } from "react-bootstrap";
+import { Modal, Form } from "react-bootstrap";
+
+// game : contain basic info for a game
+// onDeleteGame: function called while delete button clciked
+// game: contain all games for current user
+function GameCard({ game, onDeleteGame, games }) {
   const [gameActive, setGameActive] = useState(
     game.active === null ? false : true
   );
   // useState to set sessionId for a gamecard, so that a game will always have one sessionId with or null
   const [gameSession, setGameSession] = useState(game.active);
+  const [showSessionIdModal, setShowSessionIdModal] = useState(false);
 
   const navigate = useNavigate();
 
@@ -26,26 +29,56 @@ function GameCard({
     try {
       const mutateResponse = await mutateGame(
         game.id,
-        gameActive ? "END" : "START"
+        gameActive ? "END" : "START",
       );
-      setGameSession(mutateResponse.data.data.sessionId);
       setGameActive(!gameActive);
+      setGameSession(mutateResponse.data.data.sessionId);
+      !gameActive && setShowSessionIdModal(true);
+      console.log(mutateResponse)
     } catch (err) {
       errorHandler(
         err,
         `Failed to ${gameActive ? "end" : "start"} game session for ${game.id}`
       );
     }
-    console.log(
-      `game session is ${
-        gameActive ? `active on ${gameSession}` : `not active`
-      }`
-    );
   };
 
   return (
     <div className="col-md-4 mb-4">
       <Card className="h-100 shadow-sm border-0">
+        {/* modal while create new session */}
+        <Modal
+          show={showSessionIdModal}
+          onHide={() => setShowSessionIdModal(false)}
+          centered
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Session Started</Modal.Title>
+          </Modal.Header>
+
+          <Modal.Body>
+            <p>
+              Session ID: <strong>{gameSession}</strong>
+            </p>
+
+            <Form.Control
+              type="text"
+              value={`http://localhost:3000/session/${gameSession}/player`}
+              readOnly
+              className="mb-3"
+            />
+
+            <CopyToClipboard
+              text={`http://localhost:3000/session/${gameSession}/player`}
+            >
+              <Button variant="outline-primary" className="w-100">
+                Copy URL
+              </Button>
+            </CopyToClipboard>
+          </Modal.Body>
+
+        </Modal>
+
         {/* div for thumbnail display, ratio and ratio-16x9 make it calcualte height based on width and maintain 16x9 all the time */}
         <div className="ratio ratio-16x9">
           <Card.Img
@@ -67,7 +100,7 @@ function GameCard({
             {game.name}
           </Card.Title>
 
-          <p>game is {gameActive ? "active" : "not active"}</p>
+          <p>game is {gameActive ? `active on session: ${gameSession} `: "not active"}</p>
 
           <Card.Text className="text-muted small mb-1">
             Questions: <strong>{game.questions?.length || 0}</strong>
