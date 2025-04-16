@@ -11,7 +11,9 @@ function GameCard({
   onDeleteGame, // function called while delete button clciked
   games, // contain all games for current user
 }) {
-  const [gameActive, setGameActive] = useState(game.active === null ? false : true);
+  const [gameActive, setGameActive] = useState(
+    game.active === null ? false : true
+  );
   // useState to set sessionId for a gamecard, so that a game will always have one sessionId with or null
   const [gameSession, setGameSession] = useState(game.active);
 
@@ -21,25 +23,24 @@ function GameCard({
     (questions || []).reduce((sum, q) => sum + (q.duration || 0), 0);
 
   const handleStartEnd = async () => {
-    // navigate(`/game/join/${game.active}`, { state: { games, game } })
-    console.log(`open a seesion for ${game.id}`);
-    
     try {
-      const mutateResponse = await mutateGame(game.id, gameActive ? "END" : "START");
-
-      if (!gameActive) {
-        console.log("Started:", mutateResponse.data.data.sessionId);
-      } else {
-        console.log("Ended:", mutateResponse.data.data.sessionId);
-      }
-
-      setGameActive(!gameActive)
+      const mutateResponse = await mutateGame(
+        game.id,
+        gameActive ? "END" : "START"
+      );
+      setGameSession(mutateResponse.data.data.sessionId);
+      setGameActive(!gameActive);
     } catch (err) {
-      errorHandler(err, `Failed to ${gameActive ? "end" : "start"} game session for ${game.id}`)
+      errorHandler(
+        err,
+        `Failed to ${gameActive ? "end" : "start"} game session for ${game.id}`
+      );
     }
-
-    console.log(game.id);
-    console.log(`game session is ${game.active}`);
+    console.log(
+      `game session is ${
+        gameActive ? `active on ${gameSession}` : `not active`
+      }`
+    );
   };
 
   return (
