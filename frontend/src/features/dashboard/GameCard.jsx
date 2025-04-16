@@ -21,6 +21,8 @@ function GameCard({ game, onDeleteGame, games }) {
   const [showSessionIdModal, setShowSessionIdModal] = useState(false);
   const [showResultModal, setShowResultModal] = useState(false);
 
+  const [copied, setCopied] = useState(false);
+
   const navigate = useNavigate();
 
   const computeTotalDuration = (questions) =>
@@ -75,6 +77,10 @@ function GameCard({ game, onDeleteGame, games }) {
 
             <CopyToClipboard
               text={`http://localhost:3000/session/${gameSession}/player`}
+              onCopy={() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2000);
+              }}
             >
               <Button variant="outline-primary" className="w-100">
                 Copy Link
@@ -118,6 +124,22 @@ function GameCard({ game, onDeleteGame, games }) {
             </div>
           </Modal.Body>
         </Modal>
+
+        {/* indicate copy scussful */}
+        {copied && (
+          <div
+            className="position-fixed top-0 start-50 translate-middle-x text-success small text-center shadow-sm"
+            style={{
+              marginTop: "10vh",
+              zIndex: 9999,
+              backgroundColor: "#d4edda",
+              borderRadius: "0.25rem", // 圆角背景
+              padding: "0.5rem",
+            }}
+          >
+            ✅ Copied to clipboard!
+          </div>
+        )}
 
         {/* div for thumbnail display, ratio and ratio-16x9 make it calcualte height based on width and maintain 16x9 all the time */}
         {/* <div className="ratio ratio-16x9">
@@ -171,8 +193,31 @@ function GameCard({ game, onDeleteGame, games }) {
           </Card.Title>
 
           <p>
-            game is{" "}
-            {gameActive ? `active on session: ${gameSession} ` : "not active"}
+            {gameActive ? (
+              <>
+                Session Id:&nbsp;
+                <CopyToClipboard
+                  text={gameSession}
+                  onCopy={() => {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  }}
+                >
+                  <span
+                    role="button"
+                    title="Click to copy"
+                    style={{
+                      fontWeight: "bold",
+                      cursor: "pointer",
+                    }}
+                  >
+                    {gameSession} 📋
+                  </span>
+                </CopyToClipboard>
+              </>
+            ) : (
+              "Not active."
+            )}
           </p>
 
           <Card.Text className="text-muted small mb-1">
@@ -190,6 +235,10 @@ function GameCard({ game, onDeleteGame, games }) {
               {gameActive ? (
                 <CopyToClipboard
                   text={`http://localhost:3000/session/${gameSession}/player`}
+                  onCopy={() => {
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 2000);
+                  }}
                 >
                   <Button variant="outline-success" className="w-100">
                     Copy URL
