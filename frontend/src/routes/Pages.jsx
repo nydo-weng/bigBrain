@@ -7,7 +7,7 @@ import Dashboard from "../features/dashboard/Dashboard";
 import NavbarComponent from "../components/NavbarComponent";
 import RedirectIfAuthed from "../components/RedirectIfAuthed";
 import RequireAuthed from "../components/RequireAuthed";
-import GameEdit from "../features/dashboard/GameEdit";
+import GameEdit from "../features/gameEditor/GameEdit";
 
 function Pages() {
   // use custome hook to manage token
