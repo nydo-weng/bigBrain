@@ -147,12 +147,16 @@ function GameCard({ game, onDeleteGame, games }) {
             {/* first row for edit, delete buttons */}
             <div className="d-flex justify-content-between gap-2">
               <Button
-                variant="outline-primary"
+                variant={gameActive ? "outline-warning" : "outline-primary"}
                 className="w-100"
                 // pass games to GameEdit
-                onClick={() =>
-                  navigate(`/game/${game.id}`, { state: { games, game } })
-                }
+                onClick={() => {
+                  if (gameActive) {
+                    alert("Can't edit while active.");
+                  } else {
+                    navigate(`/game/${game.id}`, { state: { games, game } });
+                  }
+                }}
               >
                 Edit
               </Button>
