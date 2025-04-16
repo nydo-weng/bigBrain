@@ -11,7 +11,7 @@ import GameEdit from "../features/dashboard/GameEdit";
 import JoinSession from "../features/player/JoinSession";
 import PlayerName from "../features/player/PlayerName";
 import PlayGame from "../features/player/PlayGame";
-import HostSession from "../features/admin/HostSession";
+import HostSession from "../features/dashboard/HostSession";
 
 function Pages() {
   // use custome hook to manage token
