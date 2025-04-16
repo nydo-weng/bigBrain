@@ -187,20 +187,25 @@ function GameCard({ game, onDeleteGame, games }) {
           <div className="mt-auto d-flex flex-column gap-2">
             {/* first row for edit, delete buttons */}
             <div className="d-flex justify-content-between gap-2">
-              <Button
-                variant={gameActive ? "outline-warning" : "outline-primary"}
-                className="w-100"
-                // pass games to GameEdit
-                onClick={() => {
-                  if (gameActive) {
-                    alert("Can't edit while active.");
-                  } else {
-                    navigate(`/game/${game.id}`, { state: { games, game } });
+              {gameActive ? (
+                <CopyToClipboard
+                  text={`http://localhost:3000/session/${gameSession}/player`}
+                >
+                  <Button variant="outline-success" className="w-100">
+                    Copy URL
+                  </Button>
+                </CopyToClipboard>
+              ) : (
+                <Button
+                  variant="outline-primary"
+                  className="w-100"
+                  onClick={() =>
+                    navigate(`/game/${game.id}`, { state: { games, game } })
                   }
-                }}
-              >
-                Edit
-              </Button>
+                >
+                  Edit
+                </Button>
+              )}
 
               <Button
                 variant="outline-danger"
