@@ -59,14 +59,17 @@ function Pages() {
 
         {/* 一个页面, 只有一个框输入 sessionid, 输完之后跳转到 PlayerName */}
         <Route path="/join" element={<JoinSession />} />
-        
+
         {/* 一个页面, 只有一个框输入 player name, 输完之后跳转到 PlayGame */}
         <Route path="/session/:session_id/player" element={<PlayerName />} />
 
         {/* 一个页面, 玩游戏的逻辑... */}
-        <Route path="/session/:session_id/player/:player_id" element={<PlayGame />} />
+        <Route
+          path="/session/:session_id/player/:player_id"
+          element={<PlayGame />}
+        />
 
-        {/* 一个页面, 玩游戏的逻辑... */}
+        {/* 一个页面, 主持游戏/查看结果... */}
         <Route path="/session/:session_id" element={<HostSession />} />
       </Routes>
     </>

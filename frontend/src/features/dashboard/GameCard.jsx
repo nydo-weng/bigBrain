@@ -19,6 +19,7 @@ function GameCard({ game, onDeleteGame, games }) {
   // useState to set sessionId for a gamecard, so that a game will always have one sessionId with or null
   const [gameSession, setGameSession] = useState(game.active);
   const [showSessionIdModal, setShowSessionIdModal] = useState(false);
+  const [showResultModal, setShowResultModal] = useState(false);
 
   const navigate = useNavigate();
 
@@ -32,9 +33,13 @@ function GameCard({ game, onDeleteGame, games }) {
         gameActive ? "END" : "START"
       );
       setGameActive(!gameActive);
-      setGameSession(mutateResponse.data.data.sessionId);
-      !gameActive && setShowSessionIdModal(true);
-      console.log(mutateResponse);
+      setGameSession(
+        mutateResponse.data.data.sessionId
+          ? mutateResponse.data.data.sessionId
+          : gameSession
+      );
+
+      !gameActive ? setShowSessionIdModal(true) : setShowResultModal(true);
     } catch (err) {
       errorHandler(
         err,
@@ -75,6 +80,42 @@ function GameCard({ game, onDeleteGame, games }) {
                 Copy Link
               </Button>
             </CopyToClipboard>
+          </Modal.Body>
+        </Modal>
+
+        {/* modal while session ended */}
+        <Modal
+          show={showResultModal}
+          onHide={() => setShowResultModal(false)}
+          centered
+        >
+          <Modal.Header closeButton>
+            <Modal.Title>Session Ended</Modal.Title>
+          </Modal.Header>
+
+          <Modal.Body>
+            <h6>Would you like to view the results?</h6>
+
+            <div className="d-flex justify-content-between gap-2">
+              <Button
+                variant={"primary"}
+                className="w-100"
+                // pass games to GameEdit
+                onClick={() => {
+                  navigate(`/session/${gameSession}`);
+                }}
+              >
+                View result
+              </Button>
+
+              <Button
+                variant="secondary"
+                className="w-100"
+                onClick={() => setShowResultModal(false)}
+              >
+                Maybe later
+              </Button>
+            </div>
           </Modal.Body>
         </Modal>
 
