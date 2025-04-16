@@ -78,7 +78,7 @@ function Dashboard() {
       <div className="row">
         {/* inside the map function is gamecard component, create card for each inside games */}
         {games.map((game) => (
-          <GameCard key={game.id} game={game} onDeleteGame={handleDeleteGame} />
+          <GameCard key={game.id} game={game} games={games} onDeleteGame={handleDeleteGame} />
         ))}
       </div>
     </div>

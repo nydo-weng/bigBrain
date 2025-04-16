@@ -7,6 +7,7 @@ import { Card } from "react-bootstrap";
 function GameCard({
   game, // contain basic info for a game
   onDeleteGame, // function called while delete button clciked
+  games, // contain all games for current user
 }) {
   const navigate = useNavigate();
 
@@ -50,7 +51,8 @@ function GameCard({
             <Button
               variant="outline-primary"
               className="w-100"
-              onClick={() => navigate(`/game/${game.id}`)}
+              // pass games to GameEdit
+              onClick={() => navigate(`/game/${game.id}`, { state: { games, game }})}
             >
               Edit
             </Button>
