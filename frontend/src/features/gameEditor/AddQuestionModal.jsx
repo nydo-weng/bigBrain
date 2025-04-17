@@ -1,36 +1,39 @@
-import {useState } from "react";
+import { useState } from "react";
 import Form from "react-bootstrap/Form";
 import FormModal from "../../components/FormModal";
 
 function AddQuestionModal({ show, onClose, onSubmit }) {
   const [questionText, setQuestionText] = useState("");
-  const [duration, setDuration] = useState("");
-  const [correctAnswers, setCorrectAnswers] = useState("");
+  const [questionType, setQuestionType] = useState("single"); // 默认 Single Choice
 
   const handleSubmit = () => {
-    const parsedDuration = parseInt(duration, 10);
-    const answers = correctAnswers
-      .split(",")
-      .map((a) => a.trim())
-      .filter((a) => a.length > 0);
-    if (!questionText || isNaN(parsedDuration) || answers.length === 0) {
-      alert("Please provide valid inputs for all fields.");
+    if (!questionText.trim()) {
+      alert("Please enter the question text.");
       return;
     }
-    onSubmit({
+    // Construct new question, durations and correctAnswers using default
+    const newQuestion = {
       id: Date.now(),
-      text: questionText,
-      duration: parsedDuration,
-      correctAnswers: answers,
-    });
-    // Reset the state of the input field after a successful submission
+      text: questionText.trim(),
+      type: questionType,
+      duration: 30,      
+      answers: [
+        { text: "Correct", isCorrect: true },
+        { text: "Incorrect", isCorrect: false },
+      ], 
+    };
+    onSubmit(newQuestion);
     setQuestionText("");
-    setDuration("");
-    setCorrectAnswers("");
+    setQuestionType("single");
   };
 
   return (
-    <FormModal show={show} onClose={onClose} title="Add New Question" onSubmit={handleSubmit}>
+    <FormModal
+      show={show}
+      onClose={onClose}
+      title="Add New Question"
+      onSubmit={handleSubmit}
+    >
       <Form>
         <Form.Group controlId="formQuestionText" className="mb-3">
           <Form.Label>Question Text</Form.Label>
@@ -41,23 +44,16 @@ function AddQuestionModal({ show, onClose, onSubmit }) {
             onChange={(e) => setQuestionText(e.target.value)}
           />
         </Form.Group>
-        <Form.Group controlId="formQuestionDuration" className="mb-3">
-          <Form.Label>Duration (in seconds)</Form.Label>
-          <Form.Control
-            type="number"
-            placeholder="Enter duration"
-            value={duration}
-            onChange={(e) => setDuration(e.target.value)}
-          />
-        </Form.Group>
-        <Form.Group controlId="formCorrectAnswers" className="mb-3">
-          <Form.Label>Correct Answers (comma separated)</Form.Label>
-          <Form.Control
-            type="text"
-            placeholder="Enter correct answers"
-            value={correctAnswers}
-            onChange={(e) => setCorrectAnswers(e.target.value)}
-          />
+        <Form.Group controlId="formQuestionType" className="mb-3">
+          <Form.Label>Question Type</Form.Label>
+          <Form.Select
+            value={questionType}
+            onChange={(e) => setQuestionType(e.target.value)}
+          >
+            <option value="single">Single Choice</option>
+            <option value="multiple">Multiple Choice</option>
+            <option value="judgement">Judgement</option>
+          </Form.Select>
         </Form.Group>
       </Form>
     </FormModal>
