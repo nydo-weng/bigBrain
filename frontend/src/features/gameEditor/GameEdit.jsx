@@ -11,7 +11,6 @@ function GameEdit() {
   const location = useLocation();
   const navigate = useNavigate();
   const { games: initialGames, game } = location.state || {};
-
   const [currentGame, setCurrentGame] = useState(null);
   const [games, setGames] = useState([]);
   const [showQuestionModal, setShowQuestionModal] = useState(false);
@@ -80,6 +79,7 @@ function GameEdit() {
   };
 
   const handleEditQuestion = (question) => {
+    console.log(question.id);
     navigate(`/game/${currentGame.id}/question/${question.id}`, {
       state: { currentGame, question, games },
     });
@@ -99,6 +99,17 @@ function GameEdit() {
       setCurrentGame(updatedGame);
       setGames(updatedGames);
       setShowQuestionModal(false);
+
+      // Navigate to the edit page for the newly created topic
+      navigate(`/game/${currentGame.id}/question/${newQuestion.id}`, {
+        state: {
+          currentGame: updatedGame,
+          question: newQuestion,
+          games: updatedGames,
+        },
+      });
+
+
     } catch (err) {
       errorHandler(err, "Failed to add new question.");
     }
