@@ -10,7 +10,7 @@ function QuestionList({ questions, onEdit, onDelete }) {
     <ListGroup>
       {questions.map((question, index) => (
         <ListGroup.Item
-          key={question.id}
+          key={question.id ? question.id : index}
           className="d-flex justify-content-between align-items-center"
         >
           <div>
