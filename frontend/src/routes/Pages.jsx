@@ -8,6 +8,7 @@ import NavbarComponent from "../components/NavbarComponent";
 import RedirectIfAuthed from "../components/RedirectIfAuthed";
 import RequireAuthed from "../components/RequireAuthed";
 import GameEdit from "../features/gameEditor/GameEdit";
+import QustionEdit from "../features/questionEditor/QuestionEdit";
 
 function Pages() {
   // use custome hook to manage token
@@ -58,6 +59,14 @@ function Pages() {
           element={
             <RequireAuthed token={token}>
               <GameEdit />
+            </RequireAuthed>
+          }
+        />
+        <Route
+          path="/game/:gameId/question/:questionId"
+          element={
+            <RequireAuthed token={token}>
+              <QustionEdit />
             </RequireAuthed>
           }
         />
