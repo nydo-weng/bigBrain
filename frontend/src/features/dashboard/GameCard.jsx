@@ -111,7 +111,7 @@ function GameCard({ game, onDeleteGame, games }) {
                   navigate(`/session/${gameSession}`);
                 }}
               >
-                View result
+                Yes
               </Button>
 
               <Button
@@ -119,7 +119,7 @@ function GameCard({ game, onDeleteGame, games }) {
                 className="w-100"
                 onClick={() => setShowResultModal(false)}
               >
-                Maybe later
+                No
               </Button>
             </div>
           </Modal.Body>
@@ -169,7 +169,7 @@ function GameCard({ game, onDeleteGame, games }) {
                 zIndex: 1,
               }}
             >
-              Session living...
+              in session...
             </div>
           )}
 
