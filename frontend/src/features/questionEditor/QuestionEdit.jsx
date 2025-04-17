@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
-import { updateGames } from "../../apis/GameAPI";
+import { updateGames } from "../../apis/AdminAPI";
 import errorHandler from "../../utils/errorHandler";
 
 import QuestionMetaForm from "./QuestionMetaForm";

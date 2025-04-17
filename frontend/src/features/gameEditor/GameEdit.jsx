@@ -4,7 +4,7 @@ import Button from "react-bootstrap/Button";
 import GameMetaForm from "./GameMetaForm";
 import QuestionList from "./QuestionList";
 import AddQuestionModal from "./AddQuestionModal";
-import { updateGames } from "../../apis/GameAPI";
+import { updateGames } from "../../apis/AdminAPI";
 import errorHandler from "../../utils/errorHandler";
 
 function GameEdit() {
