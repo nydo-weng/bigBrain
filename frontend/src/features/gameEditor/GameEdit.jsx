@@ -1,0 +1,147 @@
+import { useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import Button from "react-bootstrap/Button";
+import GameMetaForm from "./GameMetaForm";
+import QuestionList from "./QuestionList";
+import AddQuestionModal from "./AddQuestionModal";
+import { updateGames } from "../../apis/GameAPI";
+import errorHandler from "../../utils/errorHandler";
+
+function GameEdit() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { games: initialGames, game } = location.state || {};
+  const [currentGame, setCurrentGame] = useState(null);
+  const [games, setGames] = useState([]);
+  const [showQuestionModal, setShowQuestionModal] = useState(false);
+
+  // Save the name of the game with useRef to avoid the title changing with form input
+  const originalNameRef = useRef("");
+
+  useEffect(() => {
+    if (initialGames && game) {
+      const foundGame = initialGames.find((g) => g.id === game.id) || game;
+      setCurrentGame(foundGame);
+      setGames(initialGames);
+      originalNameRef.current = foundGame.name;
+    }
+  }, [initialGames, game]);
+
+  if (!game) {
+    return <h1>404 game not found.</h1>;
+  }
+  if (!currentGame) {
+    return <h1>Loading game data...</h1>;
+  }
+
+  const handleMetaChange = (e) => {
+    const { name, value } = e.target;
+    setCurrentGame((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSaveMeta = async () => {
+    try {
+      const updatedGames = games.map((g) =>
+        g.id === currentGame.id ? currentGame : g
+      );
+      await updateGames(updatedGames);
+      setGames(updatedGames);
+      alert("Game meta data updated successfully.");
+      navigate("/dashboard");
+    } catch (err) {
+      errorHandler(err, "Failed to update game meta data.");
+    }
+  };
+
+  const handleCancel = () => {
+    navigate("/dashboard");
+  };
+
+  const handleDeleteQuestion = async (questionId) => {
+    const confirmDelete = window.confirm("Are you sure you want to delete this question?");
+    if (!confirmDelete) return;
+
+    const updatedQuestions = currentGame.questions.filter(
+      (q) => q.id !== questionId
+    );
+    const updatedGame = { ...currentGame, questions: updatedQuestions };
+
+    try {
+      const updatedGames = games.map((g) =>
+        g.id === currentGame.id ? updatedGame : g
+      );
+      await updateGames(updatedGames);
+      setCurrentGame(updatedGame);
+      setGames(updatedGames);
+    } catch (err) {
+      errorHandler(err, "Failed to delete question.");
+    }
+  };
+
+  const handleEditQuestion = (question) => {
+    console.log(question.id);
+    navigate(`/game/${currentGame.id}/question/${question.id}`, {
+      state: { currentGame, question, games },
+    });
+  };
+
+  // Handle the new question, and the new question information passed through the AddQuestionModal
+  const handleAddQuestion = async (newQuestion) => {
+    const updatedGame = {
+      ...currentGame,
+      questions: [...currentGame.questions, newQuestion],
+    };
+    try {
+      const updatedGames = games.map((g) =>
+        g.id === currentGame.id ? updatedGame : g
+      );
+      await updateGames(updatedGames);
+      setCurrentGame(updatedGame);
+      setGames(updatedGames);
+      setShowQuestionModal(false);
+
+      // Navigate to the edit page for the newly created topic
+      navigate(`/game/${currentGame.id}/question/${newQuestion.id}`, {
+        state: {
+          currentGame: updatedGame,
+          question: newQuestion,
+          games: updatedGames,
+        },
+      });
+
+
+    } catch (err) {
+      errorHandler(err, "Failed to add new question.");
+    }
+  };
+
+  return (
+    <div className="container mt-4">
+      <h1>Edit Game: {originalNameRef.current}</h1>
+      <GameMetaForm
+        game={currentGame}
+        onMetaChange={handleMetaChange}
+        onSave={handleSaveMeta}
+        onCancel={handleCancel}
+      />
+      <h2>Questions</h2>
+      <QuestionList
+        questions={currentGame.questions}
+        onEdit={handleEditQuestion}
+        onDelete={handleDeleteQuestion}
+      />
+      <div className="mt-3">
+        <Button variant="success" onClick={() => setShowQuestionModal(true)}>
+          Add New Question
+        </Button>
+      </div>
+      <AddQuestionModal
+        show={showQuestionModal}
+        onClose={() => setShowQuestionModal(false)}
+        onSubmit={handleAddQuestion}
+      />
+    </div>
+  );
+}
+
+export default GameEdit;
