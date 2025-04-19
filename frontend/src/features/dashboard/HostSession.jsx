@@ -150,5 +150,56 @@ export default function HostSession() {
   const isLast = pos === questions.length - 1;
   const curr   = questions[pos] || {};
 
+  return (
+    <Container className="mt-4">
+      <h2>Session: {session_id}</h2>
 
+      {pos === -1 ? (
+        <Card className="mt-3">
+          <Card.Body className="text-center">
+            <p>Game not started</p>
+            <Button variant="success" onClick={() => handleAdvance(gameId)}>
+              Start Game
+            </Button>
+          </Card.Body>
+        </Card>
+      ) : (
+        <Card className="mt-3">
+          <Card.Header>
+            Question {pos + 1} of {questions.length}
+          </Card.Header>
+
+          <Card.Body>
+            <Card.Text>
+              <strong>{curr.text}</strong>
+            </Card.Text>
+            <ul className="mb-3">
+              {curr.answers.map((ans, i) => (
+                <li key={i}>{ans.text}</li>
+              ))}
+            </ul>
+
+            <p>Time remaining: {remaining}s</p>
+
+            <div className="d-flex gap-2">
+              {isLast ? (
+                <Button variant="danger" onClick={() => handleEnd(gameId)}>
+                  End Game
+                </Button>
+              ) : (
+                <>
+                  <Button variant="primary" onClick={() => handleAdvance(gameId)}>
+                    Next Question
+                  </Button>
+                  <Button variant="outline-danger" onClick={() => handleEnd(gameId)}>
+                    End Game
+                  </Button>
+                </>
+              )}
+            </div>
+          </Card.Body>
+        </Card>
+      )}
+    </Container>
+  );
 }
