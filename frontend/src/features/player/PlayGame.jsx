@@ -156,5 +156,48 @@ export default function PlayGame() {
   const expired = remaining <= 0;
   const { text, media = {}, answers = [] } = question;
 
+  return (
+    <Container className="mt-4">
+      <Card>
+        <Card.Header>Time Remaining: {remaining}s</Card.Header>
+        <Card.Body>
+          <Card.Text><strong>{text}</strong></Card.Text>
 
+          {/* media */}
+          {media.video ? (
+            <video src={media.video} controls style={{ maxWidth: '100%' }} />
+          ) : media.image ? (
+            <img src={media.image} alt="" style={{ maxWidth: '100%' }} />
+          ) : null}
+
+          {/* options */}
+          <ListGroup className="mt-3">
+            {expired && <Alert variant="warning">Time&apos;s up!</Alert>}
+            {answers.map((ans, i) => (
+              <ListGroup.Item
+                key={i}
+                action={!expired}
+                disabled={expired}
+                active={selected.includes(ans.text)}
+                onClick={() => handleClick(ans.text)}
+              >
+                {ans.text}
+              </ListGroup.Item>
+            ))}
+          </ListGroup>
+
+          {/* correct answers display */}
+          {correctAnswers && (
+            <Alert variant="info" className="mt-3">
+              Correct answer{correctAnswers.length > 1 ? 's' : ''}:
+              {' '}
+              {correctAnswers.map((c, idx) => (
+                <Badge bg="secondary" className="me-1" key={idx}>{c}</Badge>
+              ))}
+            </Alert>
+          )}
+        </Card.Body>
+      </Card>
+    </Container>
+  );
 }
