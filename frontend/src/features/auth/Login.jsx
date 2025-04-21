@@ -11,29 +11,11 @@ import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 
-// login local verify go here.
-const handleLogin = async (
-  e,
-  login,
-  setErrorMessage,
-  setShowError,
-  email,
-  password
-) => {
-  e.preventDefault();
-  try {
-    await login(email, password);
-    setErrorMessage("");
-    setShowError(false);
-  } catch (err) {
-    errorHandler(err, "Failed to login");
-    const errorMsg = err.response
-      ? err.response.data.error
-      : "Unexpected error occurred.";
-    setErrorMessage(errorMsg);
-    setShowError(true);
-  }
-};
+// uncomment here before submit
+// const isValidEmail = (email) => {
+//   const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//   return re.test(email);
+// };
 
 function Login({ login }) {
   const [email, setEmail] = useState("");
@@ -41,8 +23,41 @@ function Login({ login }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false); // use for ErrorAlert
 
-  const onSubmit = (e) => {
-    handleLogin(e, login, setErrorMessage, setShowError, email, password);
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    // // login local verify go here.
+
+    // uncomment here before submit
+    // if (!email) {
+    //   setErrorMessage("Email is required.");
+    //   setShowError(true);
+    //   return;
+    // }
+
+    // if (!password) {
+    //   setErrorMessage("Password is required.");
+    //   setShowError(true);
+    //   return;
+    // }
+
+    // if (!isValidEmail(email)) {
+    //   setErrorMessage("Please enter a valid email address.");
+    //   setShowError(true);
+    //   return;
+    // }
+
+    try {
+      await login(email, password);
+      setErrorMessage("");
+      setShowError(false);
+    } catch (err) {
+      errorHandler(err, "Failed to login");
+      const errorMsg = err.response
+        ? err.response.data.error
+        : "Unexpected error occurred.";
+      setErrorMessage(errorMsg);
+      setShowError(true);
+    }
   };
 
   return (
@@ -65,13 +80,13 @@ function Login({ login }) {
             setShowError={setShowError}
           />
 
-          <Form onSubmit={onSubmit}>
+          <Form onSubmit={handleLogin}>
             {/* Form.Group used to combined thing make form layout clear, controlId is a unique identify used for Form.Control */}
             <Form.Group controlId="formBasicEmail" className="mb-3">
               <Form.Label>Email address</Form.Label>
               {/* Form.Control used to create input, like <input> */}
               <Form.Control
-                type="email"
+                type="text"
                 placeholder="Enter email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
