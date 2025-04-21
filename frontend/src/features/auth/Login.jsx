@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import ErrorAlert from "../../components/ErrorAlert";
 import errorHandler from "../../utils/errorHandler";
@@ -90,6 +91,14 @@ function Login({ login }) {
             <Button variant="primary" type="submit" className="w-100">
               Login
             </Button>
+
+            <div className="text-center">
+              <hr />
+              New to BigBrian? <Link to="/register">
+                Create your account
+              </Link>{" "}
+              and start hosting games!
+            </div>
           </Form>
         </Col>
       </Row>

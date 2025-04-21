@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import ErrorAlert from "../../components/ErrorAlert";
 import errorHandler from "../../utils/errorHandler";
@@ -138,6 +139,10 @@ function Register({ register }) {
             <Button variant="primary" type="submit" className="w-100">
               Register
             </Button>
+            <hr />
+            <div className="mt-3">
+              Already have an account? <Link to="/login">Login</Link> now!
+            </div>
           </Form>
         </Col>
       </Row>
