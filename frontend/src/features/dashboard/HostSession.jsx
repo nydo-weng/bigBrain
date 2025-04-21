@@ -47,18 +47,18 @@ export default function HostSession() {
     setRemaining(remSec);
     clearInterval(intervalRef.current);
     clearTimeout(timeoutRef.current);
-    if (remSec === 0) {
-      if (st.position + 1 < questions.length) await handleAdvance(gid);
-      else await handleEnd(gid);
-      return;
-    }
+    // if (remSec === 0) {
+    //   if (st.position + 1 < questions.length) await handleAdvance(gid);
+    //   else await handleEnd(gid);
+    //   return;
+    // }
     intervalRef.current = setInterval(() => {
       setRemaining(prev => Math.max(0, prev - 1));
     }, 1000);
-    timeoutRef.current = setTimeout(async () => {
-      if (st.position + 1 < questions.length) await handleAdvance(gid);
-      else await handleEnd(gid);
-    }, remSec * 1000);
+    // timeoutRef.current = setTimeout(async () => {
+    //   if (st.position + 1 < questions.length) await handleAdvance(gid);
+    //   else await handleEnd(gid);
+    // }, remSec * 1000);
   };
 
   const handleAdvance = async (overrideGameId) => {
@@ -86,7 +86,6 @@ export default function HostSession() {
 
   useEffect(() => {
     init();
-
     // Poll players until the game starts
     const pollPlayers = setInterval(async () => {
       try {
@@ -106,7 +105,7 @@ export default function HostSession() {
     };
   }, []);
 
-
+  
   useEffect(() => {
     if (status?.position === -1) {
       playersIntervalRef.current = setInterval(async () => {
@@ -204,7 +203,11 @@ export default function HostSession() {
             <ListGroup as="ul" className="mb-3">
               {curr.answers.map((a, i) => <ListGroup.Item as="li" key={i}>{a.text}</ListGroup.Item>)}
             </ListGroup>
-            <div>Time remaining: {remaining}s</div>
+            <div>
+              {remaining > 0
+                ? `Time remaining: ${remaining}s`
+                : "Time is up. Players should have received the correct answer."}
+            </div>
             <div className="d-flex gap-2 mt-3">
               {isLast ? <Button variant="danger" onClick={() => handleEnd(gameId)}>End Game</Button> : <><Button variant="primary" onClick={() => handleAdvance(gameId)}>Next</Button><Button variant="outline-danger" onClick={() => handleEnd(gameId)}>End</Button></>}
             </div>
