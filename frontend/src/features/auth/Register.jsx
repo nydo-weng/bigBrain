@@ -32,13 +32,13 @@ function Register({ register }) {
     // register local verify go here.
 
     // uncomment here before submit
-    // if (!userName) {
+    // if (!userName.trim()) {
     //   setErrorMessage("Username is required!");
     //   setShowError(true);
     //   return;
     // }
 
-    // if (!email) {
+    // if (!email.trim()) {
     //   setErrorMessage("Email is required!");
     //   setShowError(true);
     //   return;
@@ -50,7 +50,7 @@ function Register({ register }) {
     //   return;
     // }
 
-    // if (!password) {
+    // if (!password.trim()) {
     //   setErrorMessage("Password is required!");
     //   setShowError(true);
     //   return;
@@ -65,7 +65,7 @@ function Register({ register }) {
     //   return;
     // }
 
-    // if (!confirmPassword) {
+    // if (!confirmPassword.trim()) {
     //   setErrorMessage("ConfirmPassword is required!");
     //   setShowError(true);
     //   return;

@@ -4,6 +4,7 @@ import GameCard from "./GameCard";
 import { fetchGames, updateGames } from "../../apis/AdminAPI";
 import errorHandler from "../../utils/errorHandler";
 import FormModal from "../../components/FormModal";
+import ErrorAlert from "../../components/ErrorAlert";
 
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
@@ -14,6 +15,8 @@ function Dashboard() {
 
   const [gameName, setGameName] = useState("");
   const [moreInfo, setMoreInfo] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [showError, setShowError] = useState(false); // use for ErrorAlert
 
   // call this while pageload
   useEffect(() => {
@@ -38,19 +41,33 @@ function Dashboard() {
       oldSessions: [],
       id: Date.now(),
       questions: [],
-      name: gameName,
+      name: gameName.trim(),
       thumbnail: "",
     };
   };
 
   const handleCreateGame = async () => {
+    if (!gameName.trim()) {
+      setErrorMessage("Game name cannot be empty!");
+      setShowError(true);
+      return;
+    }
+
+    for (const g of games) {
+      if (gameName.trim() === g.name) {
+        setErrorMessage("Game name already used!");
+        setShowError(true);
+        return;
+      }
+    }
+    
     try {
       const createdGame = createGame(gameName);
       const updatedGames = [createdGame, ...games];
       await updateGames(updatedGames);
       setGames(updatedGames);
       setShowFormModal(false); // close modal after game created
-      setGameName("");  // clear form value
+      setGameName(""); // clear form value
       setMoreInfo("");
     } catch (err) {
       errorHandler(err, "Failed to create the game");
@@ -74,6 +91,13 @@ function Dashboard() {
 
   return (
     <div className="container mt-4">
+      {/* Show ErrorAlert while errorMessage has some value */}
+      <ErrorAlert
+        errorMessage={errorMessage}
+        showError={showError}
+        setShowError={setShowError}
+      />
+
       <h1>Dashboard</h1>
       <div className="mb-3">
         <Button onClick={() => setShowFormModal(true)} variant="primary">

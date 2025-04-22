@@ -28,13 +28,13 @@ function Login({ login }) {
     // // login local verify go here.
 
     // uncomment here before submit
-    // if (!email) {
+    // if (!email.trim()) {
     //   setErrorMessage("Email is required.");
     //   setShowError(true);
     //   return;
     // }
 
-    // if (!password) {
+    // if (!password.trim()) {
     //   setErrorMessage("Password is required.");
     //   setShowError(true);
     //   return;
