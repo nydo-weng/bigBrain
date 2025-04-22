@@ -121,22 +121,33 @@ function GameEdit() {
 
   const handleUploadGame = async (file) => {
     try {
+      const fileName = file.name.toLowerCase();
+
       const reader = new FileReader();
 
       reader.onload = async (e) => {
         const fileContent = e.target.result;
-        const parsedGame = JSON.parse(fileContent);
 
-        const updatedGames = games.map((g) =>
-          g.id === currentGame.id ? { ...parsedGame, id: currentGame.id, owner: currentGame.owner } : g
-        );
+        if (fileName.endsWith(".json")) {
+          const parsedGame = JSON.parse(fileContent);
 
-        await updateGames(updatedGames);
+          const updatedGames = games.map((g) =>
+            g.id === currentGame.id
+              ? { ...parsedGame, id: currentGame.id, owner: currentGame.owner }
+              : g
+          );
 
-        setGames(updatedGames);
-        setCurrentGame({ ...parsedGame, id: currentGame.id });
+          await updateGames(updatedGames);
 
-        alert("Game uploaded and updated successfully.");
+          setGames(updatedGames);
+          setCurrentGame({ ...parsedGame, id: currentGame.id });
+
+          navigate("/dashboard", { state: { showSuccessMessage: true } });
+
+        } else if (fileName.endsWith(".csv")) {
+          console.log("uploading csv")
+          alert("CSV upload is not yet supported.")
+        }
       };
 
       reader.readAsText(file);

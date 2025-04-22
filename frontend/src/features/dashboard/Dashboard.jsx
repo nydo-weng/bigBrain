@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 import GameCard from "./GameCard";
 import { fetchGames, updateGames } from "../../apis/AdminAPI";
@@ -18,10 +19,26 @@ function Dashboard() {
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false); // use for ErrorAlert
 
+  const location = useLocation();
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+
   // call this while pageload
   useEffect(() => {
     loadGame();
   }, []);
+
+  useEffect(() => {
+    if (location.state?.showSuccessMessage) {
+      setShowSuccessMessage(true);
+
+      const timer = setTimeout(() => {
+        setShowSuccessMessage(false);
+        window.history.replaceState({}, document.title); // 清掉 location.state，防止刷新又弹
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [location.state]);
 
   const loadGame = async () => {
     try {
@@ -91,6 +108,21 @@ function Dashboard() {
 
   return (
     <div className="container mt-4">
+      {showSuccessMessage && (
+        <div
+          className="position-fixed top-0 start-50 translate-middle-x text-success small text-center shadow-sm"
+          style={{
+            marginTop: "10vh",
+            zIndex: 9999,
+            backgroundColor: "#d4edda",
+            borderRadius: "0.25rem", // 圆角背景
+            padding: "0.5rem",
+          }}
+        >
+          ✅ Game uploaded successfully!
+        </div>
+      )}
+
       {/* Show ErrorAlert while errorMessage has some value */}
       <ErrorAlert
         errorMessage={errorMessage}
