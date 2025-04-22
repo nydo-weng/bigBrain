@@ -1,14 +1,25 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Container, Spinner, Alert, Card, ListGroup, Badge, Table, Button } from "react-bootstrap";
+import {
+  Container,
+  Spinner,
+  Alert,
+  Card,
+  ListGroup,
+  Badge,
+  Table,
+  Button,
+} from "react-bootstrap";
 import {
   getPlayerStatus,
   fetchQuestion,
   submitAnswer,
   getAnswer,
-  fetchResults
+  fetchResults,
 } from "../../apis/PlayerAPI";
 import errorHandler from "../../utils/errorHandler";
+
+import LobbyRoom from "./LobbyRoom";
 
 export default function PlayGame() {
   const navigate = useNavigate();
@@ -85,7 +96,7 @@ export default function PlayGame() {
           setQuestion(q);
           setSelected([]);
           setCorrectAnswers(null);
-          setQuestionsHistory(prev => [...prev, q]);
+          setQuestionsHistory((prev) => [...prev, q]);
           startCountdown(q.isoTimeLastQuestionStarted, q.duration);
         }
       } catch (err) {
@@ -103,7 +114,7 @@ export default function PlayGame() {
       setQuestion(q);
       setSelected([]);
       setCorrectAnswers(null);
-      setQuestionsHistory(prev => [...prev, q]);
+      setQuestionsHistory((prev) => [...prev, q]);
       startCountdown(q.isoTimeLastQuestionStarted, q.duration);
     } catch (err) {
       errorHandler(err, "Failed to fetch question");
@@ -132,7 +143,7 @@ export default function PlayGame() {
     let next;
     if (question.type === "multiple") {
       next = selected.includes(value)
-        ? selected.filter(v => v !== value)
+        ? selected.filter((v) => v !== value)
         : [...selected, value];
     } else {
       next = [value];
@@ -169,10 +180,13 @@ export default function PlayGame() {
       const basePts = q.points || 0;
       const duration = q.duration || 1;
       const remainingTime = Math.max(0, duration - timeTaken);
-      return item.correct ? (basePts * (remainingTime / duration)) : 0;
+      return item.correct ? basePts * (remainingTime / duration) : 0;
     });
     const totalScore = scores.reduce((sum, s) => sum + s, 0).toFixed(2);
-    const maxScore = questionsHistory.reduce((sum, q) => sum + (q.points || 0), 0);
+    const maxScore = questionsHistory.reduce(
+      (sum, q) => sum + (q.points || 0),
+      0
+    );
 
     return (
       <Container className="mt-4">
@@ -181,10 +195,19 @@ export default function PlayGame() {
           Total Score: {totalScore} / {maxScore}
         </p>
         <Alert variant="info" className="mb-4">
-          <p><strong>Speed-Based Scoring System</strong></p>
+          <p>
+            <strong>Speed-Based Scoring System</strong>
+          </p>
           <p>Each question score is calculated as:</p>
-          <p style={{ marginLeft: 20 }}><strong>Score = Question Points x (Remaining Time ÷ Question Duration)</strong></p>
-          <p>For example: duration = 10s, points = 1, time taken = 3s → remaining = 7s → 1 x (7 ÷ 10) = 0.7</p>
+          <p style={{ marginLeft: 20 }}>
+            <strong>
+              Score = Question Points x (Remaining Time ÷ Question Duration)
+            </strong>
+          </p>
+          <p>
+            For example: duration = 10s, points = 1, time taken = 3s → remaining
+            = 7s → 1 x (7 ÷ 10) = 0.7
+          </p>
         </Alert>
         <Table bordered hover>
           <thead>
@@ -201,12 +224,14 @@ export default function PlayGame() {
               const start = new Date(item.questionStartedAt).getTime();
               const answered = new Date(item.answeredAt).getTime();
               const timeTaken = ((answered - start) / 1000).toFixed(1);
-              const earned = item.correct ? (questionsHistory[index]?.points || 0) : 0;
+              const earned = item.correct
+                ? questionsHistory[index]?.points || 0
+                : 0;
               return (
                 <tr key={index}>
                   <td>{index + 1}</td>
                   <td>{(item.answers || []).join(", ")}</td>
-                  <td>{item.correct ? '✅' : '❌'}</td>
+                  <td>{item.correct ? "✅" : "❌"}</td>
                   <td>{timeTaken}</td>
                   <td>{earned}</td>
                 </tr>
@@ -215,7 +240,9 @@ export default function PlayGame() {
           </tbody>
         </Table>
         <div className="d-flex justify-content-between">
-          <Button variant="success" onClick={() => navigate("/")}>Back to Dashboard</Button>
+          <Button variant="success" onClick={() => navigate("/")}>
+            Back to Dashboard
+          </Button>
         </div>
       </Container>
     );
@@ -224,10 +251,11 @@ export default function PlayGame() {
   // Waiting for game to start
   if (!started) {
     return (
-      <Container className="text-center py-5">
-        <Spinner animation="border" />
-        <p>Please wait…</p>
-      </Container>
+      // <Container className="text-center py-5">
+      //   <Spinner animation="border" />
+      //   <p>Please wait…</p>
+      // </Container>
+      <LobbyRoom />
     );
   }
 
@@ -247,12 +275,12 @@ export default function PlayGame() {
       <Card>
         <Card.Header className="d-flex justify-content-between align-items-center">
           <span>Time Remaining: {remaining}s</span>
-          {question.type && (
-            <Badge bg="info">Type: {question.type}</Badge>
-          )}
+          {question.type && <Badge bg="info">Type: {question.type}</Badge>}
         </Card.Header>
         <Card.Body>
-          <Card.Text><strong>{question.text}</strong></Card.Text>
+          <Card.Text>
+            <strong>{question.text}</strong>
+          </Card.Text>
 
           {question.youtubeUrl ? (
             <div className="ratio ratio-16x9 mb-3">
@@ -268,7 +296,12 @@ export default function PlayGame() {
               src={question.image}
               alt="question"
               className="img-fluid mb-3"
-              style={{ maxWidth: "35vw", height: "auto", display: "block", margin: "0 auto" }}
+              style={{
+                maxWidth: "35vw",
+                height: "auto",
+                display: "block",
+                margin: "0 auto",
+              }}
             />
           ) : null}
 
@@ -289,9 +322,11 @@ export default function PlayGame() {
 
           {correctAnswers && (
             <Alert variant="info" className="mt-3">
-              Correct answer{correctAnswers.length > 1 ? 's' : ''}: {' '}
+              Correct answer{correctAnswers.length > 1 ? "s" : ""}:{" "}
               {correctAnswers.map((c, i) => (
-                <Badge bg="secondary" className="me-1" key={i}>{c}</Badge>
+                <Badge bg="secondary" className="me-1" key={i}>
+                  {c}
+                </Badge>
               ))}
             </Alert>
           )}
