@@ -24,25 +24,33 @@ function UploadGameModal({ show, onClose, onUpload }) {
     const fileName = file.name.toLowerCase();
 
     if (fileName.endsWith(".json")) {
-      const jsonValid = await validateJsonFile(file, setErrorMessage, setShowError);
+      // validating json
+      const jsonValid = await validateJsonFile(
+        file,
+        setErrorMessage,
+        setShowError
+      );
+
       if (!jsonValid) {
         return;
       } else {
-        console.log("json good");
+        // structure OK, close the modal and update game
         onClose();
       }
+
     } else if (fileName.endsWith(".csv")) {
       validateCsvFile(file);
     } else {
       // should not reach here since only .csv and .json are accept by Form.Control
-
       setErrorMessage("Invalid file type. Only .csv or .json allowed.");
       setShowError(true);
       return;
     }
-
+    // reache here if the file is .json or .csv and sturcture valid
     onUpload(file);
+
     setFile(null);
+
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }

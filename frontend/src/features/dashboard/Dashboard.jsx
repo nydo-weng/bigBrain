@@ -60,7 +60,7 @@ function Dashboard() {
         return;
       }
     }
-    
+
     try {
       const createdGame = createGame(gameName);
       const updatedGames = [createdGame, ...games];
