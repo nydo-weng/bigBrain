@@ -33,7 +33,7 @@ function Dashboard() {
 
       const timer = setTimeout(() => {
         setShowSuccessMessage(false);
-        window.history.replaceState({}, document.title); // 清掉 location.state，防止刷新又弹
+        window.history.replaceState({}, document.title);
       }, 3000);
 
       return () => clearTimeout(timer);
@@ -115,7 +115,7 @@ function Dashboard() {
             marginTop: "10vh",
             zIndex: 9999,
             backgroundColor: "#d4edda",
-            borderRadius: "0.25rem", // 圆角背景
+            borderRadius: "0.25rem",
             padding: "0.5rem",
           }}
         >
