@@ -28,3 +28,20 @@ export const mutateGame = async (gameId, mutationType) => {
   );
   return response;
 };
+
+// Get the state of the specified session
+export const fetchSessionStatus = async (sessionId) => {
+  const response = await axios.get(
+    `${API_BASE}/session/${sessionId}/status`,
+    getHeader()
+  );
+  return response.data;
+};
+
+export const fetchSessionResults = async (sessionId) => {
+  const response = await axios.get(
+    `${API_BASE}/session/${sessionId}/results`,
+    getHeader()
+  );
+  return response.data;
+};
