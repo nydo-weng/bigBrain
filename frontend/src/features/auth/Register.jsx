@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
 
 import ErrorAlert from "../../components/ErrorAlert";
 import errorHandler from "../../utils/errorHandler";
@@ -10,44 +11,11 @@ import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 
-// register local verify go here.
-const handleRegister = async (
-  e,
-  register,
-  setErrorMessage,
-  setShowError,
-  email,
-  password,
-  confirmPassword,
-  setPassword,
-  setConfirmPassword,
-  userName
-) => {
-  e.preventDefault();
-  // before send to server, verify the confirm password localy first
-  if (password !== confirmPassword) {
-    setErrorMessage(
-      "The two passwords don't match, please re-enter your password!"
-    );
-    setShowError(true);
-    setPassword("");
-    setConfirmPassword("");
-    return;
-  }
-
-  try {
-    await register(email, password, userName);
-    setErrorMessage("");
-    setShowError(false);
-  } catch (err) {
-    errorHandler(err, "Failed to register");
-    const errorMsg = err.response
-      ? err.response.data.error
-      : "Unexpected error occurred.";
-    setErrorMessage(errorMsg);
-    setShowError(true);
-  }
-};
+// uncomment here before submit
+// const isValidEmail = (email) => {
+//   const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+//   return re.test(email);
+// };
 
 function Register({ register }) {
   const [userName, setUserName] = useState("");
@@ -57,19 +25,76 @@ function Register({ register }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false); // use for ErrorAlert
 
-  const onSubmit = (e) => {
-    handleRegister(
-      e,
-      register,
-      setErrorMessage,
-      setShowError,
-      email,
-      password,
-      confirmPassword,
-      setPassword,
-      setConfirmPassword,
-      userName
-    );
+  const passwordRef = useRef();
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    // register local verify go here.
+
+    // uncomment here before submit
+    // if (!userName.trim()) {
+    //   setErrorMessage("Username is required!");
+    //   setShowError(true);
+    //   return;
+    // }
+
+    // if (!email.trim()) {
+    //   setErrorMessage("Email is required!");
+    //   setShowError(true);
+    //   return;
+    // }
+
+    // if (!isValidEmail(email)) {
+    //   setErrorMessage("Please enter a valid email address.");
+    //   setShowError(true);
+    //   return;
+    // }
+
+    // if (!password.trim()) {
+    //   setErrorMessage("Password is required!");
+    //   setShowError(true);
+    //   return;
+    // }
+
+    // if (password.length < 8) {
+    //   setErrorMessage("Password must be at least 8 characters long.");
+    //   setShowError(true);
+    //   setPassword("");
+    //   setConfirmPassword("");
+    //   passwordRef.current.focus();
+    //   return;
+    // }
+
+    // if (!confirmPassword.trim()) {
+    //   setErrorMessage("ConfirmPassword is required!");
+    //   setShowError(true);
+    //   return;
+    // }
+
+    // before send to server, verify the confirm password localy first
+    if (password !== confirmPassword) {
+      setErrorMessage(
+        "The two passwords don't match, please re-enter your password!"
+      );
+      setShowError(true);
+      setPassword("");
+      setConfirmPassword("");
+      passwordRef.current.focus();
+      return;
+    }
+
+    try {
+      await register(email, password, userName);
+      setErrorMessage("");
+      setShowError(false);
+    } catch (err) {
+      errorHandler(err, "Failed to register");
+      const errorMsg = err.response
+        ? err.response.data.error
+        : "Unexpected error occurred.";
+      setErrorMessage(errorMsg);
+      setShowError(true);
+    }
   };
 
   return (
@@ -92,7 +117,7 @@ function Register({ register }) {
             setShowError={setShowError}
           />
 
-          <Form onSubmit={onSubmit}>
+          <Form onSubmit={handleRegister}>
             {/* Form.Group used to combined thing make form layout clear, controlId is a unique identify used for Form.Control */}
             <Form.Group controlId="formBasicName" className="mb-3">
               <Form.Label>User name</Form.Label>
@@ -108,7 +133,7 @@ function Register({ register }) {
             <Form.Group controlId="formBasicEmail" className="mb-3">
               <Form.Label>Email address</Form.Label>
               <Form.Control
-                type="email"
+                type="text"
                 placeholder="Enter email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -122,6 +147,7 @@ function Register({ register }) {
                 placeholder="Enter password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                ref={passwordRef}
               />
             </Form.Group>
 
@@ -138,6 +164,10 @@ function Register({ register }) {
             <Button variant="primary" type="submit" className="w-100">
               Register
             </Button>
+            <hr />
+            <div className="mt-3">
+              Already have an account? <Link to="/login">Login</Link> now!
+            </div>
           </Form>
         </Col>
       </Row>

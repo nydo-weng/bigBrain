@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import Button from "react-bootstrap/Button";
+
 import GameMetaForm from "./GameMetaForm";
 import QuestionList from "./QuestionList";
 import AddQuestionModal from "./AddQuestionModal";
 import { updateGames } from "../../apis/AdminAPI";
 import errorHandler from "../../utils/errorHandler";
+import UploadGameModal from "./UploadGameModal.jsx";
+
+import Button from "react-bootstrap/Button";
 
 function GameEdit() {
   const location = useLocation();
@@ -14,6 +17,7 @@ function GameEdit() {
   const [currentGame, setCurrentGame] = useState(null);
   const [games, setGames] = useState([]);
   const [showQuestionModal, setShowQuestionModal] = useState(false);
+  const [showUploadModal, setShowUploadModal] = useState(false);
 
   // Save the name of the game with useRef to avoid the title changing with form input
   const originalNameRef = useRef("");
@@ -58,7 +62,9 @@ function GameEdit() {
   };
 
   const handleDeleteQuestion = async (questionId) => {
-    const confirmDelete = window.confirm("Are you sure you want to delete this question?");
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this question?"
+    );
     if (!confirmDelete) return;
 
     const updatedQuestions = currentGame.questions.filter(
@@ -108,10 +114,45 @@ function GameEdit() {
           games: updatedGames,
         },
       });
-
-
     } catch (err) {
       errorHandler(err, "Failed to add new question.");
+    }
+  };
+
+  const handleUploadGame = async (file) => {
+    try {
+      const fileName = file.name.toLowerCase();
+
+      const reader = new FileReader();
+
+      reader.onload = async (e) => {
+        const fileContent = e.target.result;
+
+        if (fileName.endsWith(".json")) {
+          const parsedGame = JSON.parse(fileContent);
+
+          const updatedGames = games.map((g) =>
+            g.id === currentGame.id
+              ? { ...parsedGame, id: currentGame.id, owner: currentGame.owner }
+              : g
+          );
+
+          await updateGames(updatedGames);
+
+          setGames(updatedGames);
+          setCurrentGame({ ...parsedGame, id: currentGame.id });
+
+          navigate("/dashboard", { state: { showSuccessMessage: true } });
+
+        } else if (fileName.endsWith(".csv")) {
+          console.log("uploading csv")
+          alert("CSV upload is not yet supported.")
+        }
+      };
+
+      reader.readAsText(file);
+    } catch (err) {
+      errorHandler(err);
     }
   };
 
@@ -124,6 +165,17 @@ function GameEdit() {
         onSave={handleSaveMeta}
         onCancel={handleCancel}
       />
+
+      <div className="d-flex gap-2 mb-2">
+        <Button
+          variant="info"
+          style={{ width: "150px" }}
+          onClick={() => setShowUploadModal(true)}
+        >
+          Upload Game
+        </Button>
+      </div>
+
       <h2>Questions</h2>
       <QuestionList
         questions={currentGame.questions}
@@ -135,10 +187,17 @@ function GameEdit() {
           Add New Question
         </Button>
       </div>
+
       <AddQuestionModal
         show={showQuestionModal}
         onClose={() => setShowQuestionModal(false)}
         onSubmit={handleAddQuestion}
+      />
+
+      <UploadGameModal
+        show={showUploadModal}
+        onClose={() => setShowUploadModal(false)}
+        onUpload={handleUploadGame}
       />
     </div>
   );

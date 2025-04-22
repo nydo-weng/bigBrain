@@ -133,7 +133,7 @@ function GameCard({ game, onDeleteGame, games }) {
               marginTop: "10vh",
               zIndex: 9999,
               backgroundColor: "#d4edda",
-              borderRadius: "0.25rem", // 圆角背景
+              borderRadius: "0.25rem",
               padding: "0.5rem",
             }}
           >

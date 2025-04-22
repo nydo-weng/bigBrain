@@ -16,11 +16,11 @@ function AddQuestionModal({ show, onClose, onSubmit }) {
       id: Date.now(),
       text: questionText.trim(),
       type: questionType,
-      duration: 30,      
+      duration: 30,
       answers: [
         { text: "Correct", isCorrect: true },
         { text: "Incorrect", isCorrect: false },
-      ], 
+      ],
     };
     onSubmit(newQuestion);
     setQuestionText("");
@@ -29,6 +29,7 @@ function AddQuestionModal({ show, onClose, onSubmit }) {
 
   return (
     <FormModal
+      text2="Add"
       show={show}
       onClose={onClose}
       title="Add New Question"

@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 
 import GameCard from "./GameCard";
 import { fetchGames, updateGames } from "../../apis/AdminAPI";
 import errorHandler from "../../utils/errorHandler";
 import FormModal from "../../components/FormModal";
+import ErrorAlert from "../../components/ErrorAlert";
 
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
@@ -14,11 +16,29 @@ function Dashboard() {
 
   const [gameName, setGameName] = useState("");
   const [moreInfo, setMoreInfo] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [showError, setShowError] = useState(false); // use for ErrorAlert
+
+  const location = useLocation();
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
 
   // call this while pageload
   useEffect(() => {
     loadGame();
   }, []);
+
+  useEffect(() => {
+    if (location.state?.showSuccessMessage) {
+      setShowSuccessMessage(true);
+
+      const timer = setTimeout(() => {
+        setShowSuccessMessage(false);
+        window.history.replaceState({}, document.title);
+      }, 3000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [location.state]);
 
   const loadGame = async () => {
     try {
@@ -38,19 +58,33 @@ function Dashboard() {
       oldSessions: [],
       id: Date.now(),
       questions: [],
-      name: gameName,
+      name: gameName.trim(),
       thumbnail: "",
     };
   };
 
   const handleCreateGame = async () => {
+    if (!gameName.trim()) {
+      setErrorMessage("Game name cannot be empty!");
+      setShowError(true);
+      return;
+    }
+
+    for (const g of games) {
+      if (gameName.trim() === g.name) {
+        setErrorMessage("Game name already used!");
+        setShowError(true);
+        return;
+      }
+    }
+
     try {
       const createdGame = createGame(gameName);
       const updatedGames = [createdGame, ...games];
       await updateGames(updatedGames);
       setGames(updatedGames);
       setShowFormModal(false); // close modal after game created
-      setGameName("");  // clear form value
+      setGameName(""); // clear form value
       setMoreInfo("");
     } catch (err) {
       errorHandler(err, "Failed to create the game");
@@ -74,6 +108,28 @@ function Dashboard() {
 
   return (
     <div className="container mt-4">
+      {showSuccessMessage && (
+        <div
+          className="position-fixed top-0 start-50 translate-middle-x text-success small text-center shadow-sm"
+          style={{
+            marginTop: "10vh",
+            zIndex: 9999,
+            backgroundColor: "#d4edda",
+            borderRadius: "0.25rem",
+            padding: "0.5rem",
+          }}
+        >
+          ✅ Game uploaded successfully!
+        </div>
+      )}
+
+      {/* Show ErrorAlert while errorMessage has some value */}
+      <ErrorAlert
+        errorMessage={errorMessage}
+        showError={showError}
+        setShowError={setShowError}
+      />
+
       <h1>Dashboard</h1>
       <div className="mb-3">
         <Button onClick={() => setShowFormModal(true)} variant="primary">

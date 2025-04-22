@@ -18,7 +18,7 @@ function GameMetaForm({ game, onMetaChange, onSave, onCancel }) {
   };
 
   return (
-    <Form className="mb-4">
+    <Form className="mb-2">
       <Form.Group controlId="formGameName" className="mb-3">
         <Form.Label>Game Name</Form.Label>
         <Form.Control
@@ -41,10 +41,14 @@ function GameMetaForm({ game, onMetaChange, onSave, onCancel }) {
       </Form.Group>
       <Form.Group controlId="formThumbnailFile" className="mb-3">
         <Form.Label>Or Select Local Image</Form.Label>
-        <Form.Control type="file" accept="image/*" onChange={handleFileChange} />
+        <Form.Control
+          type="file"
+          accept="image/*"
+          onChange={handleFileChange}
+        />
       </Form.Group>
       <div className="d-flex gap-2">
-        <Button variant="primary" onClick={onSave}>
+        <Button variant="primary" style={{ width: "150px" }} onClick={onSave}>
           Save Changes
         </Button>
         <Button variant="secondary" onClick={onCancel}>
