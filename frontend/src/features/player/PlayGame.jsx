@@ -1,38 +1,62 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Container, Spinner, Alert, Card, ListGroup, Badge } from "react-bootstrap";
+import { Container, Spinner, Alert, Card, ListGroup, Badge, Table, Button } from "react-bootstrap";
 import {
   getPlayerStatus,
   fetchQuestion,
   submitAnswer,
   getAnswer,
+  fetchResults
 } from "../../apis/PlayerAPI";
 import errorHandler from "../../utils/errorHandler";
 
 export default function PlayGame() {
   const navigate = useNavigate();
-  const { session_id, player_id } = useParams();
+  const { player_id } = useParams();
 
   const [started, setStarted] = useState(false);
   const [question, setQuestion] = useState(null);
   const [selected, setSelected] = useState([]);
   const [remaining, setRemaining] = useState(0);
   const [correctAnswers, setCorrectAnswers] = useState(null);
+  const [results, setResults] = useState(null);
+  const [questionsHistory, setQuestionsHistory] = useState([]);
 
   const statusRef = useRef();
   const questionPollRef = useRef();
   const countdownRef = useRef();
 
-  // Poll session status every second
+  // Clear all polling when results are loaded
   useEffect(() => {
+    if (results) {
+      clearInterval(statusRef.current);
+      clearInterval(questionPollRef.current);
+      clearInterval(countdownRef.current);
+    }
+  }, [results]);
+
+  // Load final results when game ends
+  async function loadResults() {
+    try {
+      const res = await fetchResults(player_id);
+      const data = res.results || res;
+      setResults(data);
+    } catch (err) {
+      errorHandler(err, "Failed to load final results");
+    }
+  }
+
+  // Poll session status every second until results
+  useEffect(() => {
+    if (results) return;
     async function pollStatus() {
       try {
         const res = await getPlayerStatus(player_id);
         setStarted(res.started);
       } catch (err) {
         if (err.response && err.response.status === 400) {
-          clearInterval(statusRef.current);
-          navigate(`/session/${session_id}/player/${player_id}/results`);
+          loadResults();
+          return;
         } else {
           errorHandler(err, "Failed to poll status");
         }
@@ -41,19 +65,18 @@ export default function PlayGame() {
     pollStatus();
     statusRef.current = setInterval(pollStatus, 1000);
     return () => clearInterval(statusRef.current);
-  }, [player_id, session_id, navigate]);
+  }, [player_id, results]);
 
   // Once started, load initial question
   useEffect(() => {
-    if (!started) return;
+    if (!started || results) return;
     loadQuestion();
     return () => clearInterval(countdownRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [started]);
+  }, [started, results]);
 
-  // Poll for new question changes
+  // Poll for new questions until results
   useEffect(() => {
-    if (!started) return;
+    if (!started || results) return;
     questionPollRef.current = setInterval(async () => {
       try {
         const res = await fetchQuestion(player_id);
@@ -62,6 +85,7 @@ export default function PlayGame() {
           setQuestion(q);
           setSelected([]);
           setCorrectAnswers(null);
+          setQuestionsHistory(prev => [...prev, q]);
           startCountdown(q.isoTimeLastQuestionStarted, q.duration);
         }
       } catch (err) {
@@ -69,7 +93,7 @@ export default function PlayGame() {
       }
     }, 1000);
     return () => clearInterval(questionPollRef.current);
-  }, [started, question, player_id]);
+  }, [started, question, player_id, results]);
 
   // Fetch question helper
   async function loadQuestion() {
@@ -79,6 +103,7 @@ export default function PlayGame() {
       setQuestion(q);
       setSelected([]);
       setCorrectAnswers(null);
+      setQuestionsHistory(prev => [...prev, q]);
       startCountdown(q.isoTimeLastQuestionStarted, q.duration);
     } catch (err) {
       errorHandler(err, "Failed to fetch question");
@@ -107,7 +132,7 @@ export default function PlayGame() {
     let next;
     if (question.type === "multiple") {
       next = selected.includes(value)
-        ? selected.filter((v) => v !== value)
+        ? selected.filter(v => v !== value)
         : [...selected, value];
     } else {
       next = [value];
@@ -133,7 +158,68 @@ export default function PlayGame() {
     }
   }
 
-  // Render waiting state
+  // Render results with speed-based scoring
+  if (results) {
+    // Calculate each question's earned score = points * (timeTaken / duration)
+    const scores = results.map((item, idx) => {
+      const start = new Date(item.questionStartedAt).getTime();
+      const answered = new Date(item.answeredAt).getTime();
+      const timeTaken = (answered - start) / 1000;
+      const q = questionsHistory[idx] || {};
+      const basePts = q.points || 0;
+      const duration = q.duration || 1;
+      const remainingTime = Math.max(0, duration - timeTaken);
+      return item.correct ? (basePts * (remainingTime / duration)) : 0;
+    });
+    const totalScore = scores.reduce((sum, s) => sum + s, 0).toFixed(2);
+    const maxScore = questionsHistory.reduce((sum, q) => sum + (q.points || 0), 0);
+
+    return (
+      <Container className="mt-4">
+        <h1 className="mb-3">Session Results</h1>
+        <p><strong>Total Score: {totalScore} / {maxScore}</strong></p>
+        <Alert variant="info" className="mb-4">
+          <p><strong>Speed-Based Scoring System</strong></p>
+          <p>Each question score is calculated as:</p>
+          <p style={{ marginLeft: 20 }}><strong>Score = Question Points x (Remaining Time ÷ Question Duration)</strong></p>
+          <p>For example: duration = 10s, points = 1, time taken = 3s → remaining = 7s → 1 x (7 ÷ 10) = 0.7</p>
+        </Alert>
+        <Table bordered hover>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Your Answer(s)</th>
+              <th>Correct</th>
+              <th>Time Taken (s)</th>
+              <th>Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            {results.map((item, index) => {
+              const start = new Date(item.questionStartedAt).getTime();
+              const answered = new Date(item.answeredAt).getTime();
+              const timeTaken = ((answered - start) / 1000).toFixed(1);
+              const earned = item.correct ? (questionsHistory[index]?.points || 0) : 0;
+              return (
+                <tr key={index}>
+                  <td>{index + 1}</td>
+                  <td>{(item.answers || []).join(", ")}</td>
+                  <td>{item.correct ? '✅' : '❌'}</td>
+                  <td>{timeTaken}</td>
+                  <td>{earned}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </Table>
+        <div className="d-flex justify-content-between">
+          <Button variant="success" onClick={() => navigate("/")}>Back to Dashboard</Button>
+        </div>
+      </Container>
+    );
+  }
+
+  // Waiting for game to start
   if (!started) {
     return (
       <Container className="text-center py-5">
@@ -143,7 +229,7 @@ export default function PlayGame() {
     );
   }
 
-  // Render loading question
+  // Loading question
   if (!question) {
     return (
       <Container className="text-center py-5">
@@ -159,16 +245,13 @@ export default function PlayGame() {
       <Card>
         <Card.Header className="d-flex justify-content-between align-items-center">
           <span>Time Remaining: {remaining}s</span>
-          {/* Display question type */}
           {question.type && (
             <Badge bg="info">Type: {question.type}</Badge>
           )}
         </Card.Header>
         <Card.Body>
-          {/* Question text */}
           <Card.Text><strong>{question.text}</strong></Card.Text>
 
-          {/* Media: YouTube or Image */}
           {question.youtubeUrl ? (
             <div className="ratio ratio-16x9 mb-3">
               <iframe
@@ -185,7 +268,6 @@ export default function PlayGame() {
             />
           ) : null}
 
-          {/* Options */}
           <ListGroup className="mt-3">
             {expired && <Alert variant="warning">Time&apos;s up!</Alert>}
             {question.answers.map((ans, idx) => (
@@ -201,15 +283,11 @@ export default function PlayGame() {
             ))}
           </ListGroup>
 
-          {/* Correct answers display */}
           {correctAnswers && (
             <Alert variant="info" className="mt-3">
-              Correct answer{correctAnswers.length > 1 ? 's' : ''}:
-              {' '}
+              Correct answer{correctAnswers.length > 1 ? 's' : ''}: {' '}
               {correctAnswers.map((c, i) => (
-                <Badge bg="secondary" className="me-1" key={i}>
-                  {c}
-                </Badge>
+                <Badge bg="secondary" className="me-1" key={i}>{c}</Badge>
               ))}
             </Alert>
           )}
