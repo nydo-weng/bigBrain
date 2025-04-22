@@ -1,16 +1,38 @@
-import { Container } from "react-bootstrap";
+import { useState, useEffect } from "react";
 
-const getJokeText = () => {
-  return "joke text";
-};
+import { fetchProgrammingJoke } from "../../apis/OtherAPI";
+import errorHandler from "../../utils/errorHandler";
+
+import { Container, Spinner } from "react-bootstrap";
 
 function LobbyRoom() {
+  const [joke, setJoke] = useState("");
+
+  const MAX_JOKE_LENGTH = 180;
+
+  const getJoke = async () => {
+    try {
+      let jokeData = await fetchProgrammingJoke();
+      while (jokeData.length > MAX_JOKE_LENGTH) {
+        jokeData = await fetchProgrammingJoke();
+      }
+      setJoke(jokeData);
+    } catch (err) {
+      errorHandler(err);
+    }
+  };
+
+  useEffect(() => {
+    getJoke();
+  }, []);
+
   return (
     <Container
       className="d-flex justify-content-center align-items-start"
       style={{
         minHeight: "calc(100vh - 56px)", // navbar height is * + 40 + 8 = 56 px, minuse it to avoid scroll
         paddingTop: "5vh", // "Register" text has gap with navbar
+        overflow: "hidden",
       }}
     >
       <video
@@ -31,7 +53,6 @@ function LobbyRoom() {
         <source src="/loading_background.mp4" type="video/mp4" />
         Your browser does not support the video tag.
       </video>
-
       <div
         style={{
           position: "relative",
@@ -43,18 +64,40 @@ function LobbyRoom() {
           textAlign: "center",
         }}
       >
-        <h1 style={{ color: "#f0f0f0" }}>👏🏻Welcome Looby!👏🏻</h1>
+        <h1
+          style={{
+            color: "#f0f0f0",
+            textShadow: "2px 2px 4px rgba(0, 0, 0, 0.5)",
+          }}
+        >
+          👏🏻Welcome to Lobby!👏🏻
+        </h1>
         <hr />
-        <h3 style={{ color: "#f0f0f0" }}>Game not started yet,</h3>
-        <h3 style={{ color: "#f0f0f0" }}>
-          Let&#39;s read some jokes about programming!🤣
+        <h3
+          style={{
+            color: "#f0f0f0",
+            textShadow: "2px 2px 4px rgba(0, 0, 0, 0.5)",
+          }}
+        >
+          Game not started yet......
+        </h3>
+        <h3
+          style={{
+            color: "#f0f0f0",
+            textShadow: "2px 2px 4px rgba(0, 0, 0, 0.5)",
+          }}
+        >
+          Let&#39;s have some jokes about programming!🤣
         </h3>
 
         <div
           style={{
             width: "100%",
-            marginTop: "30vh",
-            padding: "20px",
+            marginTop: "50px",
+            paddingTop: "20px",
+            paddingRight: "20px",
+            paddingBottom: "0px",
+            paddingLeft: "20px",
             border: "2px solid #f0f0f0",
             backgroundColor: "rgba(169, 169, 169, 0.75)",
             color: "#fdfdfd",
@@ -62,9 +105,54 @@ function LobbyRoom() {
             textAlign: "center",
           }}
         >
-          <p>Here&#39;s a funny programming joke:</p>
-          <p>{getJokeText()}</p>
+          <p
+            style={{
+              fontWeight: "bold",
+              textShadow: "2px 2px 4px rgba(0, 0, 0, 0.5)",
+            }}
+          >
+            Here&#39;s a funny programming joke:
+          </p>
+          <div
+            style={{
+              border: "2px solid #f0f0f0",
+              padding: "5px",
+              borderRadius: "8px",
+              backgroundColor: "rgba(169, 169, 169, 0.9)",
+              color: "#fdfdfd",
+            }}
+          >
+            <p
+              style={{
+                textShadow: "2px 2px 4px rgba(0, 0, 0, 0.5)",
+                fontSize: "1.1rem",
+              }}
+            >
+              {joke || "Loading joke..."}
+            </p>
+          </div>
+          <p
+            className="mt-2"
+            style={{
+              cursor: "pointer",
+              textDecoration: "underline",
+              textShadow: "2px 2px 4px rgba(0, 0, 0, 0.5)",
+              display: "inline-block",
+            }}
+            onClick={getJoke}
+          >
+            Change joke
+          </p>
         </div>
+        <Spinner className="mt-2" animation="border" variant="light" />
+        <p
+          style={{
+            color: "#fdfdfd",
+            textShadow: "2px 2px 4px rgba(0, 0, 0, 0.5)",
+          }}
+        >
+          Waiting for admin to start the game...
+        </p>
       </div>
     </Container>
   );
