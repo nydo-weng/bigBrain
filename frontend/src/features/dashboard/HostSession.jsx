@@ -1,8 +1,8 @@
 import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { fetchGames, fetchSessionStatus, mutateGame, fetchSessionResults } from "../../apis/AdminAPI";
-import { Container, Card, Button, Spinner, ListGroup, Table } from "react-bootstrap";
-import { BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
+import { Container, Card, Button, Spinner, ListGroup, Table, Alert } from "react-bootstrap";
+import { ResponsiveContainer, BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
 import errorHandler from "../../utils/errorHandler";
 
 export default function HostSession() {
@@ -125,51 +125,92 @@ export default function HostSession() {
   );
 
   if (results) {
-    const playerCount = results.length;
-    const scoreData = results
-      .map(r => ({ name: r.name, score: r.answers.reduce((sum, a, i) => sum + (a.correct ? (questions[i]?.points || 1) : 0), 0) }))
+    // Advanced speed-based scoring: points * (remainingTime / duration)
+    const speedScoreData = results
+      .map(r => {
+        const total = r.answers.reduce((sum, a, i) => {
+          const q = questions[i] || {};
+          const duration = q.duration || 1;
+          const start = new Date(a.questionStartedAt).getTime();
+          const answered = new Date(a.answeredAt).getTime();
+          const timeTaken = (answered - start) / 1000;
+          const remainingTime = Math.max(0, duration - timeTaken);
+          const pts = q.points || 0;
+          return sum + (a.correct ? (pts * remainingTime / duration) : 0);
+        }, 0);
+        return { name: r.name, score: +total.toFixed(2) };
+      })
       .sort((a, b) => b.score - a.score)
       .slice(0, 5);
+
+    const playerCount = results.length;
     const percentData = questions.map((_, i) => {
       const count = results.filter(r => r.answers[i]?.correct).length;
       return { question: `Q${i+1}`, percentCorrect: Math.round((count / playerCount) * 100) };
     });
+
     const timeData = questions.map((_, i) => {
-      const times = results.map(r => {
-        const ans = r.answers[i];
-        return (ans.questionStartedAt && ans.answeredAt) ? (new Date(ans.answeredAt) - new Date(ans.questionStartedAt)) / 1000 : null;
-      }).filter(t => t != null);
+      const times = results
+        .map(r => {
+          const a = r.answers[i];
+          return (a.questionStartedAt && a.answeredAt)
+            ? (new Date(a.answeredAt) - new Date(a.questionStartedAt)) / 1000
+            : null;
+        })
+        .filter(t => t != null);
       const avg = times.length ? times.reduce((a, b) => a + b, 0) / times.length : 0;
       return { question: `Q${i+1}`, avgTime: +avg.toFixed(2) };
     });
     return (
       <Container className="mt-4">
         <Card>
-          <Card.Header>Results</Card.Header>
+          <Card.Header>Session Results</Card.Header>
           <Card.Body>
+            <Alert variant="info" className="mb-4">
+              <p><strong>Speed-Based Scoring System</strong></p>
+              <p>Each question score is calculated as:</p>
+              <p style={{ marginLeft: 20 }}><strong>Score = Question Points x (Remaining Time ÷ Question Duration)</strong></p>
+              <p>For example: duration = 10s, points = 1, time taken = 3s → remaining = 7s → 1 x (7 ÷ 10) = 0.7</p>
+            </Alert>
             <Table striped bordered hover>
               <thead><tr><th>#</th><th>Name</th><th>Score</th></tr></thead>
               <tbody>
-                {scoreData.map((p, i) => <tr key={p.name}><td>{i+1}</td><td>{p.name}</td><td>{p.score}</td></tr>)}
+                {speedScoreData.map((p, idx) => (
+                  <tr key={p.name}>
+                    <td>{idx+1}</td>
+                    <td>{p.name}</td>
+                    <td>{p.score}</td>
+                  </tr>
+                ))}
               </tbody>
             </Table>
-            <BarChart width={600} height={300} data={percentData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="question" />
-              <YAxis domain={[0, 100]} />
-              <Tooltip />
-              <Legend />
-              <Bar dataKey="percentCorrect" fill="#5cb85c" />
-            </BarChart>
-            <LineChart width={600} height={300} data={timeData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="question" />
-              <YAxis />
-              <Tooltip />
-              <Legend />
-              <Line type="monotone" dataKey="avgTime" />
-            </LineChart>
-            <Button variant="secondary" onClick={() => navigate("/dashboard")}>Back</Button>
+            <div style={{ width: '100%', height: 300 }}>
+              <ResponsiveContainer>
+                <BarChart data={percentData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="question" />
+                  <YAxis domain={[0, 100]} />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="percentCorrect" fill="#0ABAB5" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+
+            <div style={{ width: '100%', height: 300, marginTop: 40 }}>
+              <ResponsiveContainer>
+                <LineChart data={timeData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="question" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Line type="monotone" dataKey="avgTime" />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+
+            <Button variant="success" onClick={() => navigate("/dashboard")}>Back to Dashborad</Button>
           </Card.Body>
         </Card>
       </Container>

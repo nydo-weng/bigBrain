@@ -123,7 +123,7 @@ export default function PlayGame() {
         showCorrectAnswers();
       }
       setRemaining(Math.max(0, sec));
-    }, 500);
+    }, 1000);
   }
 
   // Handle user selection
@@ -177,7 +177,9 @@ export default function PlayGame() {
     return (
       <Container className="mt-4">
         <h1 className="mb-3">Session Results</h1>
-        <p><strong>Total Score: {totalScore} / {maxScore}</strong></p>
+        <p className="fs-4 fw-bold">
+          Total Score: {totalScore} / {maxScore}
+        </p>
         <Alert variant="info" className="mb-4">
           <p><strong>Speed-Based Scoring System</strong></p>
           <p>Each question score is calculated as:</p>
@@ -258,6 +260,7 @@ export default function PlayGame() {
                 src={question.youtubeUrl.replace("watch?v=", "embed/")}
                 title="video"
                 allowFullScreen
+                style={{ maxwidth: "100%", height: "100%" }}
               />
             </div>
           ) : question.image ? (
@@ -265,6 +268,7 @@ export default function PlayGame() {
               src={question.image}
               alt="question"
               className="img-fluid mb-3"
+              style={{ maxWidth: "35vw", height: "auto", display: "block", margin: "0 auto" }}
             />
           ) : null}
 
