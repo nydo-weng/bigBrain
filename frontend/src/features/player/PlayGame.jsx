@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { Container, Spinner, Alert, Card, ListGroup, Badge } from "react-bootstrap";
 import {
   getPlayerStatus,
@@ -20,20 +19,19 @@ export default function PlayGame() {
   const [remaining, setRemaining] = useState(0);
   const [correctAnswers, setCorrectAnswers] = useState(null);
 
-  const timerRef = useRef();
-  const pollRef = useRef();
+  const statusRef = useRef();
+  const questionPollRef = useRef();
+  const countdownRef = useRef();
 
-  // 1. Poll session status every second
+  // Poll session status every second
   useEffect(() => {
     async function pollStatus() {
       try {
         const res = await getPlayerStatus(player_id);
-        console.log("Status:", res);
         setStarted(res.started);
       } catch (err) {
-        // If session no longer active, backend returns 400
         if (err.response && err.response.status === 400) {
-          clearInterval(pollRef.current);
+          clearInterval(statusRef.current);
           navigate(`/session/${session_id}/player/${player_id}/results`);
         } else {
           errorHandler(err, "Failed to poll status");
@@ -41,26 +39,26 @@ export default function PlayGame() {
       }
     }
     pollStatus();
-    pollRef.current = setInterval(pollStatus, 1000);
-    return () => clearInterval(pollRef.current);
+    statusRef.current = setInterval(pollStatus, 1000);
+    return () => clearInterval(statusRef.current);
   }, [player_id, session_id, navigate]);
 
-  // 2. Once started, load initial question
+  // Once started, load initial question
   useEffect(() => {
     if (!started) return;
     loadQuestion();
-    return () => clearInterval(timerRef.current);
+    return () => clearInterval(countdownRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [started]);
 
-  // 3. Poll for new question changes
+  // Poll for new question changes
   useEffect(() => {
     if (!started) return;
-    const qPoll = setInterval(async () => {
+    questionPollRef.current = setInterval(async () => {
       try {
         const res = await fetchQuestion(player_id);
         const q = res.question || res;
         if (!question || q.id !== question.id) {
-          console.log()
           setQuestion(q);
           setSelected([]);
           setCorrectAnswers(null);
@@ -70,7 +68,7 @@ export default function PlayGame() {
         errorHandler(err, "Failed to poll new question");
       }
     }, 1000);
-    return () => clearInterval(qPoll);
+    return () => clearInterval(questionPollRef.current);
   }, [started, question, player_id]);
 
   // Fetch question helper
@@ -89,14 +87,14 @@ export default function PlayGame() {
 
   // Countdown logic
   function startCountdown(isoStart, duration) {
-    clearInterval(timerRef.current);
+    clearInterval(countdownRef.current);
     const startMs = new Date(isoStart).getTime();
     const endMs = startMs + (duration || 0) * 1000;
     setRemaining(Math.max(0, Math.ceil((endMs - Date.now()) / 1000)));
-    timerRef.current = setInterval(() => {
+    countdownRef.current = setInterval(() => {
       const sec = Math.ceil((endMs - Date.now()) / 1000);
       if (sec <= 0) {
-        clearInterval(timerRef.current);
+        clearInterval(countdownRef.current);
         showCorrectAnswers();
       }
       setRemaining(Math.max(0, sec));
@@ -126,8 +124,9 @@ export default function PlayGame() {
   async function showCorrectAnswers() {
     try {
       const res = await getAnswer(player_id);
-      // API may return array or object
-      const list = Array.isArray(res) ? res : res.answers || [];
+      const list = Array.isArray(res)
+        ? res
+        : res.answers || res.correctAnswers || [];
       setCorrectAnswers(list);
     } catch (err) {
       errorHandler(err, "Failed to fetch answers");
@@ -154,28 +153,44 @@ export default function PlayGame() {
   }
 
   const expired = remaining <= 0;
-  const { text, media = {}, answers = [] } = question;
 
   return (
     <Container className="mt-4">
       <Card>
-        <Card.Header>Time Remaining: {remaining}s</Card.Header>
+        <Card.Header className="d-flex justify-content-between align-items-center">
+          <span>Time Remaining: {remaining}s</span>
+          {/* Display question type */}
+          {question.type && (
+            <Badge bg="info">Type: {question.type}</Badge>
+          )}
+        </Card.Header>
         <Card.Body>
-          <Card.Text><strong>{text}</strong></Card.Text>
+          {/* Question text */}
+          <Card.Text><strong>{question.text}</strong></Card.Text>
 
-          {/* media */}
-          {media.video ? (
-            <video src={media.video} controls style={{ maxWidth: '100%' }} />
-          ) : media.image ? (
-            <img src={media.image} alt="" style={{ maxWidth: '100%' }} />
+          {/* Media: YouTube or Image */}
+          {question.youtubeUrl ? (
+            <div className="ratio ratio-16x9 mb-3">
+              <iframe
+                src={question.youtubeUrl.replace("watch?v=", "embed/")}
+                title="video"
+                allowFullScreen
+              />
+            </div>
+          ) : question.image ? (
+            <img
+              src={question.image}
+              alt="question"
+              className="img-fluid mb-3"
+            />
           ) : null}
 
-          {/* options */}
+          {/* Options */}
           <ListGroup className="mt-3">
             {expired && <Alert variant="warning">Time&apos;s up!</Alert>}
-            {answers.map((ans, i) => (
+            {question.answers.map((ans, idx) => (
               <ListGroup.Item
-                key={i}
+                key={idx}
                 action={!expired}
                 disabled={expired}
                 active={selected.includes(ans.text)}
@@ -186,13 +201,15 @@ export default function PlayGame() {
             ))}
           </ListGroup>
 
-          {/* correct answers display */}
+          {/* Correct answers display */}
           {correctAnswers && (
             <Alert variant="info" className="mt-3">
               Correct answer{correctAnswers.length > 1 ? 's' : ''}:
               {' '}
-              {correctAnswers.map((c, idx) => (
-                <Badge bg="secondary" className="me-1" key={idx}>{c}</Badge>
+              {correctAnswers.map((c, i) => (
+                <Badge bg="secondary" className="me-1" key={i}>
+                  {c}
+                </Badge>
               ))}
             </Alert>
           )}

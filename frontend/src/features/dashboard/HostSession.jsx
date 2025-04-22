@@ -159,7 +159,7 @@ export default function HostSession() {
               <YAxis domain={[0, 100]} />
               <Tooltip />
               <Legend />
-              <Bar dataKey="percentCorrect" />
+              <Bar dataKey="percentCorrect" fill="#5cb85c" />
             </BarChart>
             <LineChart width={600} height={300} data={timeData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" />
