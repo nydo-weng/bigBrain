@@ -10,6 +10,9 @@ function LobbyRoom() {
 
   const MAX_JOKE_LENGTH = 180;
 
+  // Fetch new joke every 20 seconds
+  const reading_time_second = 20;
+
   const getJoke = async () => {
     try {
       let jokeData = await fetchProgrammingJoke();
@@ -24,6 +27,12 @@ function LobbyRoom() {
 
   useEffect(() => {
     getJoke();
+
+    const jokeInterval = setInterval(() => {
+      getJoke();
+    }, reading_time_second * 1000);
+
+    return () => clearInterval(jokeInterval);
   }, []);
 
   return (
