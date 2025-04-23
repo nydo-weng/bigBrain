@@ -65,6 +65,10 @@ export default function PastSessions() {
           </ListGroup.Item>
         ))}
       </ListGroup>
+      <Button variant="success" onClick={() => navigate(-1)}>
+          Go Back
+      </Button>
     </Container>
+      
   );
 }

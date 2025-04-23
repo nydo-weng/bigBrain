@@ -58,10 +58,7 @@ export default function SessionResults() {
         const duration = q.duration || 1;
         const start = new Date(a.questionStartedAt).getTime();
         const answered = new Date(a.answeredAt).getTime();
-        const remainingTime = Math.max(
-          0,
-          duration - (answered - start) / 1000
-        );
+        const remainingTime = Math.max(0, duration - (answered - start) / 1000);
         return sum + (a.correct ? q.points * (remainingTime / duration) : 0);
       }, 0);
       return { name: r.name, score: +total.toFixed(2) };
