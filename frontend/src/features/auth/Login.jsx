@@ -12,10 +12,10 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 
 // uncomment here before submit
-// const isValidEmail = (email) => {
-//   const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-//   return re.test(email);
-// };
+const isValidEmail = (email) => {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return re.test(email);
+};
 
 function Login({ login }) {
   const [email, setEmail] = useState("");
@@ -28,23 +28,23 @@ function Login({ login }) {
     // // login local verify go here.
 
     // uncomment here before submit
-    // if (!email.trim()) {
-    //   setErrorMessage("Email is required.");
-    //   setShowError(true);
-    //   return;
-    // }
+    if (!email.trim()) {
+      setErrorMessage("Email is required.");
+      setShowError(true);
+      return;
+    }
 
-    // if (!password.trim()) {
-    //   setErrorMessage("Password is required.");
-    //   setShowError(true);
-    //   return;
-    // }
+    if (!password.trim()) {
+      setErrorMessage("Password is required.");
+      setShowError(true);
+      return;
+    }
 
-    // if (!isValidEmail(email)) {
-    //   setErrorMessage("Please enter a valid email address.");
-    //   setShowError(true);
-    //   return;
-    // }
+    if (!isValidEmail(email)) {
+      setErrorMessage("Please enter a valid email address.");
+      setShowError(true);
+      return;
+    }
 
     try {
       await login(email, password);
