@@ -1,4 +1,10 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  act,
+} from "@testing-library/react";
 import { BrowserRouter as Router } from "react-router-dom";
 import NavbarComponent from "../components/NavbarComponent";
 import { describe, it, expect, vi, beforeEach } from "vitest";
@@ -66,7 +72,7 @@ describe("NavbarComponent", () => {
   });
 
   // case 5
-  it("call logout function when logout button is clicked", () => {
+  it("call logout function when logout button is clicked", async () => {
     const logoutMock = vi.fn();
     render(
       <Router>
@@ -74,43 +80,61 @@ describe("NavbarComponent", () => {
       </Router>
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /logout/i }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /logout/i }));
+    });
+
     expect(logoutMock).toHaveBeenCalledTimes(1);
   });
 
   // case 6
-  it("navigates to /login when login link is clicked", () => {
+  it("navigates to /login when login link is clicked", async () => {
     render(
       <Router>
         <NavbarComponent token={null} logout={vi.fn()} />
       </Router>
     );
 
-    fireEvent.click(screen.getByRole("link", { name: /login/i }));
-    expect(window.location.pathname).toBe("/login");
+    await act(async () => {
+      fireEvent.click(screen.getByRole("link", { name: /login/i }));
+    });
+
+    await waitFor(() => {
+      expect(window.location.pathname).toBe("/login");
+    });
   });
 
   // case 7
-  it("navigate to /register when register link is clicked", () => {
+  it("navigate to /register when register link is clicked", async () => {
     render(
       <Router>
         <NavbarComponent token={null} logout={vi.fn()} />
       </Router>
     );
 
-    fireEvent.click(screen.getByRole("link", { name: /register/i }));
-    expect(window.location.pathname).toBe("/register");
+    await act(async () => {
+      fireEvent.click(screen.getByRole("link", { name: /register/i }));
+    });
+
+    await waitFor(() => {
+      expect(window.location.pathname).toBe("/register");
+    });
   });
 
   // case 8
-  it("navigates to /dashboard when dashboard link is clicked", () => {
+  it("navigates to /dashboard when dashboard link is clicked", async () => {
     render(
       <Router>
         <NavbarComponent token="fake_token" logout={vi.fn()} />
       </Router>
     );
 
-    fireEvent.click(screen.getByRole("link", { name: /dashboard/i }));
-    expect(window.location.pathname).toBe("/dashboard");
+    await act(async () => {
+      fireEvent.click(screen.getByRole("link", { name: /dashboard/i }));
+    });
+
+    await waitFor(() => {
+      expect(window.location.pathname).toBe("/dashboard");
+    });
   });
 });

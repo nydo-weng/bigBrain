@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import FormModal from "../components/FormModal";
 
@@ -59,7 +59,7 @@ describe("FormModal", () => {
   });
 
   // case 4
-  it("call onCancel when Cancel button is clicked", () => {
+  it("call onCancel when Cancel button is clicked", async () => {
     const onCancelMock = vi.fn();
     render(
       <FormModal
@@ -71,11 +71,13 @@ describe("FormModal", () => {
     );
 
     fireEvent.click(screen.getByTestId("modal-cancel-button"));
-    expect(onCancelMock).toHaveBeenCalled(1);
+    await waitFor(() => {
+      expect(onCancelMock).toHaveBeenCalledTimes(1);
+    });
   });
 
   // case 5
-  it("calls onSubmit when Submit button is clicked", () => {
+  it("calls onSubmit when Submit button is clicked", async () => {
     const onSubmitMock = vi.fn();
     render(
       <FormModal
@@ -87,7 +89,9 @@ describe("FormModal", () => {
     );
 
     fireEvent.click(screen.getByTestId("modal-submit-button"));
-    expect(onSubmitMock).toHaveBeenCalled();
+    await waitFor(() => {
+      expect(onSubmitMock).toHaveBeenCalledTimes(1);
+    });
   });
 
   // case 6
