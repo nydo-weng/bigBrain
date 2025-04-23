@@ -112,6 +112,7 @@ export default function PlayGame() {
           setSelected([]);
           setCorrectAnswers(null);
           setQuestionsHistory((prev) => [...prev, q]);
+          console.log("History:", questionsHistory);
           startCountdown(q.isoTimeLastQuestionStarted, q.duration);
         }
       } catch (err) {
@@ -231,7 +232,8 @@ export default function PlayGame() {
               <th>Your Answer(s)</th>
               <th>Correct</th>
               <th>Time Taken (s)</th>
-              <th>Points</th>
+              <th>Points Earned</th>
+              <th>Full Score</th>
             </tr>
           </thead>
           <tbody>
@@ -239,9 +241,13 @@ export default function PlayGame() {
               const start = new Date(item.questionStartedAt).getTime();
               const answered = new Date(item.answeredAt).getTime();
               const timeTaken = ((answered - start) / 1000).toFixed(1);
+              const question = questionsHistory[index] || {};
+              const basePts = question.points || 0;
+              const duration = question.duration || 1;
+              const remainingTime = Math.max(0, duration - (answered - start) / 1000);
               const earned = item.correct
-                ? questionsHistory[index]?.points || 0
-                : 0;
+                ? (basePts * (remainingTime / duration)).toFixed(2)
+                : "0.00";
               return (
                 <tr key={index}>
                   <td>{index + 1}</td>
@@ -249,6 +255,7 @@ export default function PlayGame() {
                   <td>{item.correct ? "✅" : "❌"}</td>
                   <td>{timeTaken}</td>
                   <td>{earned}</td>
+                  <td>{basePts}</td> 
                 </tr>
               );
             })}

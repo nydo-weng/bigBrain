@@ -32,7 +32,7 @@ export default function PastSessions() {
 
   return (
     <Container className="mt-4">
-      <h2>Game {gameId} history</h2>
+      <h2>Game {gameId} History</h2>
       {sessions.length === 0 && <p>There are no historical dates.</p>}
       <ListGroup>
         {sessions.map((sid) => (

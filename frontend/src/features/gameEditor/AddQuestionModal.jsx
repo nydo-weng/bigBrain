@@ -16,11 +16,13 @@ function AddQuestionModal({ show, onClose, onSubmit }) {
       id: Date.now(),
       text: questionText.trim(),
       type: questionType,
-      duration: 30,
+      duration: 10,
+      points: 1,
       answers: [
         { text: "Correct", isCorrect: true },
         { text: "Incorrect", isCorrect: false },
       ],
+      correctAnswers: ["Correct"],
     };
     onSubmit(newQuestion);
     setQuestionText("");
