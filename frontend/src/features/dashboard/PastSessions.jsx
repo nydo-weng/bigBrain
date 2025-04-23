@@ -41,7 +41,7 @@ export default function PastSessions() {
             <div>
               <Button
                 size="sm"
-                onClick={() => navigate(`/session/${sid}`)}
+                onClick={() => navigate(`/session/${sid}/results`)}
                 className="me-2"
               >
                 View details
