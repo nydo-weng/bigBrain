@@ -16,6 +16,8 @@ export default function HostSession() {
   const intervalRef = useRef(null);
   const timeoutRef = useRef(null);
   const playersIntervalRef = useRef(null);
+  const [noQuestions, setNoQuestions] = useState(false);
+
 
   const clearTimers = () => {
     clearInterval(intervalRef.current);
@@ -25,10 +27,20 @@ export default function HostSession() {
 
   const loadState = async (overrideGameId) => {
     const gid = overrideGameId || gameId;
+
     if (!gid) return;
     const res = await fetchSessionStatus(session_id);
     const st = res.results;
     setStatus(st);
+    console.log(res)
+    console.log(res.results.questions.length)
+
+    if (res.results.questions.length === 0) {
+      console.log("no qeustion and stop game")
+      await mutateGame(gid, "END");
+      setNoQuestions(true);
+      return;
+    }
     if (!st.active) {
       clearTimers();
       const r = await fetchSessionResults(session_id);
@@ -75,6 +87,14 @@ export default function HostSession() {
     await loadState(gid);
   };
 
+  const handleEditGame = async () => {
+    const games = await fetchGames();
+    const g = games.find(x => x.id === Number(gameId));
+    navigate(`/game/${gameId}`, {
+      state: { games, game: g },
+    });
+  };
+
   const init = async () => {
     const games = await fetchGames();
     const g = games.find(x => x.active === Number(session_id));
@@ -118,11 +138,35 @@ export default function HostSession() {
     return () => clearInterval(playersIntervalRef.current);
   }, [status?.position]);
 
+
+
   if (!status) return (
     <Container className="text-center py-5">
       <Spinner animation="border" role="status" />
     </Container>
   );
+
+
+  
+
+  if (noQuestions) {
+    return (
+      <Container className="mt-4 text-center">
+        <Card className="p-4">
+          <h4>No questions in this game.</h4>
+          <p>Please add some questions before starting the session.</p>
+          <div className="d-flex justify-content-center gap-3 mt-3">
+            <Button variant="warning" onClick={handleEditGame}>
+              Edit Game
+            </Button>
+            <Button variant="secondary" onClick={() => navigate("/dashboard")}>
+              Back to Dashboard
+            </Button>
+          </div>
+        </Card>
+      </Container>
+    );
+  }
 
   if (results) {
     // Advanced speed-based scoring: points * (remainingTime / duration)
@@ -218,6 +262,7 @@ export default function HostSession() {
   }
 
   const pos = status.position;
+
   const isLast = pos === questions.length - 1;
   const curr = questions[pos] || {};
 

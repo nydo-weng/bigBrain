@@ -33,6 +33,10 @@ export default function PlayGame() {
   const [results, setResults] = useState(null);
   const [questionsHistory, setQuestionsHistory] = useState([]);
 
+  const [terminated, setTerminated] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
+
   const statusRef = useRef();
   const questionPollRef = useRef();
   const countdownRef = useRef();
@@ -54,20 +58,31 @@ export default function PlayGame() {
       setResults(data);
     } catch (err) {
       errorHandler(err, "Failed to load final results");
+      setTerminated(true);
+      setErrorMsg("The game has been closed by the host.");
+      clearInterval(statusRef.current);
+      clearInterval(questionPollRef.current);
+      clearInterval(countdownRef.current);
     }
   }
 
   // Poll session status every second until results
   useEffect(() => {
     if (results) return;
+    
     async function pollStatus() {
       try {
         const res = await getPlayerStatus(player_id);
         setStarted(res.started);
+        console.log(res.started)
       } catch (err) {
+        const message = err.response?.data?.error || err.message;
         if (err.response && err.response.status === 400) {
-          loadResults();
+          console.log(message)
+
+          await loadResults();
           return;
+  
         } else {
           errorHandler(err, "Failed to poll status");
         }
@@ -241,12 +256,23 @@ export default function PlayGame() {
         </Table>
         <div className="d-flex justify-content-between">
           <Button variant="success" onClick={() => navigate("/")}>
-            Back to Dashboard
+            Back
           </Button>
         </div>
       </Container>
     );
   }
+
+  if (terminated) {
+    return (
+      <Container className="text-center mt-5">
+        <h2>Game Ended</h2>
+        <p>{errorMsg}</p>
+        <Button variant="primary" onClick={() => navigate("/")}>Back to Join Session Page</Button>
+      </Container>
+    );
+  }
+  
 
   // Waiting for game to start
   if (!started) {

@@ -25,6 +25,9 @@ function GameEdit() {
   useEffect(() => {
     if (initialGames && game) {
       const foundGame = initialGames.find((g) => g.id === game.id) || game;
+      console.log(initialGames)
+      console.log(game)
+
       setCurrentGame(foundGame);
       setGames(initialGames);
       originalNameRef.current = foundGame.name;
