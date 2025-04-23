@@ -263,6 +263,13 @@ function GameCard({ game, onDeleteGame, games }) {
               >
                 Delete
               </Button>
+              <Button
+                variant="outline-secondary"
+                className="w-100"
+                onClick={() => navigate(`/game/${game.id}/sessions`)}
+              >
+                PastSessions
+              </Button>
             </div>
             {/* second row for start button */}
             <div className="d-flex justify-content-between gap-2">

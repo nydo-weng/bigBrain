@@ -15,6 +15,7 @@ import PlayGame from "../features/player/PlayGame";
 import HostSession from "../features/dashboard/HostSession";
 import QustionEdit from "../features/questionEditor/QuestionEdit";
 // import PlayerResults from '../features/player/PlayerResults';
+import PastSessions from "../features/dashboard/PastSessions";
 
 
 function Pages() {
@@ -74,8 +75,17 @@ function Pages() {
           element={<PlayGame />}
         />
 
-        {/* 一个页面, 玩家游戏/查看结果...
-        <Route path="/session/:session_id/player/:player_id/results" element={<PlayerResults />} /> */}
+        {/* 一个页面, 玩家游戏/查看结果... */}
+        {/* <Route path="/session/:session_id/player/:player_id/results" element={<PlayerResults />} /> */}
+
+        <Route
+          path="/game/:gameId/sessions"
+          element={
+            <RequireAuthed token={token}>
+              <PastSessions />
+            </RequireAuthed>
+          }
+        />
 
         {/* 一个页面, 主持游戏/查看结果... */}
         <Route path="/session/:session_id" element={<HostSession />} />
