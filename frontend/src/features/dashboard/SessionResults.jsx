@@ -45,8 +45,19 @@ export default function SessionResults() {
   if (!results || results.length === 0) {
     return (
       <Container className="mt-4 text-center">
-        <p>No results yet.</p>
-        <Button onClick={() => navigate(-1)}>Back</Button>
+        <h4>This session has no available results.</h4>
+        <p>
+          It may have ended before starting, had no questions to answer, or no
+          players participated.
+        </p>
+        <div className="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-4">
+          <Button variant="success" onClick={() => navigate("/dashboard")}>
+            Back to Dashboard
+          </Button>
+          <Button variant="primary" onClick={() => navigate(`/game/${gid}/sessions`)}>
+            Back to Past Sessions
+          </Button>
+        </div>
       </Container>
     );
   }

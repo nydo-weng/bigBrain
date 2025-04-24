@@ -108,7 +108,7 @@ function GameCard({ game, onDeleteGame, games }) {
                 className="w-100"
                 // pass games to GameEdit
                 onClick={() => {
-                  navigate(`/session/${gameSession}`);
+                  navigate(`/session/${gameSession}/results`);
                 }}
               >
                 Yes
