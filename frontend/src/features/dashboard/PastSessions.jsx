@@ -44,6 +44,7 @@ export default function PastSessions() {
         value={searchQuery}
         onChange={setSearchQuery}
         onClear={() => setSearchQuery("")}
+        placeholder="Search by id..."
       />
       {filteredSessions.length === 0 && <p>There are no historical session_id.</p>}
       <ListGroup>
@@ -77,7 +78,7 @@ export default function PastSessions() {
           </ListGroup.Item>
         ))}
       </ListGroup>
-      <Button variant="success" onClick={() => navigate(-1)}>
+      <Button className="mt-2" variant="success" onClick={() => navigate(-1)}>
           Go Back
       </Button>
     </Container>

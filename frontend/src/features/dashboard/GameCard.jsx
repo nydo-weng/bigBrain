@@ -52,7 +52,7 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
 
   return (
     <div className="col-md-4 mb-4">
-      <Card className={`h-100 ${selected ? "border border-primary shadow-sm" : "border-0"} position-relative`}>
+      <Card className={`h-100 ${selected ? "border border-primary shadow-sm" : "shadow-sm border-0"} position-relative`}>
 
         {/* modal while create new session */}
         <Modal

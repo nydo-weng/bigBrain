@@ -1,7 +1,7 @@
 import { Form, InputGroup, Button } from "react-bootstrap";
 import { FaSearch } from "react-icons/fa";
 
-function SearchBar({ value, onChange, onClear }) {
+function SearchBar({ value, onChange, onClear, placeholder="Search by name..." }) {
   return (
     <InputGroup className="mb-4 shadow-sm rounded" style={{ maxWidth: "400px" }}>
       <InputGroup.Text style={{ backgroundColor: "#f8f9fa" }}>
@@ -9,7 +9,7 @@ function SearchBar({ value, onChange, onClear }) {
       </InputGroup.Text>
 
       <Form.Control
-        placeholder="Search by name..."
+        placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         className="border-start-0"
