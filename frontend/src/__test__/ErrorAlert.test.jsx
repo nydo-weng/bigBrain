@@ -58,7 +58,7 @@ describe("ErrorAlert Component", () => {
 
     expect(screen.getByText("My error message!")).toBeInTheDocument();
 
-    const closeButton = screen.getByRole("button", { name: /close/i });
+    const closeButton = screen.getByTestId("error-alert-close");
 
     await userEvent.click(closeButton);
 
