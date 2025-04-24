@@ -6,6 +6,7 @@ import { fetchGames, updateGames } from "../../apis/AdminAPI";
 import errorHandler from "../../utils/errorHandler";
 import FormModal from "../../components/FormModal";
 import ErrorAlert from "../../components/ErrorAlert";
+import SearchBar from "../../components/SearchBar";
 
 import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
@@ -24,6 +25,7 @@ function Dashboard() {
 
   const [multiSelectMode, setMultiSelectMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
 
 
   // call this while pageload
@@ -66,6 +68,10 @@ function Dashboard() {
       thumbnail: "",
     };
   };
+
+  const filteredGames = games.filter((game) =>
+    game.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   const handleCreateGame = async () => {
     if (!gameName.trim()) {
@@ -178,7 +184,13 @@ function Dashboard() {
           </Button>
         )}
 
+
       </div>
+      <SearchBar
+        value={searchQuery}
+        onChange={setSearchQuery}
+        onClear={() => setSearchQuery("")}
+      />
 
       <FormModal
         show={showFormModal}
@@ -210,23 +222,27 @@ function Dashboard() {
 
       <div className="row">
         {/* inside the map function is gamecard component, create card for each inside games */}
-        {games.map((game) => (
-          <GameCard
-            key={game.id}
-            game={game}
-            games={games}
-            onDeleteGame={handleDeleteGame}
-            multiSelectMode={multiSelectMode}
-            selected={selectedIds.includes(game.id)}
-            onToggleSelect={() => {
-              setSelectedIds((prev) =>
-                prev.includes(game.id)
-                  ? prev.filter((id) => id !== game.id)
-                  : [...prev, game.id]
-              );
-            }}
-          />
-        ))}
+        {filteredGames.length > 0 ? (
+          filteredGames.map((game) => (
+            <GameCard
+              key={game.id}
+              game={game}
+              games={games}
+              onDeleteGame={handleDeleteGame}
+              multiSelectMode={multiSelectMode}
+              selected={selectedIds.includes(game.id)}
+              onToggleSelect={() => {
+                setSelectedIds((prev) =>
+                  prev.includes(game.id)
+                    ? prev.filter((id) => id !== game.id)
+                    : [...prev, game.id]
+                );
+              }}
+            />
+          ))
+        ) : (
+          <p className="text-muted text-center">No matching games found.</p>
+        )}
       </div>
     </div>
   );

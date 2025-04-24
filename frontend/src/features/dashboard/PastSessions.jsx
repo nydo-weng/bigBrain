@@ -3,11 +3,13 @@ import { useParams, useNavigate } from "react-router-dom";
 import { fetchGames, fetchSessionResults } from "../../apis/AdminAPI";
 import { Container, ListGroup, Button, Spinner } from "react-bootstrap";
 import errorHandler from "../../utils/errorHandler";
+import SearchBar from "../../components/SearchBar";
 
 export default function PastSessions() {
   const { gameId } = useParams();
   const navigate = useNavigate();
   const [sessions, setSessions] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     (async () => {
@@ -30,12 +32,22 @@ export default function PastSessions() {
     );
   }
 
+  const filteredSessions = sessions.filter(sid =>
+    String(sid).toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <Container className="mt-4">
       <h2>Game {gameId} History</h2>
-      {sessions.length === 0 && <p>There are no historical dates.</p>}
+
+      <SearchBar
+        value={searchQuery}
+        onChange={setSearchQuery}
+        onClear={() => setSearchQuery("")}
+      />
+      {filteredSessions.length === 0 && <p>There are no historical session_id.</p>}
       <ListGroup>
-        {sessions.map((sid) => (
+        {filteredSessions.map((sid) => (
           <ListGroup.Item key={sid} className="d-flex justify-content-between align-items-center">
             <span>Session ID: {sid}</span>
             <div>
