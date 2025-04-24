@@ -90,6 +90,7 @@ function Login({ login }) {
                 placeholder="Enter email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                name="login-email"
               />
             </Form.Group>
 
@@ -100,10 +101,11 @@ function Login({ login }) {
                 placeholder="Enter password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                name="login-pass"
               />
             </Form.Group>
 
-            <Button variant="primary" type="submit" className="w-100">
+            <Button variant="primary" type="submit" className="w-100" name="login-submit-button">
               Login
             </Button>
 

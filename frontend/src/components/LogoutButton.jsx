@@ -16,7 +16,7 @@ function LogoutButton({ logout }) {
   };
 
   return (
-    <Button variant="primary" onClick={handleLogout} size="sm">
+    <Button variant="primary" onClick={handleLogout} size="sm" name="nav-logout-button">
       Logout
     </Button>
   );

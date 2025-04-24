@@ -84,7 +84,7 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
               }}
             >
               <Button variant="outline-primary" className="w-100">
-                Copy Link
+                Copy URL
               </Button>
             </CopyToClipboard>
           </Modal.Body>
@@ -111,6 +111,7 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
                 onClick={() => {
                   navigate(`/session/${gameSession}/results`);
                 }}
+                name="show-result-button"
               >
                 Yes
               </Button>
@@ -266,6 +267,7 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
                   onClick={() =>
                     navigate(`/game/${game.id}`, { state: { games, game } })
                   }
+                  name="edit-game-button"
                 >
                   Edit
                 </Button>
@@ -274,6 +276,7 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
                 variant="outline-danger"
                 className="w-100"
                 onClick={() => onDeleteGame(game.id)}
+                name="delete-game-button"
               >
                 Delete
               </Button>
@@ -291,6 +294,7 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
                 variant={gameActive ? "secondary" : "success"}
                 className="w-100"
                 onClick={handleStartEnd}
+                name="game-toggle-button"
               >
                 {gameActive ? "Stop" : "Start"}
               </Button>

@@ -48,7 +48,7 @@ function GameMetaForm({ game, onMetaChange, onSave, onCancel }) {
         />
       </Form.Group>
       <div className="d-flex gap-2">
-        <Button variant="primary" style={{ width: "150px" }} onClick={onSave}>
+        <Button variant="primary" style={{ width: "150px" }} onClick={onSave} name="game-edit-submit">
           Save Changes
         </Button>
         <Button variant="secondary" onClick={onCancel}>
