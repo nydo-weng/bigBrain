@@ -1,12 +1,17 @@
 import Alert from "react-bootstrap/Alert";
 import { useEffect, useRef } from "react";
 
-function ErrorAlert({ errorMessage, showError, setShowError, errorHeader="Error:" }) {
+function ErrorAlert({
+  errorMessage,
+  showError,
+  setShowError,
+  errorHeader = "Error:",
+}) {
   const alertRef = useRef(null);
 
   useEffect(() => {
     // if the click is outside alert, set showError back to false, hide alert
-    const handleClcikOutside = (e) => {
+    const handleClickOutside = (e) => {
       if (alertRef.current && !alertRef.current.contains(e.target)) {
         setShowError(false);
       }
@@ -14,12 +19,12 @@ function ErrorAlert({ errorMessage, showError, setShowError, errorHeader="Error:
 
     // if alert is showing, add listener for mousedown
     if (showError) {
-      document.addEventListener("mousedown", handleClcikOutside);
+      document.addEventListener("mousedown", handleClickOutside);
     }
 
     // clean function
     return () => {
-      document.removeEventListener("mousedown", handleClcikOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [showError]);
 
