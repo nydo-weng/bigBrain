@@ -22,6 +22,10 @@ function Dashboard() {
   const location = useLocation();
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
 
+  const [multiSelectMode, setMultiSelectMode] = useState(false);
+  const [selectedIds, setSelectedIds] = useState([]);
+
+
   // call this while pageload
   useEffect(() => {
     loadGame();
@@ -106,7 +110,24 @@ function Dashboard() {
     }
   };
 
+  const handleBatchDelete = async () => {
+    const confirmDelete = window.confirm("Are you sure you want to delete the selected games?");
+    if (!confirmDelete) return;
+  
+    try {
+      const updatedGames = games.filter((g) => !selectedIds.includes(g.id));
+      await updateGames(updatedGames); 
+      setGames(updatedGames);     
+      setSelectedIds([]);             
+      setMultiSelectMode(false);    
+    } catch (err) {
+      errorHandler(err, "Failed to delete selected games");
+    }
+  };
+  
+
   return (
+    
     <div className="container mt-4">
       {showSuccessMessage && (
         <div
@@ -131,10 +152,32 @@ function Dashboard() {
       />
 
       <h1>Dashboard</h1>
-      <div className="mb-3">
+      <div className="d-flex flex-wrap gap-2 mb-3">
         <Button onClick={() => setShowFormModal(true)} variant="primary">
           Create new game
         </Button>
+
+        <Button
+          variant={multiSelectMode ? "outline-secondary" : "secondary"}
+          className="ms-2"
+          onClick={() => {
+            setMultiSelectMode(!multiSelectMode);
+            setSelectedIds([]); // clear selection on toggle
+          }}
+        >
+          {multiSelectMode ? "Cancel Multi-Select" : "Enable Multi-Select"}
+        </Button>
+
+        {multiSelectMode && (
+          <Button
+            variant="danger"
+            onClick={handleBatchDelete}
+            disabled={selectedIds.length === 0}
+          >
+            Delete Selected Games
+          </Button>
+        )}
+
       </div>
 
       <FormModal
@@ -173,6 +216,15 @@ function Dashboard() {
             game={game}
             games={games}
             onDeleteGame={handleDeleteGame}
+            multiSelectMode={multiSelectMode}
+            selected={selectedIds.includes(game.id)}
+            onToggleSelect={() => {
+              setSelectedIds((prev) =>
+                prev.includes(game.id)
+                  ? prev.filter((id) => id !== game.id)
+                  : [...prev, game.id]
+              );
+            }}
           />
         ))}
       </div>

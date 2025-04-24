@@ -12,7 +12,7 @@ import { Modal, Form } from "react-bootstrap";
 // game : contain basic info for a game
 // onDeleteGame: function called while delete button clciked
 // game: contain all games for current user
-function GameCard({ game, onDeleteGame, games }) {
+function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onToggleSelect }){
   const [gameActive, setGameActive] = useState(
     game.active === null ? false : true
   );
@@ -52,7 +52,8 @@ function GameCard({ game, onDeleteGame, games }) {
 
   return (
     <div className="col-md-4 mb-4">
-      <Card className="h-100 shadow-sm border-0">
+      <Card className={`h-100 ${selected ? "border border-primary shadow-sm" : "border-0"} position-relative`}>
+
         {/* modal while create new session */}
         <Modal
           show={showSessionIdModal}
@@ -156,6 +157,20 @@ function GameCard({ game, onDeleteGame, games }) {
         </div> */}
 
         <div className="position-relative ratio ratio-16x9">
+          {multiSelectMode && (
+            <Form.Check
+              type="checkbox"
+              checked={selected}
+              onChange={onToggleSelect}
+              className="position-absolute top-0 start-0 m-2"
+              style={{
+                zIndex: 2,
+                transform: "scale(1)",
+                pointerEvents: "auto",
+              }}
+            />
+          )}
+                  
           {gameActive && (
             <div
               className="position-absolute top-0 end-0"
@@ -229,9 +244,9 @@ function GameCard({ game, onDeleteGame, games }) {
           </Card.Text>
 
           {/* mt-auto will fill all rest space, so that push the button to the bottom */}
-          <div className="mt-auto d-flex flex-column gap-2">
+          <div className="mt-auto d-flex flex-column gap-2 mt-auto">
             {/* first row for edit, delete buttons */}
-            <div className="d-flex justify-content-between gap-2">
+            <div className="d-flex gap-2">
               {gameActive ? (
                 <CopyToClipboard
                   text={`http://localhost:3000/session/${gameSession}/player`}
@@ -255,7 +270,6 @@ function GameCard({ game, onDeleteGame, games }) {
                   Edit
                 </Button>
               )}
-
               <Button
                 variant="outline-danger"
                 className="w-100"
@@ -263,16 +277,16 @@ function GameCard({ game, onDeleteGame, games }) {
               >
                 Delete
               </Button>
-              <Button
-                variant="outline-secondary"
-                className="w-100"
-                onClick={() => navigate(`/game/${game.id}/sessions`)}
-              >
-                PastSessions
-              </Button>
             </div>
-            {/* second row for start button */}
-            <div className="d-flex justify-content-between gap-2">
+            <Button
+              variant="outline-secondary"
+              className="w-100 text-nowrap"
+              onClick={() => navigate(`/game/${game.id}/sessions`)}
+            >
+              PastSessions
+            </Button>
+            <div className="d-flex gap-2">
+
               <Button
                 variant={gameActive ? "secondary" : "success"}
                 className="w-100"
