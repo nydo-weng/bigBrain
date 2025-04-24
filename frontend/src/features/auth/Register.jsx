@@ -12,10 +12,10 @@ import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 
 // uncomment here before submit
-// const isValidEmail = (email) => {
-//   const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-//   return re.test(email);
-// };
+const isValidEmail = (email) => {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return re.test(email);
+};
 
 function Register({ register }) {
   const [userName, setUserName] = useState("");
@@ -32,44 +32,44 @@ function Register({ register }) {
     // register local verify go here.
 
     // uncomment here before submit
-    // if (!userName.trim()) {
-    //   setErrorMessage("Username is required!");
-    //   setShowError(true);
-    //   return;
-    // }
+    if (!userName.trim()) {
+      setErrorMessage("Username is required!");
+      setShowError(true);
+      return;
+    }
 
-    // if (!email.trim()) {
-    //   setErrorMessage("Email is required!");
-    //   setShowError(true);
-    //   return;
-    // }
+    if (!email.trim()) {
+      setErrorMessage("Email is required!");
+      setShowError(true);
+      return;
+    }
 
-    // if (!isValidEmail(email)) {
-    //   setErrorMessage("Please enter a valid email address.");
-    //   setShowError(true);
-    //   return;
-    // }
+    if (!isValidEmail(email)) {
+      setErrorMessage("Please enter a valid email address.");
+      setShowError(true);
+      return;
+    }
 
-    // if (!password.trim()) {
-    //   setErrorMessage("Password is required!");
-    //   setShowError(true);
-    //   return;
-    // }
+    if (!password.trim()) {
+      setErrorMessage("Password is required!");
+      setShowError(true);
+      return;
+    }
 
-    // if (password.length < 8) {
-    //   setErrorMessage("Password must be at least 8 characters long.");
-    //   setShowError(true);
-    //   setPassword("");
-    //   setConfirmPassword("");
-    //   passwordRef.current.focus();
-    //   return;
-    // }
+    if (password.length < 8) {
+      setErrorMessage("Password must be at least 8 characters long.");
+      setShowError(true);
+      setPassword("");
+      setConfirmPassword("");
+      passwordRef.current.focus();
+      return;
+    }
 
-    // if (!confirmPassword.trim()) {
-    //   setErrorMessage("ConfirmPassword is required!");
-    //   setShowError(true);
-    //   return;
-    // }
+    if (!confirmPassword.trim()) {
+      setErrorMessage("ConfirmPassword is required!");
+      setShowError(true);
+      return;
+    }
 
     // before send to server, verify the confirm password localy first
     if (password !== confirmPassword) {
