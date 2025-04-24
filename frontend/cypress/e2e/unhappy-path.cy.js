@@ -136,7 +136,7 @@ describe("unhappy path spec", () => {
     cy.get('[name="nav-dashboard"]').click();
     cy.get(`[data-testid=game-past-button${changeGame}]`).click();
     // the past session has no record
-    cy.contains("There are no historical dates.").should("be.visible");
+    cy.contains("There are no historical session_id.").should("be.visible");
 
     // - 12. logout, login with wrong pass failed
     cy.get('[name="nav-logout-button"]').click();

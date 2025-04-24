@@ -296,8 +296,9 @@ function GameCard({
               variant="outline-secondary"
               className="w-100"
               onClick={() => navigate(`/game/${game.id}/sessions`)}
+              data-testid={`game-past-button${game.name}`}
             >
-              PastSessions
+              Past Sessions
             </Button>
 
             <div className="d-flex gap-2">
