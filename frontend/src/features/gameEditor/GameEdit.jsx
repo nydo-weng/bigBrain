@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { BsUpload, BsDownload } from "react-icons/bs";
 
 import GameMetaForm from "./GameMetaForm";
 import QuestionList from "./QuestionList";
@@ -7,6 +8,7 @@ import AddQuestionModal from "./AddQuestionModal";
 import { updateGames } from "../../apis/AdminAPI";
 import errorHandler from "../../utils/errorHandler";
 import UploadGameModal from "./UploadGameModal.jsx";
+import ErrorAlert from "../../components/ErrorAlert";
 
 import Button from "react-bootstrap/Button";
 
@@ -18,6 +20,8 @@ function GameEdit() {
   const [games, setGames] = useState([]);
   const [showQuestionModal, setShowQuestionModal] = useState(false);
   const [showUploadModal, setShowUploadModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [showError, setShowError] = useState(false); // use for ErrorAlert
 
   // Save the name of the game with useRef to avoid the title changing with form input
   const originalNameRef = useRef("");
@@ -25,9 +29,8 @@ function GameEdit() {
   useEffect(() => {
     if (initialGames && game) {
       const foundGame = initialGames.find((g) => g.id === game.id) || game;
-      console.log(initialGames)
-      console.log(game)
-
+      // console.log(initialGames);
+      // console.log(game);
       setCurrentGame(foundGame);
       setGames(initialGames);
       originalNameRef.current = foundGame.name;
@@ -140,16 +143,23 @@ function GameEdit() {
               : g
           );
 
+          for (const g of games) {
+            if (parsedGame.name.trim() === g.name) {
+              setErrorMessage("Game name already used!");
+              setShowError(true);
+              return;
+            }
+          }
+
           await updateGames(updatedGames);
 
           setGames(updatedGames);
           setCurrentGame({ ...parsedGame, id: currentGame.id });
 
           navigate("/dashboard", { state: { showSuccessMessage: true } });
-
         } else if (fileName.endsWith(".csv")) {
-          console.log("uploading csv")
-          alert("CSV upload is not yet supported.")
+          console.log("uploading csv");
+          alert("CSV upload is not yet supported.");
         }
       };
 
@@ -159,8 +169,35 @@ function GameEdit() {
     }
   };
 
+  const exportJson = () => {
+    if (!currentGame) return;
+    // only the required part, so that any user/admin can use this json to create a game
+    const gameToExport = {
+      name: currentGame.name,
+      thumbnail: currentGame.thumbnail,
+      questions: currentGame.questions,
+    };
+
+    const jsonString = JSON.stringify(gameToExport, null, 2);
+    const blob = new Blob([jsonString], { type: "application/json" });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `${currentGame.name || "game"}.json`;
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+  };
+
   return (
     <div className="container mt-4">
+      {/* Show ErrorAlert while errorMessage has some value */}
+      <ErrorAlert
+        errorMessage={errorMessage}
+        showError={showError}
+        setShowError={setShowError}
+      />
+
       <h1>Edit Game: {originalNameRef.current}</h1>
       <GameMetaForm
         game={currentGame}
@@ -171,11 +208,21 @@ function GameEdit() {
 
       <div className="d-flex gap-2 mb-2">
         <Button
-          variant="info"
+          variant="outline-primary"
           style={{ width: "150px" }}
           onClick={() => setShowUploadModal(true)}
         >
+          <BsUpload className="me-2" />
           Upload Game
+        </Button>
+
+        <Button
+          variant="outline-success"
+          style={{ width: "150px" }}
+          onClick={() => exportJson()}
+        >
+          <BsDownload className="me-2" />
+          Export Game
         </Button>
       </div>
 

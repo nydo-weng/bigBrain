@@ -51,7 +51,7 @@ function GameMetaForm({ game, onMetaChange, onSave, onCancel }) {
         <Button variant="primary" style={{ width: "150px" }} onClick={onSave} name="game-edit-submit">
           Save Changes
         </Button>
-        <Button variant="secondary" onClick={onCancel}>
+        <Button variant="secondary" style={{ width: "150px" }} onClick={onCancel}>
           Cancel
         </Button>
       </div>
