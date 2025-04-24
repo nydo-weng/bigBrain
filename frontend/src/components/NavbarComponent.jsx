@@ -9,7 +9,9 @@ function NavbarComponent({ token, logout }) {
   const location = useLocation(); // contain routing information e.g. /login, /register
 
   return (
-    <Navbar bg="dark" variant="dark" expand="lg">
+    // <Navbar bg="dark" variant="dark" expand="lg">
+    // disable the collapse
+    <Navbar bg="dark" variant="dark">
       {/* center, limited width container */}
       <Container>
         {/* use to display website name, at top left of navbar */}

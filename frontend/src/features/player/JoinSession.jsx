@@ -42,8 +42,8 @@ function JoinSession() {
         ) : (
           <div className="text-center mt-3">
             <hr />
-            <Link to="/register">Register</Link> or{" "}
-            <Link to="/login">Login</Link> as admin to host your game!
+            <Link to="/register" name="register-link">Register</Link> or{" "}
+            <Link to="/login" name="login-link">Login</Link> as admin to host your game!
           </div>
         )}
       </Form>

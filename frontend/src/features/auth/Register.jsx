@@ -127,6 +127,7 @@ function Register({ register }) {
                 placeholder="Enter user name"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
+                name="register-name"
               />
             </Form.Group>
 
@@ -137,6 +138,7 @@ function Register({ register }) {
                 placeholder="Enter email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                name="register-email"
               />
             </Form.Group>
 
@@ -148,6 +150,7 @@ function Register({ register }) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 ref={passwordRef}
+                name="register-password"
               />
             </Form.Group>
 
@@ -158,10 +161,16 @@ function Register({ register }) {
                 placeholder="Enter password again"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
+                name="register-confirm-password"
               />
             </Form.Group>
 
-            <Button variant="primary" type="submit" className="w-100">
+            <Button
+              variant="primary"
+              type="submit"
+              className="w-100"
+              name="register-submit-button"
+            >
               Register
             </Button>
             <hr />

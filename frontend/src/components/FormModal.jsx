@@ -1,6 +1,14 @@
 import { Modal, Button } from "react-bootstrap";
 
-function FormModal({ show, onClose, title, onSubmit, children, text1="Cancel", text2="Submit" }) {
+function FormModal({
+  show,
+  onClose,
+  title,
+  onSubmit,
+  children,
+  text1 = "Cancel",
+  text2 = "Submit",
+}) {
   return (
     <Modal show={show} onHide={onClose}>
       <Modal.Header closeButton>
@@ -10,10 +18,19 @@ function FormModal({ show, onClose, title, onSubmit, children, text1="Cancel", t
       <Modal.Body>{children}</Modal.Body>
 
       <Modal.Footer>
-        <Button variant="secondary" onClick={onClose} data-testid="modal-cancel-button">
+        <Button
+          variant="secondary"
+          onClick={onClose}
+          data-testid="modal-cancel-button"
+        >
           {text1}
         </Button>
-        <Button variant="primary" onClick={onSubmit} data-testid="modal-submit-button">
+        <Button
+          variant="primary"
+          onClick={onSubmit}
+          data-testid="modal-submit-button"
+          name="modal-submit-button"
+        >
           {text2}
         </Button>
       </Modal.Footer>

@@ -159,7 +159,7 @@ function Dashboard() {
 
       <h1>Dashboard</h1>
       <div className="d-flex flex-wrap gap-2 mb-3">
-        <Button onClick={() => setShowFormModal(true)} variant="primary">
+        <Button onClick={() => setShowFormModal(true)} variant="primary" name="create-game-button">
           Create new game
         </Button>
 
@@ -206,6 +206,7 @@ function Dashboard() {
               placeholder="Game name"
               value={gameName}
               onChange={(e) => setGameName(e.target.value)}
+              name="game-name-input"
             />
           </Form.Group>
           {/* <Form.Group controlId="formBasicMoreInfo" className="mb-3">
