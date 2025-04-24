@@ -37,7 +37,6 @@ function UploadGameModal({ show, onClose, onUpload }) {
         // structure OK, close the modal and update game
         onClose();
       }
-
     } else if (fileName.endsWith(".csv")) {
       validateCsvFile(file);
     } else {
@@ -81,6 +80,7 @@ function UploadGameModal({ show, onClose, onUpload }) {
             accept=".csv,.json"
             onChange={handleFileChange}
             ref={fileInputRef}
+            name="file-upload-input"
           />
         </Form.Group>
       </Form>

@@ -1,7 +1,25 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { Container, Card, Button, Spinner, Table, Alert } from "react-bootstrap";
-import { ResponsiveContainer, BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend } from "recharts";
+import {
+  Container,
+  Card,
+  Button,
+  Spinner,
+  Table,
+  Alert,
+} from "react-bootstrap";
+import {
+  ResponsiveContainer,
+  BarChart,
+  Bar,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from "recharts";
 import { fetchGames, fetchSessionResults } from "../../apis/AdminAPI";
 import errorHandler from "../../utils/errorHandler";
 
@@ -17,12 +35,12 @@ export default function SessionResults() {
     (async () => {
       try {
         const games = await fetchGames();
-        const game = games.find(g =>
+        const game = games.find((g) =>
           (g.oldSessions || []).includes(Number(session_id))
         );
         if (!game) throw new Error("No game was found for this session");
         setQuestions(game.questions || []);
-        setGameId(game.id)
+        setGameId(game.id);
         const res = await fetchSessionResults(session_id);
         setResults(res.results);
       } catch (err) {
@@ -32,7 +50,6 @@ export default function SessionResults() {
       }
     })();
   }, [session_id]);
-  
 
   if (loading) {
     return (
@@ -51,17 +68,24 @@ export default function SessionResults() {
           players participated.
         </p>
         <div className="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-4">
-          <Button variant="success" onClick={() => navigate("/dashboard")}>
+          <Button
+            variant="success"
+            onClick={() => navigate("/dashboard")}
+            name="result-back-dashboard"
+          >
             Back to Dashboard
           </Button>
-          <Button variant="primary" onClick={() => navigate(`/game/${gid}/sessions`)}>
+          <Button
+            variant="primary"
+            onClick={() => navigate(`/game/${gid}/sessions`)}
+          >
             Back to Past Sessions
           </Button>
         </div>
       </Container>
     );
   }
- 
+
   const speedScoreData = results
     .map((r) => {
       const total = r.answers.reduce((sum, a, i) => {
@@ -106,14 +130,27 @@ export default function SessionResults() {
         <Card.Header>Session {session_id} Result</Card.Header>
         <Card.Body>
           <Alert variant="info" className="mb-4">
-            <p><strong>Speed-Based Scoring System</strong></p>
-            <p style={{ marginLeft: 20 }}><strong>Score = Question Points x (Remaining Time ÷ Question Duration)</strong></p>
-            <p>For example: duration = 10s, points = 1, time taken = 3s → remaining = 7s → 1 x (7 ÷ 10) = 0.7</p>
+            <p>
+              <strong>Speed-Based Scoring System</strong>
+            </p>
+            <p style={{ marginLeft: 20 }}>
+              <strong>
+                Score = Question Points x (Remaining Time ÷ Question Duration)
+              </strong>
+            </p>
+            <p>
+              For example: duration = 10s, points = 1, time taken = 3s →
+              remaining = 7s → 1 x (7 ÷ 10) = 0.7
+            </p>
           </Alert>
 
           <Table striped bordered hover className="mb-4">
             <thead>
-              <tr><th>#</th><th>Name</th><th>Score</th></tr>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Score</th>
+              </tr>
             </thead>
             <tbody>
               {speedScoreData.map((p, idx) => (
@@ -128,7 +165,10 @@ export default function SessionResults() {
 
           <div style={{ width: "100%", height: 300 }}>
             <ResponsiveContainer>
-              <BarChart data={percentData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+              <BarChart
+                data={percentData}
+                margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+              >
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="question" />
                 <YAxis domain={[0, 100]} />
@@ -141,7 +181,10 @@ export default function SessionResults() {
 
           <div style={{ width: "100%", height: 300, marginTop: 40 }}>
             <ResponsiveContainer>
-              <LineChart data={timeData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+              <LineChart
+                data={timeData}
+                margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
+              >
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis dataKey="question" />
                 <YAxis />
@@ -154,10 +197,13 @@ export default function SessionResults() {
 
           <div className="mt-4 d-flex flex-column flex-md-row justify-content-between gap-1">
             <Button variant="success" onClick={() => navigate("/dashboard")}>
-                Back to Dashboard
+              Back to Dashboard
             </Button>
-            <Button variant="primary" onClick={() => navigate(`/game/${gid}/sessions`)}>
-                Back to PastSessions
+            <Button
+              variant="primary"
+              onClick={() => navigate(`/game/${gid}/sessions`)}
+            >
+              Back to PastSessions
             </Button>
           </div>
         </Card.Body>

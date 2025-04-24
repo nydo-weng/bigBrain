@@ -31,6 +31,7 @@ function NavbarComponent({ token, logout }) {
                     as={Link}
                     to="/dashboard"
                     className="text-white px-3"
+                    name="nav-dashboard"
                   >
                     Dashboard
                   </Nav.Link>

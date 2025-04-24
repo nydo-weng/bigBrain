@@ -1,5 +1,8 @@
 /* eslint-disable no-undef */
-describe("template spec", () => {
+
+import "cypress-file-upload";
+
+describe("unhappy path spec", () => {
   const unHappyEmail = `Bademail_${Date.now()}`;
   const happyEmail = `email_${Date.now()}@test.com`;
 
@@ -15,10 +18,7 @@ describe("template spec", () => {
 
   const changeGame = `changeGame${Date.now()}`;
 
-  const thumbnail =
-    "https://www.shutterstock.com/image-photo/unhappy-employee-demotivated-working-place-260nw-313495841.jpg";
-
-  it("happy path", () => {
+  it("unhappy path", () => {
     // - 1. Registers fail with empty name
     // to root url screen
     cy.visit(baseUrl);
@@ -96,15 +96,68 @@ describe("template spec", () => {
     cy.get('[data-testid="error-alert-close"]').click();
     cy.get('[aria-label="Close"]').click();
     cy.get('[name="edit-game-button"]').click();
+    cy.get('[name="upload-game-button"]').click();
+    cy.get('input[name="file-upload-input"]').attachFile(
+      "../../public/testgame.json"
+    );
+    cy.get('[name="modal-submit-button"]').click();
+    // game name should be visible since upload success
+    cy.contains("Game by json").should("be.visible");
 
     // - 8. Create another game B success, but upload a same game A failed since game name same
+    cy.get('[name="create-game-button"]').click();
+    cy.get('[name="game-name-input"]').type(changeGame);
+    cy.get('[name="modal-submit-button"]').click();
+    cy.get(`[data-testid=edit-game-button${changeGame}]`).click();
+    cy.get('[name="upload-game-button"]').click();
+    cy.get('input[name="file-upload-input"]').attachFile(
+      "../../public/testgame.json"
+    );
+    cy.get('[name="modal-submit-button"]').click();
+    // error popup will visible with message
+    cy.contains("Error:").should("be.visible");
 
-    // - 9. Start game A, end Game A, check past session success since the game has history
+    // - 9. Start game A, end Game A, check that result faild, since no one player actually played that game
+    cy.get('[name="nav-dashboard"]').click();
+    cy.get('[data-testid="game-toggle-buttonGame by json"]').click();
+    cy.get('[aria-label="Close"]').click();
+    cy.get('[data-testid="game-toggle-buttonGame by json"]').click();
+    cy.get('[name="show-result-button"]').click();
+    // The result has no thing there
+    cy.contains("This session has no available results").should("be.visible");
 
-    // - 10. the history exist but check that result faild, since no one player actually played that game
+    // - 10. Check past seesion of game A success, since the game has history, even the session result is empty
+    cy.get('[name="result-back-dashboard"]').click();
+    cy.get('[data-testid="game-past-buttonGame by json"]').click();
+    // The past session has record
+    cy.contains("View details").should("be.visible");
 
     // - 11. check past seesion of Game B but no historical data since not activated once
+    cy.get('[name="nav-dashboard"]').click();
+    cy.get(`[data-testid=game-past-button${changeGame}]`).click();
+    // the past session has no record
+    cy.contains("There are no historical dates.").should("be.visible");
 
     // - 12. logout, login with wrong pass failed
+    cy.get('[name="nav-logout-button"]').click();
+    // make sure locate at login screen
+    cy.visit(`${baseUrl}/login`);
+    // login
+    cy.get('[name="login-email"]').type(happyEmail);
+    cy.get('[name="login-pass"]').type(diffHappyPass);
+    cy.get('[name="login-submit-button"]').click();
+    // error popup will visible with message
+    cy.contains("Error:").should("be.visible");
+    // stay at login page while login failed
+    cy.contains("Create your account").should("be.visible");
+
+    // - 13. login again check if game still exist
+    cy.get('[data-testid="error-alert-close"]').click();
+    cy.get('[name="login-pass"]').clear().type(happyPass);
+    cy.get('[name="login-submit-button"]').click();
+    // game A is there
+    cy.contains("Game by json").should("be.visible");
+    // game B is there
+    cy.contains(`${changeGame}`).should("be.visible");
   });
 });

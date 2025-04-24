@@ -211,6 +211,7 @@ function GameEdit() {
           variant="outline-primary"
           style={{ width: "150px" }}
           onClick={() => setShowUploadModal(true)}
+          name="upload-game-button"
         >
           <BsUpload className="me-2" />
           Upload Game

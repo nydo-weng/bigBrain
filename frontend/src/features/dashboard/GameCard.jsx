@@ -268,6 +268,7 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
                     navigate(`/game/${game.id}`, { state: { games, game } })
                   }
                   name="edit-game-button"
+                  data-testid={`edit-game-button${game.name}`}
                 >
                   Edit
                 </Button>
@@ -283,18 +284,19 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
             </div>
             <Button
               variant="outline-secondary"
-              className="w-100 text-nowrap"
+              className="w-100"
               onClick={() => navigate(`/game/${game.id}/sessions`)}
             >
               PastSessions
             </Button>
+            
             <div className="d-flex gap-2">
-
               <Button
                 variant={gameActive ? "secondary" : "success"}
                 className="w-100"
                 onClick={handleStartEnd}
                 name="game-toggle-button"
+                data-testid={`game-toggle-button${game.name}`}
               >
                 {gameActive ? "Stop" : "Start"}
               </Button>

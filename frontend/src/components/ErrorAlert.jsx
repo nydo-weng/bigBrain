@@ -30,7 +30,7 @@ function ErrorAlert({
 
   if (errorMessage && showError) {
     return (
-      <Alert
+      <Alert 
         ref={alertRef} // use for click outside detect
         variant="danger"
         onClose={() => setShowError(false)}
@@ -42,9 +42,17 @@ function ErrorAlert({
           transform: "translateX(-50%)",
           zIndex: 9999,
         }}
+        data-testid="error-alert"
       >
         <Alert.Heading>{errorHeader}</Alert.Heading>
         <p>{errorMessage}</p>
+
+        <button
+          aria-label="Close"
+          className="btn-close"
+          data-testid="error-alert-close"
+          onClick={() => setShowError(false)}
+        />
       </Alert>
     );
   }

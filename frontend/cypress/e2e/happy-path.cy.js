@@ -1,5 +1,5 @@
 /* eslint-disable no-undef */
-describe("template spec", () => {
+describe("happy path spec", () => {
   const happyEmail = `email_${Date.now()}@test.com`;
   const happyPass = "123456789";
   const happyName = "tester";
