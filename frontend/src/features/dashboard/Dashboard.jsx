@@ -16,7 +16,7 @@ function Dashboard() {
   const [showFormModal, setShowFormModal] = useState(false);
 
   const [gameName, setGameName] = useState("");
-  const [moreInfo, setMoreInfo] = useState("");
+  // const [moreInfo, setMoreInfo] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [showError, setShowError] = useState(false); // use for ErrorAlert
 
@@ -95,7 +95,7 @@ function Dashboard() {
       setGames(updatedGames);
       setShowFormModal(false); // close modal after game created
       setGameName(""); // clear form value
-      setMoreInfo("");
+      // setMoreInfo("");
     } catch (err) {
       errorHandler(err, "Failed to create the game");
     }
@@ -208,7 +208,7 @@ function Dashboard() {
               onChange={(e) => setGameName(e.target.value)}
             />
           </Form.Group>
-          <Form.Group controlId="formBasicMoreInfo" className="mb-3">
+          {/* <Form.Group controlId="formBasicMoreInfo" className="mb-3">
             <Form.Label>More info</Form.Label>
             <Form.Control
               type="text"
@@ -216,7 +216,7 @@ function Dashboard() {
               value={moreInfo}
               onChange={(e) => setMoreInfo(e.target.value)}
             />
-          </Form.Group>
+          </Form.Group> */}
         </Form>
       </FormModal>
 
