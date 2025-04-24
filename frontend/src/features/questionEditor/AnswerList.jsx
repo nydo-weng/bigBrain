@@ -1,7 +1,14 @@
 import Button from "react-bootstrap/Button";
 import AnswerItem from "./AnswerItem";
 
-function AnswerList({ answers, type, onTextChange, onCorrectChange, onAdd, onRemove }) {
+function AnswerList({
+  answers,
+  type,
+  onTextChange,
+  onCorrectChange,
+  onAdd,
+  onRemove,
+}) {
   return (
     <>
       <h3>Answers</h3>

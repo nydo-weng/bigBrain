@@ -36,7 +36,6 @@ export default function PlayGame() {
   const [terminated, setTerminated] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
-
   const statusRef = useRef();
   const questionPollRef = useRef();
   const countdownRef = useRef();
@@ -69,20 +68,19 @@ export default function PlayGame() {
   // Poll session status every second until results
   useEffect(() => {
     if (results) return;
-    
+
     async function pollStatus() {
       try {
         const res = await getPlayerStatus(player_id);
         setStarted(res.started);
-        console.log(res.started)
+        console.log(res.started);
       } catch (err) {
         const message = err.response?.data?.error || err.message;
         if (err.response && err.response.status === 400) {
-          console.log(message)
+          console.log(message);
 
           await loadResults();
           return;
-  
         } else {
           errorHandler(err, "Failed to poll status");
         }
@@ -244,7 +242,10 @@ export default function PlayGame() {
               const question = questionsHistory[index] || {};
               const basePts = question.points || 0;
               const duration = question.duration || 1;
-              const remainingTime = Math.max(0, duration - (answered - start) / 1000);
+              const remainingTime = Math.max(
+                0,
+                duration - (answered - start) / 1000
+              );
               const earned = item.correct
                 ? (basePts * (remainingTime / duration)).toFixed(2)
                 : "0.00";
@@ -255,7 +256,7 @@ export default function PlayGame() {
                   <td>{item.correct ? "✅" : "❌"}</td>
                   <td>{timeTaken}</td>
                   <td>{earned}</td>
-                  <td>{basePts}</td> 
+                  <td>{basePts}</td>
                 </tr>
               );
             })}
@@ -275,11 +276,12 @@ export default function PlayGame() {
       <Container className="text-center mt-5">
         <h2>Game Ended</h2>
         <p>{errorMsg}</p>
-        <Button variant="primary" onClick={() => navigate("/")}>Back to Join Session Page</Button>
+        <Button variant="primary" onClick={() => navigate("/")}>
+          Back to Join Session Page
+        </Button>
       </Container>
     );
   }
-  
 
   // Waiting for game to start
   if (!started) {

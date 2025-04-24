@@ -1,4 +1,4 @@
-const errorHandler = (err, msg="") => {
+const errorHandler = (err, msg = "") => {
   if (err.response) {
     console.error(`🗄️ Backend err ${err.status}: ${err.response.data.error}`);
   } else if (err.request) {

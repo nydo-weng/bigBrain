@@ -22,7 +22,8 @@ function QuestionEdit() {
     youtubeUrl: question.youtubeUrl || "",
     image: question.image || "",
     answers: question.answers
-      ? question.answers.map((a) => ({ text: a.text, isCorrect: a.isCorrect })): [
+      ? question.answers.map((a) => ({ text: a.text, isCorrect: a.isCorrect }))
+      : [
         { text: "", isCorrect: false },
         { text: "", isCorrect: false },
       ],
@@ -58,7 +59,11 @@ function QuestionEdit() {
         isCorrect: idx === 0,
       }));
     }
-    setEditedQuestion((prev) => ({ ...prev, type: newType, answers: updatedAnswers }));
+    setEditedQuestion((prev) => ({
+      ...prev,
+      type: newType,
+      answers: updatedAnswers,
+    }));
   };
 
   const handleAnswerTextChange = (index, value) => {
@@ -108,7 +113,9 @@ function QuestionEdit() {
     if (!parsedDuration) return alert("Time limit must be > 0");
     if (!parsedPoints) return alert("Points must be > 0");
 
-    const correctCount = editedQuestion.answers.filter((a) => a.isCorrect).length;
+    const correctCount = editedQuestion.answers.filter(
+      (a) => a.isCorrect
+    ).length;
     if (editedQuestion.type === "multiple" && correctCount === 0)
       return alert("Multiple choice needs ≥1 correct");
     if (editedQuestion.type !== "multiple" && correctCount !== 1)

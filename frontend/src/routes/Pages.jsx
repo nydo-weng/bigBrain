@@ -18,7 +18,6 @@ import QustionEdit from "../features/questionEditor/QuestionEdit";
 import PastSessions from "../features/dashboard/PastSessions";
 import SessionResults from "../features/dashboard/SessionResults";
 
-
 function Pages() {
   // use custome hook to manage token
   const { token, login, logout, register } = useAuth();
@@ -62,7 +61,6 @@ function Pages() {
             </RequireAuthed>
           }
         />
-
 
         {/* 一个页面, 只有一个框输入 sessionid, 输完之后跳转到 PlayerName */}
         <Route path="/join" element={<JoinSession />} />
@@ -108,7 +106,6 @@ function Pages() {
             </RequireAuthed>
           }
         />
-
       </Routes>
     </>
   );

@@ -1,7 +1,14 @@
 import Form from "react-bootstrap/Form";
 import Button from "react-bootstrap/Button";
 
-function AnswerItem({ answer, index, type, onTextChange, onCorrectChange, onRemove }) {
+function AnswerItem({
+  answer,
+  index,
+  type,
+  onTextChange,
+  onCorrectChange,
+  onRemove,
+}) {
   return (
     <div key={index} className="d-flex align-items-center mb-2">
       <Form.Control

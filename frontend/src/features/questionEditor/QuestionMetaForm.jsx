@@ -1,6 +1,11 @@
 import Form from "react-bootstrap/Form";
 
-function QuestionMetaForm({ question, onMetaChange, onTypeChange, onFileChange }) {
+function QuestionMetaForm({
+  question,
+  onMetaChange,
+  onTypeChange,
+  onFileChange,
+}) {
   return (
     <>
       <Form.Group controlId="formQuestionType" className="mb-3">
