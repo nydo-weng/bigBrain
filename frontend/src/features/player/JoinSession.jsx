@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { Container, Form, Button } from "react-bootstrap";
 
@@ -33,6 +34,18 @@ function JoinSession() {
         >
           Join
         </Button>
+        {localStorage.getItem("token") ? (
+          <div className="text-center mt-3">
+            <hr />
+            Back to <Link to="/dashboard">Dashboard</Link> to host your game!
+          </div>
+        ) : (
+          <div className="text-center mt-3">
+            <hr />
+            <Link to="/register">Register</Link> or{" "}
+            <Link to="/login">Login</Link> as admin to host your game!
+          </div>
+        )}
       </Form>
     </Container>
   );
