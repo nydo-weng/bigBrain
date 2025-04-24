@@ -27,7 +27,6 @@ function Dashboard() {
   const [selectedIds, setSelectedIds] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
 
-
   // call this while pageload
   useEffect(() => {
     loadGame();
@@ -117,23 +116,23 @@ function Dashboard() {
   };
 
   const handleBatchDelete = async () => {
-    const confirmDelete = window.confirm("Are you sure you want to delete the selected games?");
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete the selected games?"
+    );
     if (!confirmDelete) return;
-  
+
     try {
       const updatedGames = games.filter((g) => !selectedIds.includes(g.id));
-      await updateGames(updatedGames); 
-      setGames(updatedGames);     
-      setSelectedIds([]);             
-      setMultiSelectMode(false);    
+      await updateGames(updatedGames);
+      setGames(updatedGames);
+      setSelectedIds([]);
+      setMultiSelectMode(false);
     } catch (err) {
       errorHandler(err, "Failed to delete selected games");
     }
   };
-  
 
   return (
-    
     <div className="container mt-4">
       {showSuccessMessage && (
         <div
@@ -159,7 +158,11 @@ function Dashboard() {
 
       <h1>Dashboard</h1>
       <div className="d-flex flex-wrap gap-2 mb-3">
-        <Button onClick={() => setShowFormModal(true)} variant="primary" name="create-game-button">
+        <Button
+          onClick={() => setShowFormModal(true)}
+          variant="primary"
+          name="create-game-button"
+        >
           Create new game
         </Button>
 
@@ -183,8 +186,6 @@ function Dashboard() {
             Delete Selected Games
           </Button>
         )}
-
-
       </div>
       <SearchBar
         value={searchQuery}

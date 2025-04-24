@@ -105,7 +105,12 @@ function Login({ login }) {
               />
             </Form.Group>
 
-            <Button variant="primary" type="submit" className="w-100" name="login-submit-button">
+            <Button
+              variant="primary"
+              type="submit"
+              className="w-100"
+              name="login-submit-button"
+            >
               Login
             </Button>
 

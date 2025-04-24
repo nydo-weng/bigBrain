@@ -30,7 +30,7 @@ function ErrorAlert({
 
   if (errorMessage && showError) {
     return (
-      <Alert 
+      <Alert
         ref={alertRef} // use for click outside detect
         variant="danger"
         onClose={() => setShowError(false)}

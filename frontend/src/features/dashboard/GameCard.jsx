@@ -12,7 +12,14 @@ import { Modal, Form } from "react-bootstrap";
 // game : contain basic info for a game
 // onDeleteGame: function called while delete button clciked
 // game: contain all games for current user
-function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onToggleSelect }){
+function GameCard({
+  game,
+  onDeleteGame,
+  games,
+  multiSelectMode,
+  selected,
+  onToggleSelect,
+}) {
   const [gameActive, setGameActive] = useState(
     game.active === null ? false : true
   );
@@ -52,8 +59,11 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
 
   return (
     <div className="col-md-4 mb-4">
-      <Card className={`h-100 ${selected ? "border border-primary shadow-sm" : "shadow-sm border-0"} position-relative`}>
-
+      <Card
+        className={`h-100 ${
+          selected ? "border border-primary shadow-sm" : "shadow-sm border-0"
+        } position-relative`}
+      >
         {/* modal while create new session */}
         <Modal
           show={showSessionIdModal}
@@ -171,7 +181,7 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
               }}
             />
           )}
-                  
+
           {gameActive && (
             <div
               className="position-absolute top-0 end-0"
@@ -289,7 +299,7 @@ function GameCard({ game, onDeleteGame, games, multiSelectMode, selected, onTogg
             >
               PastSessions
             </Button>
-            
+
             <div className="d-flex gap-2">
               <Button
                 variant={gameActive ? "secondary" : "success"}

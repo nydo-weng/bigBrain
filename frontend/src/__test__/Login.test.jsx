@@ -67,7 +67,9 @@ describe("Login component", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: /login/i }));
     await waitFor(() => {
-      expect(screen.getByText("Please enter a valid email address.")).toBeInTheDocument();
+      expect(
+        screen.getByText("Please enter a valid email address.")
+      ).toBeInTheDocument();
     });
   });
 
@@ -106,7 +108,9 @@ describe("Login component", () => {
     fireEvent.click(screen.getByRole("button", { name: /login/i }));
     await waitFor(() => {
       expect(errorHandler).toHaveBeenCalledWith(error, "Failed to login");
-      expect(screen.getByText("Invalid username or password")).toBeInTheDocument();
+      expect(
+        screen.getByText("Invalid username or password")
+      ).toBeInTheDocument();
     });
   });
 

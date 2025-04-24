@@ -1,6 +1,10 @@
 import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchGames, fetchSessionStatus, mutateGame } from "../../apis/AdminAPI";
+import {
+  fetchGames,
+  fetchSessionStatus,
+  mutateGame,
+} from "../../apis/AdminAPI";
 import { Container, Card, Button, Spinner, ListGroup } from "react-bootstrap";
 import errorHandler from "../../utils/errorHandler";
 
@@ -17,7 +21,6 @@ export default function HostSession() {
   const playersIntervalRef = useRef(null);
   const [noQuestions, setNoQuestions] = useState(false);
 
-
   const clearTimers = () => {
     clearInterval(intervalRef.current);
     clearTimeout(timeoutRef.current);
@@ -31,11 +34,11 @@ export default function HostSession() {
     const res = await fetchSessionStatus(session_id);
     const st = res.results;
     setStatus(st);
-    console.log(res)
-    console.log(res.results.questions.length)
+    console.log(res);
+    console.log(res.results.questions.length);
 
     if (res.results.questions.length === 0) {
-      console.log("no qeustion and stop game")
+      console.log("no qeustion and stop game");
       await mutateGame(gid, "END");
       setNoQuestions(true);
       return;
@@ -55,7 +58,10 @@ export default function HostSession() {
     const curr = questions[st.position];
     if (!curr) return;
     const startMs = new Date(st.isoTimeLastQuestionStarted).getTime();
-    const remSec = Math.max(0, Math.ceil((startMs + (curr.duration || 0) * 1000 - Date.now()) / 1000));
+    const remSec = Math.max(
+      0,
+      Math.ceil((startMs + (curr.duration || 0) * 1000 - Date.now()) / 1000)
+    );
     setRemaining(remSec);
     clearInterval(intervalRef.current);
     clearTimeout(timeoutRef.current);
@@ -65,7 +71,7 @@ export default function HostSession() {
     //   return;
     // }
     intervalRef.current = setInterval(() => {
-      setRemaining(prev => Math.max(0, prev - 1));
+      setRemaining((prev) => Math.max(0, prev - 1));
     }, 1000);
     // timeoutRef.current = setTimeout(async () => {
     //   if (st.position + 1 < questions.length) await handleAdvance(gid);
@@ -89,7 +95,7 @@ export default function HostSession() {
 
   const handleEditGame = async () => {
     const games = await fetchGames();
-    const g = games.find(x => x.id === Number(gameId));
+    const g = games.find((x) => x.id === Number(gameId));
     navigate(`/game/${gameId}`, {
       state: { games, game: g },
     });
@@ -97,7 +103,7 @@ export default function HostSession() {
 
   const init = async () => {
     const games = await fetchGames();
-    const g = games.find(x => x.active === Number(session_id));
+    const g = games.find((x) => x.active === Number(session_id));
     if (!g) return;
     setGameId(g.id);
     setQuestions(g.questions || []);
@@ -112,7 +118,7 @@ export default function HostSession() {
         const res = await fetchSessionStatus(session_id);
         const st = res.results;
         if (st.players) {
-          setStatus(prev => prev ? { ...prev, players: st.players } : prev);
+          setStatus((prev) => (prev ? { ...prev, players: st.players } : prev));
         }
       } catch (err) {
         errorHandler(err, "Initialization failure");
@@ -125,12 +131,14 @@ export default function HostSession() {
     };
   }, []);
 
-  
   useEffect(() => {
     if (status?.position === -1) {
       playersIntervalRef.current = setInterval(async () => {
         const res = await fetchSessionStatus(session_id);
-        if (res.results.players) setStatus(prev => prev ? { ...prev, players: res.results.players } : prev);
+        if (res.results.players)
+          setStatus((prev) =>
+            prev ? { ...prev, players: res.results.players } : prev
+          );
       }, 2000);
     } else {
       clearInterval(playersIntervalRef.current);
@@ -138,16 +146,12 @@ export default function HostSession() {
     return () => clearInterval(playersIntervalRef.current);
   }, [status?.position]);
 
-
-
-  if (!status) return (
-    <Container className="text-center py-5">
-      <Spinner animation="border" role="status" />
-    </Container>
-  );
-
-
-  
+  if (!status)
+    return (
+      <Container className="text-center py-5">
+        <Spinner animation="border" role="status" />
+      </Container>
+    );
 
   if (noQuestions) {
     return (
@@ -272,22 +276,34 @@ export default function HostSession() {
       {status.players?.length > 0 && (
         <ListGroup className="mb-3">
           <ListGroup.Item variant="info">Players</ListGroup.Item>
-          {status.players.map((p, i) => <ListGroup.Item key={i}>{typeof p === 'object' ? p.name : p}</ListGroup.Item>)}
+          {status.players.map((p, i) => (
+            <ListGroup.Item key={i}>
+              {typeof p === "object" ? p.name : p}
+            </ListGroup.Item>
+          ))}
         </ListGroup>
       )}
       {pos === -1 ? (
         <Card className="mt-3">
           <Card.Body className="text-center">
-            <Button variant="success" onClick={() => handleAdvance(gameId)}>Start Game</Button>
+            <Button variant="success" onClick={() => handleAdvance(gameId)}>
+              Start Game
+            </Button>
           </Card.Body>
         </Card>
       ) : (
         <Card className="mt-3">
-          <Card.Header>Question {pos+1} of {questions.length}</Card.Header>
+          <Card.Header>
+            Question {pos + 1} of {questions.length}
+          </Card.Header>
           <Card.Body>
             <Card.Text>{curr.text}</Card.Text>
             <ListGroup as="ul" className="mb-3">
-              {curr.answers.map((a, i) => <ListGroup.Item as="li" key={i}>{a.text}</ListGroup.Item>)}
+              {curr.answers.map((a, i) => (
+                <ListGroup.Item as="li" key={i}>
+                  {a.text}
+                </ListGroup.Item>
+              ))}
             </ListGroup>
             <div>
               {remaining > 0
@@ -295,7 +311,26 @@ export default function HostSession() {
                 : "Time is up. Players should have received the correct answer."}
             </div>
             <div className="d-flex gap-2 mt-3">
-              {isLast ? <Button variant="danger" onClick={() => handleEnd(gameId)}>End Game</Button> : <><Button variant="primary" onClick={() => handleAdvance(gameId)}>Next</Button><Button variant="outline-danger" onClick={() => handleEnd(gameId)}>End</Button></>}
+              {isLast ? (
+                <Button variant="danger" onClick={() => handleEnd(gameId)}>
+                  End Game
+                </Button>
+              ) : (
+                <>
+                  <Button
+                    variant="primary"
+                    onClick={() => handleAdvance(gameId)}
+                  >
+                    Next
+                  </Button>
+                  <Button
+                    variant="outline-danger"
+                    onClick={() => handleEnd(gameId)}
+                  >
+                    End
+                  </Button>
+                </>
+              )}
             </div>
           </Card.Body>
         </Card>

@@ -15,8 +15,8 @@ export default function PastSessions() {
     (async () => {
       try {
         const games = await fetchGames();
-        const game = games.find(g => g.id === Number(gameId));
-        console.log("game:",game)
+        const game = games.find((g) => g.id === Number(gameId));
+        console.log("game:", game);
         setSessions(game?.oldSessions || []);
       } catch (err) {
         errorHandler(err, "Unable to load history");
@@ -32,7 +32,7 @@ export default function PastSessions() {
     );
   }
 
-  const filteredSessions = sessions.filter(sid =>
+  const filteredSessions = sessions.filter((sid) =>
     String(sid).toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -46,10 +46,15 @@ export default function PastSessions() {
         onClear={() => setSearchQuery("")}
         placeholder="Search by id..."
       />
-      {filteredSessions.length === 0 && <p>There are no historical session_id.</p>}
+      {filteredSessions.length === 0 && (
+        <p>There are no historical session_id.</p>
+      )}
       <ListGroup>
         {filteredSessions.map((sid) => (
-          <ListGroup.Item key={sid} className="d-flex justify-content-between align-items-center">
+          <ListGroup.Item
+            key={sid}
+            className="d-flex justify-content-between align-items-center"
+          >
             <span>Session ID: {sid}</span>
             <div>
               <Button
@@ -79,9 +84,8 @@ export default function PastSessions() {
         ))}
       </ListGroup>
       <Button className="mt-2" variant="success" onClick={() => navigate(-1)}>
-          Go Back
+        Go Back
       </Button>
     </Container>
-      
   );
 }
