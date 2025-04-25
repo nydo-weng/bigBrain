@@ -87,7 +87,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 
 ![alt text](images/StartSession.png)
 
-### 16. Live Player Lobby with Real-Time Updates 
+### 6. Live Player Lobby with Real-Time Updates 
 
 - Host can see players joining in real time. 
 - Clear display and styling for 'Players' section. 
@@ -95,7 +95,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 
 ![alt text](images/AdminLobby.png)
 
-### 17. Delightful Lobby Experience While Waiting 
+### 7. Delightful Lobby Experience While Waiting 
 
 - Shows dynamic programming jokes before game starts. 
 - Enhances waiting period with humor and delight. 
@@ -103,7 +103,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 
 ![alt text](images/PlayerLobby.png)
 
-### 18. Accessible, Interactive Play Experience with Multimedia 
+### 8. Accessible, Interactive Play Experience with Multimedia 
 
 - Each question is labeled with its index (e.g., “Question 1 of 3”) and has a live countdown. 
 - Question types are labeled clearly using badges (e.g., 'Type: multiple', 'Type: judgement'). 
@@ -120,7 +120,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 ![alt text](images/PlayGame.png)
 
 
-### 19. Clear and Informative Result Views (Admin + Player) 
+### 9. Clear and Informative Result Views (Admin + Player) 
 
 - The **admin result screen** provides: 
   - Speed-based scoring formula and explanation. 
@@ -136,7 +136,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
   ![alt text](images/PlayerResult.png)
 
 
-### 20. Session History Review & Batch Game Deletion 
+### 10. Session History Review & Batch Game Deletion 
 
 - The "Past Sessions" view allows admins to explore previous sessions by game, with a filterable list of Session IDs. 
 - Admins can preview session data or open the full result view for each past session. 
