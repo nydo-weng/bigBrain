@@ -1,16 +1,16 @@
-## UI/UX Enhancements;
+## UI/UX Enhancements
 
 This file documents the deliberate UI/UX design efforts made throughout the BigBrain frontend application. The application demonstrates best practices in accessibility, responsive layout, intuitive flow, and thoughtful user interactions.
 
 ### 1. Consistent Visual Styling with Bootstrap 
 
-- Used React Bootstrap components (Card, Button, Modal, ListGroup, etc.) across the entire app. 
+- Used React Bootstrap components (`Card`, `Button`, `Modal`, `ListGroup`, etc.) across the entire app. 
 - Ensures consistent padding, alignment, button color, and spacing. 
 
 ### 2. Seamless Navigation Without Page Reloads 
 
 - Fully implemented as a SPA using React Router. 
-- No full-page reloads; all views transition smoothly and instantly. 
+- No full-page reloads, all views transition smoothly and instantly. 
 
 ### 3. Real-Time Game Interactions 
 
@@ -21,11 +21,11 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 ### 4. Responsive Layouts & Adaptive UI 
 
 - Cards and forms scale well across screen sizes. 
-- Media (video, image) maintains correct ratio using 'ratio-16x9'.
+- Media (video, image) maintains correct ratio using `ratio-16x9`.
 
 ### 5. Clear Feedback on User Actions 
 
-- Action buttons like 'Copy', 'Save', 'Start', and 'Submit' give immediate visual feedback. 
+- Action buttons like `Copy`, `Save`, `Start`, and `Submit` give immediate visual feedback. 
 - Toast and modal feedback ensures clarity (e.g., "✅ Copied to clipboard"). 
 
 ### 6. Lobby Room Experience 
@@ -35,8 +35,8 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 
 ### 7. Route Guards for Authentication 
 
-- Routes like '/dashboard' are protected with RequireAuthed.
-- Authenticated users are redirected from '/login' or '/register' using RedirectIfAuthed.
+- Routes like `/dashboard` are protected with RequireAuthed.
+- Authenticated users are redirected from `/login` or `/register` using RedirectIfAuthed.
 
 ### 8. Data Visualization 
 
@@ -48,7 +48,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 
 ### 1. Clean & Guided Join Flow
 
-- 'JoinSession' screen is centered, minimalist, and task-focused. 
+- `JoinSession` screen is centered, minimalist, and task-focused. 
 - CTA button clearly labeled; backup login/register links provided. 
 
 ![alt text](images/JoinSession.png)
@@ -57,7 +57,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 ### 2. Visual Game Management on Dashboard 
 
 - Game cards display game name, questions, duration, and thumbnail. 
-- Clear buttons for 'Edit', 'Delete', 'Start', and 'Past Sessions'.
+- Clear buttons for `Edit`, `Delete`, `Start`, and `Past Sessions`.
 - A search bar allows filtering. 
 - A "Multi-Select" mode enables batch deletion of games, improving productivity. 
 
@@ -65,7 +65,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 
 ### 3. User-Friendly Game Editing Interface 
 
-- Fields for 'Game Name', 'Thumbnail', and list of questions. 
+- Fields for `Game Name`, `Thumbnail`, and list of questions. 
 - Buttons to upload/export game. 
 - Add/Delete questions with consistent behavior. 
 
@@ -75,13 +75,13 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 
 - Dropdown to change question type. 
 - Optional fields for video/image. 
-- Interactive answer list: add, remove, mark correct. 
+- Interactive answer list: `add`, `remove`, `mark correct`. 
 
 ![alt text](images/EditQuestion.png)
 
 ### 5. Session Start Modal with Shareable Link 
 
-- Modal appears after 'Start' is clicked. 
+- Modal appears after `Start` is clicked. 
 - Displays session ID and pre-filled join URL. 
 - Copy-to-clipboard button provided. 
 
@@ -90,7 +90,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 ### 6. Live Player Lobby with Real-Time Updates 
 
 - Host can see players joining in real time. 
-- Clear display and styling for 'Players' section. 
+- Clear display and styling for `Players` section. 
 - No need to refresh; updates auto-fetched. 
 
 ![alt text](images/AdminLobby.png)
@@ -99,21 +99,21 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 
 - Shows dynamic programming jokes before game starts. 
 - Enhances waiting period with humor and delight. 
-- Includes manual "Change Joke" button to interact while idle. 
+- Includes manual `Change Joke` button to interact while idle. 
 
 ![alt text](images/PlayerLobby.png)
 
 ### 8. Accessible, Interactive Play Experience with Multimedia 
 
-- Each question is labeled with its index (e.g., “Question 1 of 3”) and has a live countdown. 
-- Question types are labeled clearly using badges (e.g., 'Type: multiple', 'Type: judgement'). 
+- Each question is labeled with its index (e.g., "Question 1 of 3") and has a live countdown. 
+- Question types are labeled clearly using badges (e.g., Type: `multiple`, Type: `judgement`). 
 - Player interface supports: 
   - YouTube embeds 
   - Static images 
   - Dynamic single/multiple/judgement answers 
 - At the end of time the player will see the answer.
 - Real-time submission and automatic disable of options when time runs out. 
-- Admin sees questions and answers in sync with control buttons ('Next', 'End'). 
+- Admin sees questions and answers in sync with control buttons (`Next`, `End`). 
 
 ![alt text](images/HostSession.png)
 
@@ -130,7 +130,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 - The **player result screen** includes: 
   - Total score versus full score. 
   - Per-question correctness, time taken, and score. 
-  - Friendly formatting with ✅, ❌, and structured table layout. 
+  - Friendly formatting with `✅`, `❌`, and structured table layout. 
 
   ![alt text](images/AdminResult.png) 
   ![alt text](images/PlayerResult.png)
