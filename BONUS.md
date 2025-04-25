@@ -1,6 +1,6 @@
 1. To enhance the usability of the Dashboard page, we implemented a batch delete functionality that allows users to select and delete multiple game items at once.(The selected cards are visually highlighted using blue borders and drop shadows.)
 
-2. We implemented a reusable SearchBar component to enhance data accessibility across both the Dashboard and PastSessions pages. It supports real-time filtering based on game name or session ID, with a clean interface featuring a search icon, a clear button, and visual styling for improved UX. The component includes a debounce mechanism to optimize performance during fast typing, ensuring smooth interaction even with larger datasets.
+2. We implemented a reusable SearchBar component to enhance data accessibility across both the Dashboard and PastSessions pages. It supports real-time filtering based on game name or session ID, with a clean interface featuring a search icon, a clear button, and visual styling for improved UX. 
 
 3. We have implemented a export game as .json function, which can be founded at edit game screen. By clicking the export game button, the admin could export all necessary game data, include meta data and question data, so that they can share the game with other user, and make the game reuseable by others.
 
