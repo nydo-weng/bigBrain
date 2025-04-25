@@ -136,6 +136,11 @@ function GameEdit() {
 
         if (fileName.endsWith(".json")) {
           const parsedGame = JSON.parse(fileContent);
+          // add id to question
+          parsedGame.questions = parsedGame.questions.map((q) => ({
+            ...q,
+            id: Date.now() + Math.random(),
+          }));
 
           const updatedGames = games.map((g) =>
             g.id === currentGame.id
