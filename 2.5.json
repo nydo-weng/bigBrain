@@ -1,0 +1,83 @@
+{
+  "name": "Game by json",
+  "thumbnail": "https://www.opc-router.de/wp-content/uploads/2020/08/what-is-json_600x250px.jpg",
+  "questions": [
+    {
+      "type": "judgement",
+      "text": "json judgement question",
+      "duration": 30,
+      "points": 5,
+      "youtubeUrl": "",
+      "image": "",
+      "answers": [
+        {
+          "text": "Correct",
+          "isCorrect": true
+        },
+        {
+          "text": "Incorrect",
+          "isCorrect": false
+        }
+      ],
+      "correctAnswers": ["Correct"]
+    },
+    {
+      "type": "multiple",
+      "text": "json multipleC question",
+      "duration": 30,
+      "points": 15,
+      "youtubeUrl": "",
+      "image": "",
+      "answers": [
+        {
+          "text": "Answer 1",
+          "isCorrect": true
+        },
+        {
+          "text": "Answer 2",
+          "isCorrect": false
+        },
+        {
+          "text": "Answer 3",
+          "isCorrect": true
+        },
+        {
+          "text": "Answer 4",
+          "isCorrect": true
+        },
+        {
+          "text": "Answer 5",
+          "isCorrect": false
+        }
+      ],
+      "correctAnswers": ["Answer 1", "Answer 3", "Answer 4"]
+    },
+    {
+      "type": "single",
+      "text": "json singleC question",
+      "duration": 30,
+      "points": 10,
+      "youtubeUrl": "",
+      "image": "",
+      "answers": [
+        {
+          "text": "Answer 1",
+          "isCorrect": false
+        },
+        {
+          "text": "Answer 2",
+          "isCorrect": false
+        },
+        {
+          "text": "Answer 3",
+          "isCorrect": true
+        },
+        {
+          "text": "Answer 4",
+          "isCorrect": false
+        }
+      ],
+      "correctAnswers": ["Answer 3"]
+    }
+  ]
+}
