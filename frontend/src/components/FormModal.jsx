@@ -19,19 +19,20 @@ function FormModal({
 
       <Modal.Footer>
         <Button
-          variant="secondary"
-          onClick={onClose}
-          data-testid="modal-cancel-button"
-        >
-          {text1}
-        </Button>
-        <Button
           variant="primary"
           onClick={onSubmit}
           data-testid="modal-submit-button"
           name="modal-submit-button"
         >
           {text2}
+        </Button>
+
+        <Button
+          variant="secondary"
+          onClick={onClose}
+          data-testid="modal-cancel-button"
+        >
+          {text1}
         </Button>
       </Modal.Footer>
     </Modal>
