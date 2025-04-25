@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchGames, fetchSessionResults } from "../../apis/AdminAPI";
+import { fetchGames } from "../../apis/AdminAPI";
 import { Container, ListGroup, Button, Spinner } from "react-bootstrap";
 import errorHandler from "../../utils/errorHandler";
 import SearchBar from "../../components/SearchBar";
@@ -64,7 +64,7 @@ export default function PastSessions() {
               >
                 View details
               </Button>
-              <Button
+              {/* <Button
                 size="sm"
                 variant="outline-info"
                 onClick={async () => {
@@ -78,7 +78,7 @@ export default function PastSessions() {
                 }}
               >
                 Preview data
-              </Button>
+              </Button> */}
             </div>
           </ListGroup.Item>
         ))}

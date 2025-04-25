@@ -90,7 +90,7 @@ This file documents the deliberate UI/UX design efforts made throughout the BigB
 ### 6. Live Player Lobby with Real-Time Updates 
 
 - Host can see players joining in real time. 
-- Clear display and styling for `Players` section. 
+- Clear display and styling for Players section. 
 - No need to refresh; updates auto-fetched. 
 
 ![alt text](images/AdminLobby.png)
