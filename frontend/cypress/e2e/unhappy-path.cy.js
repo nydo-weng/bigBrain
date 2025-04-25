@@ -1,5 +1,6 @@
 /* eslint-disable no-undef */
 
+// please enter "npm run cpyress" at bigbrain/frontend to start the ui test
 import "cypress-file-upload";
 
 describe("unhappy path spec", () => {

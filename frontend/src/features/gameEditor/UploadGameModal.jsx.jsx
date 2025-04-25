@@ -74,7 +74,7 @@ function UploadGameModal({ show, onClose, onUpload }) {
     >
       <Form>
         <Form.Group controlId="formUploadFile" className="mb-3">
-          <Form.Label>Select .CSV or .JSON file</Form.Label>
+          <Form.Label>Select .CSV or .JSON file (.CSV not supported yet)</Form.Label>
           <Form.Control
             type="file"
             accept=".csv,.json"

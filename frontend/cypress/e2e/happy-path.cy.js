@@ -1,4 +1,6 @@
 /* eslint-disable no-undef */
+
+// please enter "npm run cpyress" at bigbrain/frontend to start the ui test
 describe("happy path spec", () => {
   const happyEmail = `email_${Date.now()}@test.com`;
   const happyPass = "123456789";

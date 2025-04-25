@@ -6,10 +6,18 @@ function ErrorAlert({
   showError,
   setShowError,
   errorHeader = "Error:",
+  autoDismissTime = 3000,
 }) {
   const alertRef = useRef(null);
 
   useEffect(() => {
+    let timer;
+    if (showError) {
+      timer = setTimeout(() => {
+        setShowError(false);
+      }, autoDismissTime);
+    }
+
     // if the click is outside alert, set showError back to false, hide alert
     const handleClickOutside = (e) => {
       if (alertRef.current && !alertRef.current.contains(e.target)) {
@@ -24,9 +32,10 @@ function ErrorAlert({
 
     // clean function
     return () => {
+      clearTimeout(timer);
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, [showError]);
+  }, [showError, autoDismissTime, setShowError]);
 
   if (errorMessage && showError) {
     return (
